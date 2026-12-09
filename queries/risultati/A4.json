@@ -1,0 +1,568 @@
+{
+ "comando": {
+  "aggregate": "events",
+  "pipeline": [
+   {
+    "$match": {
+     "type": "Shot",
+     "shot.type": {
+      "$ne": "Penalty"
+     }
+    }
+   },
+   {
+    "$set": {
+     "distanza": {
+      "$sqrt": {
+       "$add": [
+        {
+         "$pow": [
+          {
+           "$subtract": [
+            120,
+            {
+             "$arrayElemAt": [
+              "$location",
+              0
+             ]
+            }
+           ]
+          },
+          2
+         ]
+        },
+        {
+         "$pow": [
+          {
+           "$subtract": [
+            40,
+            {
+             "$arrayElemAt": [
+              "$location",
+              1
+             ]
+            }
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "$lookup": {
+     "from": "players",
+     "localField": "player.id",
+     "foreignField": "_id",
+     "pipeline": [
+      {
+       "$project": {
+        "_id": 0,
+        "nationality": 1
+       }
+      }
+     ],
+     "as": "p"
+    }
+   },
+   {
+    "$set": {
+     "naz": {
+      "$first": "$p.nationality"
+     },
+     "fascia": {
+      "$switch": {
+       "branches": [
+        {
+         "case": {
+          "$lt": [
+           "$distanza",
+           6
+          ]
+         },
+         "then": "1) 0-6"
+        },
+        {
+         "case": {
+          "$lt": [
+           "$distanza",
+           12
+          ]
+         },
+         "then": "2) 6-12"
+        },
+        {
+         "case": {
+          "$lt": [
+           "$distanza",
+           18
+          ]
+         },
+         "then": "3) 12-18"
+        },
+        {
+         "case": {
+          "$lt": [
+           "$distanza",
+           25
+          ]
+         },
+         "then": "4) 18-25"
+        }
+       ],
+       "default": "5) oltre 25"
+      }
+     }
+    }
+   },
+   {
+    "$set": {
+     "gruppo": {
+      "$switch": {
+       "branches": [
+        {
+         "case": {
+          "$ne": [
+           "$player.u23",
+           true
+          ]
+         },
+         "then": "Over 23 / eta' ignota"
+        },
+        {
+         "case": {
+          "$eq": [
+           "$naz",
+           {
+            "$cond": [
+             {
+              "$eq": [
+               "$competition",
+               "Serie A"
+              ]
+             },
+             "Italy",
+             "England"
+            ]
+           }
+          ]
+         },
+         "then": "U23 del paese"
+        }
+       ],
+       "default": "U23 stranieri"
+      }
+     }
+    }
+   },
+   {
+    "$group": {
+     "_id": {
+      "competition": "$competition",
+      "gruppo": "$gruppo",
+      "fascia": "$fascia"
+     },
+     "tiri": {
+      "$sum": 1
+     },
+     "distanza_media": {
+      "$avg": "$distanza"
+     },
+     "xg_medio": {
+      "$avg": "$shot.statsbomb_xg"
+     },
+     "xg": {
+      "$sum": "$shot.statsbomb_xg"
+     },
+     "gol": {
+      "$sum": {
+       "$cond": [
+        {
+         "$eq": [
+          "$shot.outcome",
+          "Goal"
+         ]
+        },
+        1,
+        0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "$sort": {
+     "_id.competition": 1,
+     "_id.gruppo": 1,
+     "_id.fascia": 1
+    }
+   }
+  ],
+  "cursor": {}
+ },
+ "risultato": [
+  {
+   "_id": {
+    "competition": "Premier League",
+    "gruppo": "Over 23 / eta' ignota",
+    "fascia": "1) 0-6"
+   },
+   "tiri": 265,
+   "distanza_media": 4.715235153486528,
+   "xg_medio": 0.38727558754339625,
+   "xg": 102.628030699,
+   "gol": 93
+  },
+  {
+   "_id": {
+    "competition": "Premier League",
+    "gruppo": "Over 23 / eta' ignota",
+    "fascia": "2) 6-12"
+   },
+   "tiri": 1773,
+   "distanza_media": 9.313133399478687,
+   "xg_medio": 0.15535750866610265,
+   "xg": 275.448862865,
+   "gol": 282
+  },
+  {
+   "_id": {
+    "competition": "Premier League",
+    "gruppo": "Over 23 / eta' ignota",
+    "fascia": "3) 12-18"
+   },
+   "tiri": 1862,
+   "distanza_media": 14.995988700058351,
+   "xg_medio": 0.1117943572481203,
+   "xg": 208.161093196,
+   "gol": 219
+  },
+  {
+   "_id": {
+    "competition": "Premier League",
+    "gruppo": "Over 23 / eta' ignota",
+    "fascia": "4) 18-25"
+   },
+   "tiri": 2219,
+   "distanza_media": 21.496985789051408,
+   "xg_medio": 0.05372111803501577,
+   "xg": 119.2071609197,
+   "gol": 107
+  },
+  {
+   "_id": {
+    "competition": "Premier League",
+    "gruppo": "Over 23 / eta' ignota",
+    "fascia": "5) oltre 25"
+   },
+   "tiri": 2239,
+   "distanza_media": 29.678705201502222,
+   "xg_medio": 0.023719377719517643,
+   "xg": 53.107686714,
+   "gol": 59
+  },
+  {
+   "_id": {
+    "competition": "Premier League",
+    "gruppo": "U23 del paese",
+    "fascia": "1) 0-6"
+   },
+   "tiri": 13,
+   "distanza_media": 4.796704991367862,
+   "xg_medio": 0.37145068615384613,
+   "xg": 4.82885892,
+   "gol": 6
+  },
+  {
+   "_id": {
+    "competition": "Premier League",
+    "gruppo": "U23 del paese",
+    "fascia": "2) 6-12"
+   },
+   "tiri": 111,
+   "distanza_media": 9.253994334663133,
+   "xg_medio": 0.19304282486486485,
+   "xg": 21.42775356,
+   "gol": 24
+  },
+  {
+   "_id": {
+    "competition": "Premier League",
+    "gruppo": "U23 del paese",
+    "fascia": "3) 12-18"
+   },
+   "tiri": 166,
+   "distanza_media": 15.180068941591042,
+   "xg_medio": 0.12218403670481928,
+   "xg": 20.282550093,
+   "gol": 27
+  },
+  {
+   "_id": {
+    "competition": "Premier League",
+    "gruppo": "U23 del paese",
+    "fascia": "4) 18-25"
+   },
+   "tiri": 228,
+   "distanza_media": 21.624240308229414,
+   "xg_medio": 0.05011685107017544,
+   "xg": 11.426642044,
+   "gol": 10
+  },
+  {
+   "_id": {
+    "competition": "Premier League",
+    "gruppo": "U23 del paese",
+    "fascia": "5) oltre 25"
+   },
+   "tiri": 179,
+   "distanza_media": 29.189959765543716,
+   "xg_medio": 0.02527957552402235,
+   "xg": 4.5250440188,
+   "gol": 5
+  },
+  {
+   "_id": {
+    "competition": "Premier League",
+    "gruppo": "U23 stranieri",
+    "fascia": "1) 0-6"
+   },
+   "tiri": 27,
+   "distanza_media": 4.481838960620621,
+   "xg_medio": 0.4957935125925926,
+   "xg": 13.38642484,
+   "gol": 13
+  },
+  {
+   "_id": {
+    "competition": "Premier League",
+    "gruppo": "U23 stranieri",
+    "fascia": "2) 6-12"
+   },
+   "tiri": 153,
+   "distanza_media": 9.191432860718098,
+   "xg_medio": 0.17538354566666667,
+   "xg": 26.833682487,
+   "gol": 32
+  },
+  {
+   "_id": {
+    "competition": "Premier League",
+    "gruppo": "U23 stranieri",
+    "fascia": "3) 12-18"
+   },
+   "tiri": 174,
+   "distanza_media": 15.107685033504422,
+   "xg_medio": 0.12373405662068965,
+   "xg": 21.529725852,
+   "gol": 21
+  },
+  {
+   "_id": {
+    "competition": "Premier League",
+    "gruppo": "U23 stranieri",
+    "fascia": "4) 18-25"
+   },
+   "tiri": 224,
+   "distanza_media": 21.292227256186116,
+   "xg_medio": 0.05718678330401785,
+   "xg": 12.8098394601,
+   "gol": 13
+  },
+  {
+   "_id": {
+    "competition": "Premier League",
+    "gruppo": "U23 stranieri",
+    "fascia": "5) oltre 25"
+   },
+   "tiri": 183,
+   "distanza_media": 29.02119302372613,
+   "xg_medio": 0.024476824590163933,
+   "xg": 4.4792589,
+   "gol": 2
+  },
+  {
+   "_id": {
+    "competition": "Serie A",
+    "gruppo": "Over 23 / eta' ignota",
+    "fascia": "1) 0-6"
+   },
+   "tiri": 185,
+   "distanza_media": 4.770630283928902,
+   "xg_medio": 0.4661335971135135,
+   "xg": 86.234715466,
+   "gol": 91
+  },
+  {
+   "_id": {
+    "competition": "Serie A",
+    "gruppo": "Over 23 / eta' ignota",
+    "fascia": "2) 6-12"
+   },
+   "tiri": 1550,
+   "distanza_media": 9.330608192521527,
+   "xg_medio": 0.16425762267290323,
+   "xg": 254.599315143,
+   "gol": 285
+  },
+  {
+   "_id": {
+    "competition": "Serie A",
+    "gruppo": "Over 23 / eta' ignota",
+    "fascia": "3) 12-18"
+   },
+   "tiri": 1708,
+   "distanza_media": 14.965794642404502,
+   "xg_medio": 0.10778059031557376,
+   "xg": 184.089248259,
+   "gol": 189
+  },
+  {
+   "_id": {
+    "competition": "Serie A",
+    "gruppo": "Over 23 / eta' ignota",
+    "fascia": "4) 18-25"
+   },
+   "tiri": 2067,
+   "distanza_media": 21.532424984980814,
+   "xg_medio": 0.051103891044073535,
+   "xg": 105.6317427881,
+   "gol": 90
+  },
+  {
+   "_id": {
+    "competition": "Serie A",
+    "gruppo": "Over 23 / eta' ignota",
+    "fascia": "5) oltre 25"
+   },
+   "tiri": 2570,
+   "distanza_media": 30.31534166458862,
+   "xg_medio": 0.022193459762840467,
+   "xg": 57.0371915905,
+   "gol": 65
+  },
+  {
+   "_id": {
+    "competition": "Serie A",
+    "gruppo": "U23 del paese",
+    "fascia": "1) 0-6"
+   },
+   "tiri": 10,
+   "distanza_media": 4.5666152315545645,
+   "xg_medio": 0.48859810900000006,
+   "xg": 4.8859810900000005,
+   "gol": 6
+  },
+  {
+   "_id": {
+    "competition": "Serie A",
+    "gruppo": "U23 del paese",
+    "fascia": "2) 6-12"
+   },
+   "tiri": 72,
+   "distanza_media": 9.27904311284389,
+   "xg_medio": 0.1703955008125,
+   "xg": 12.2684760585,
+   "gol": 11
+  },
+  {
+   "_id": {
+    "competition": "Serie A",
+    "gruppo": "U23 del paese",
+    "fascia": "3) 12-18"
+   },
+   "tiri": 99,
+   "distanza_media": 15.20988419690014,
+   "xg_medio": 0.11467072744444444,
+   "xg": 11.352402017,
+   "gol": 9
+  },
+  {
+   "_id": {
+    "competition": "Serie A",
+    "gruppo": "U23 del paese",
+    "fascia": "4) 18-25"
+   },
+   "tiri": 166,
+   "distanza_media": 21.47959157738341,
+   "xg_medio": 0.051187551957831326,
+   "xg": 8.497133625,
+   "gol": 5
+  },
+  {
+   "_id": {
+    "competition": "Serie A",
+    "gruppo": "U23 del paese",
+    "fascia": "5) oltre 25"
+   },
+   "tiri": 164,
+   "distanza_media": 29.783818431009284,
+   "xg_medio": 0.021493232095121953,
+   "xg": 3.5248900636,
+   "gol": 3
+  },
+  {
+   "_id": {
+    "competition": "Serie A",
+    "gruppo": "U23 stranieri",
+    "fascia": "1) 0-6"
+   },
+   "tiri": 27,
+   "distanza_media": 4.8870597565402685,
+   "xg_medio": 0.41629715370370374,
+   "xg": 11.24002315,
+   "gol": 14
+  },
+  {
+   "_id": {
+    "competition": "Serie A",
+    "gruppo": "U23 stranieri",
+    "fascia": "2) 6-12"
+   },
+   "tiri": 178,
+   "distanza_media": 9.555642880262502,
+   "xg_medio": 0.16977608994943819,
+   "xg": 30.220144011,
+   "gol": 26
+  },
+  {
+   "_id": {
+    "competition": "Serie A",
+    "gruppo": "U23 stranieri",
+    "fascia": "3) 12-18"
+   },
+   "tiri": 246,
+   "distanza_media": 15.06028781061153,
+   "xg_medio": 0.11725575804268293,
+   "xg": 28.8449164785,
+   "gol": 34
+  },
+  {
+   "_id": {
+    "competition": "Serie A",
+    "gruppo": "U23 stranieri",
+    "fascia": "4) 18-25"
+   },
+   "tiri": 329,
+   "distanza_media": 21.54284033855455,
+   "xg_medio": 0.051511092875683895,
+   "xg": 16.9471495561,
+   "gol": 20
+  },
+  {
+   "_id": {
+    "competition": "Serie A",
+    "gruppo": "U23 stranieri",
+    "fascia": "5) oltre 25"
+   },
+   "tiri": 506,
+   "distanza_media": 30.91748843981502,
+   "xg_medio": 0.020953536836956523,
+   "xg": 10.6024896395,
+   "gol": 10
+  }
+ ]
+}

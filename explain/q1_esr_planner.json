@@ -1,0 +1,305 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "dms_giovani.players",
+    "parsedQuery": {
+      "$and": [
+        {
+          "nationality": {
+            "$eq": "Italy"
+          }
+        },
+        {
+          "wikidata.dob": {
+            "$gte": {
+              "$date": "1995-01-01T00:00:00Z"
+            }
+          }
+        }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "E21EE2BC",
+    "planCacheShapeHash": "E21EE2BC",
+    "planCacheKey": "04CD38C1",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_DEFAULT",
+      "transformBy": {
+        "_id": 0,
+        "name": 1,
+        "wikidata.dob": 1,
+        "season_totals.minutes": 1
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "SORT",
+          "sortPattern": {
+            "season_totals.minutes": -1
+          },
+          "memLimit": 104857600,
+          "limitAmount": 10,
+          "type": "default",
+          "inputStage": {
+            "stage": "IXSCAN",
+            "keyPattern": {
+              "nationality": 1,
+              "wikidata.dob": 1,
+              "season_totals.minutes": -1
+            },
+            "indexName": "q1_ers_controprova",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "nationality": [],
+              "wikidata.dob": [],
+              "season_totals.minutes": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "nationality": [
+                "[\"Italy\", \"Italy\"]"
+              ],
+              "wikidata.dob": [
+                "[new Date(788918400000), new Date(9223372036854775807)]"
+              ],
+              "season_totals.minutes": [
+                "[MaxKey, MinKey]"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "rejectedPlans": [
+      {
+        "isCached": false,
+        "stage": "LIMIT",
+        "limitAmount": 10,
+        "inputStage": {
+          "stage": "PROJECTION_DEFAULT",
+          "transformBy": {
+            "_id": 0,
+            "name": 1,
+            "wikidata.dob": 1,
+            "season_totals.minutes": 1
+          },
+          "inputStage": {
+            "stage": "FETCH",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "nationality": 1,
+                "season_totals.minutes": -1,
+                "wikidata.dob": 1
+              },
+              "indexName": "q1_esr_naz_minuti_dob",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "nationality": [],
+                "season_totals.minutes": [],
+                "wikidata.dob": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "nationality": [
+                  "[\"Italy\", \"Italy\"]"
+                ],
+                "season_totals.minutes": [
+                  "[MaxKey, MinKey]"
+                ],
+                "wikidata.dob": [
+                  "[new Date(788918400000), new Date(9223372036854775807)]"
+                ]
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 10,
+    "executionTimeMillis": 0,
+    "totalKeysExamined": 91,
+    "totalDocsExamined": 10,
+    "executionStages": {
+      "isCached": false,
+      "stage": "PROJECTION_DEFAULT",
+      "nReturned": 10,
+      "executionTimeMillisEstimate": 0,
+      "works": 103,
+      "advanced": 10,
+      "needTime": 92,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "transformBy": {
+        "_id": 0,
+        "name": 1,
+        "wikidata.dob": 1,
+        "season_totals.minutes": 1
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "nReturned": 10,
+        "executionTimeMillisEstimate": 0,
+        "works": 103,
+        "advanced": 10,
+        "needTime": 92,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "docsExamined": 10,
+        "alreadyHasObj": 0,
+        "inputStage": {
+          "stage": "SORT",
+          "nReturned": 10,
+          "executionTimeMillisEstimate": 0,
+          "works": 103,
+          "advanced": 10,
+          "needTime": 92,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "sortPattern": {
+            "season_totals.minutes": -1
+          },
+          "memLimit": 104857600,
+          "limitAmount": 10,
+          "type": "default",
+          "totalDataSizeSorted": 850,
+          "usedDisk": false,
+          "spills": 0,
+          "spilledDataStorageSize": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 91,
+            "executionTimeMillisEstimate": 0,
+            "works": 92,
+            "advanced": 91,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "keyPattern": {
+              "nationality": 1,
+              "wikidata.dob": 1,
+              "season_totals.minutes": -1
+            },
+            "indexName": "q1_ers_controprova",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "nationality": [],
+              "wikidata.dob": [],
+              "season_totals.minutes": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "nationality": [
+                "[\"Italy\", \"Italy\"]"
+              ],
+              "wikidata.dob": [
+                "[new Date(788918400000), new Date(9223372036854775807)]"
+              ],
+              "season_totals.minutes": [
+                "[MaxKey, MinKey]"
+              ]
+            },
+            "keysExamined": 91,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    }
+  },
+  "queryShapeHash": "3C99D94CB08ABEC614F78D1C04ECEE7FD76DFAB7413FDCD144942D3235B7D65C",
+  "command": {
+    "find": "players",
+    "filter": {
+      "nationality": "Italy",
+      "wikidata.dob": {
+        "$gte": {
+          "$date": "1995-01-01T00:00:00Z"
+        }
+      }
+    },
+    "sort": {
+      "season_totals.minutes": -1
+    },
+    "limit": 10,
+    "projection": {
+      "_id": 0,
+      "name": 1,
+      "wikidata.dob": 1,
+      "season_totals.minutes": 1
+    },
+    "$db": "dms_giovani"
+  },
+  "serverInfo": {
+    "host": "armann",
+    "port": 27017,
+    "version": "8.0.38",
+    "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1796744546,
+        "i": 2
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1796744546,
+      "i": 2
+    }
+  }
+}

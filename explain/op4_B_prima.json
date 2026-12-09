@@ -1,0 +1,228 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "dms_giovani.events",
+    "parsedQuery": {
+      "$and": [
+        {
+          "player.u23": {
+            "$eq": true
+          }
+        },
+        {
+          "type": {
+            "$eq": "Ball Receipt*"
+          }
+        },
+        {
+          "location": {
+            "$geoWithin": {
+              "$box": [
+                [
+                  102,
+                  18
+                ],
+                [
+                  120,
+                  62
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "98BD7D4A",
+    "planCacheShapeHash": "98BD7D4A",
+    "planCacheKey": "8172E783",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_DEFAULT",
+      "transformBy": {
+        "location": 1,
+        "player.name": 1,
+        "team.name": 1
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "$and": [
+            {
+              "player.u23": {
+                "$eq": true
+              }
+            },
+            {
+              "type": {
+                "$eq": "Ball Receipt*"
+              }
+            },
+            {
+              "location": {
+                "$geoWithin": {
+                  "$box": [
+                    [
+                      102,
+                      18
+                    ],
+                    [
+                      120,
+                      62
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "direction": "forward"
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 6341,
+    "executionTimeMillis": 816,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 2667508,
+    "executionStages": {
+      "isCached": false,
+      "stage": "PROJECTION_DEFAULT",
+      "nReturned": 6341,
+      "executionTimeMillisEstimate": 773,
+      "works": 2667509,
+      "advanced": 6341,
+      "needTime": 2661167,
+      "needYield": 0,
+      "saveState": 42,
+      "restoreState": 42,
+      "isEOF": 1,
+      "transformBy": {
+        "location": 1,
+        "player.name": 1,
+        "team.name": 1
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "$and": [
+            {
+              "player.u23": {
+                "$eq": true
+              }
+            },
+            {
+              "type": {
+                "$eq": "Ball Receipt*"
+              }
+            },
+            {
+              "location": {
+                "$geoWithin": {
+                  "$box": [
+                    [
+                      102,
+                      18
+                    ],
+                    [
+                      120,
+                      62
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "nReturned": 6341,
+        "executionTimeMillisEstimate": 751,
+        "works": 2667509,
+        "advanced": 6341,
+        "needTime": 2661167,
+        "needYield": 0,
+        "saveState": 42,
+        "restoreState": 42,
+        "isEOF": 1,
+        "direction": "forward",
+        "docsExamined": 2667508
+      }
+    }
+  },
+  "queryShapeHash": "F66A9CAF3998F8B5B3C3B465DCE4A2E2BC10E83F822D8B19F64EA5D2A9A7294F",
+  "command": {
+    "find": "events",
+    "filter": {
+      "location": {
+        "$geoWithin": {
+          "$box": [
+            [
+              102,
+              18
+            ],
+            [
+              120,
+              62
+            ]
+          ]
+        }
+      },
+      "type": "Ball Receipt*",
+      "player.u23": true
+    },
+    "projection": {
+      "location": 1,
+      "player.name": 1,
+      "team.name": 1
+    },
+    "$db": "dms_giovani"
+  },
+  "serverInfo": {
+    "host": "armann",
+    "port": 27017,
+    "version": "8.0.38",
+    "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1796744477,
+        "i": 1
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1796744477,
+      "i": 1
+    }
+  }
+}

@@ -1,0 +1,868 @@
+{
+ "comando": {
+  "find": "players",
+  "filter": {
+   "wikidata.birth_location": {
+    "$geoWithin": {
+     "$geometry": {
+      "type": "MultiPolygon",
+      "coordinates": [
+       [
+        [
+         [
+          13.76,
+          41.22
+         ],
+         [
+          13.2,
+          40.7
+         ],
+         [
+          14.0,
+          39.5
+         ],
+         [
+          13.0,
+          38.6
+         ],
+         [
+          11.9,
+          38.2
+         ],
+         [
+          11.7,
+          37.2
+         ],
+         [
+          12.3,
+          36.4
+         ],
+         [
+          15.8,
+          36.4
+         ],
+         [
+          17.0,
+          38.8
+         ],
+         [
+          18.8,
+          39.7
+         ],
+         [
+          18.8,
+          40.6
+         ],
+         [
+          16.0,
+          42.4
+         ],
+         [
+          14.3,
+          42.9
+         ],
+         [
+          13.92,
+          42.89
+         ],
+         [
+          13.55,
+          42.8
+         ],
+         [
+          13.4,
+          42.7
+         ],
+         [
+          13.25,
+          42.58
+         ],
+         [
+          13.15,
+          42.45
+         ],
+         [
+          13.08,
+          42.25
+         ],
+         [
+          13.03,
+          42.05
+         ],
+         [
+          13.2,
+          41.92
+         ],
+         [
+          13.35,
+          41.86
+         ],
+         [
+          13.55,
+          41.77
+         ],
+         [
+          13.75,
+          41.75
+         ],
+         [
+          13.95,
+          41.62
+         ],
+         [
+          13.97,
+          41.5
+         ],
+         [
+          13.87,
+          41.35
+         ],
+         [
+          13.76,
+          41.22
+         ]
+        ]
+       ],
+       [
+        [
+         [
+          8.0,
+          38.8
+         ],
+         [
+          9.9,
+          38.8
+         ],
+         [
+          9.9,
+          41.33
+         ],
+         [
+          8.0,
+          41.33
+         ],
+         [
+          8.0,
+          38.8
+         ]
+        ]
+       ]
+      ]
+     }
+    }
+   },
+   "nationality": "Italy",
+   "season_totals.minutes": {
+    "$gt": 0
+   }
+  },
+  "projection": {
+   "_id": 0,
+   "name": 1,
+   "wikidata.birthplace": 1,
+   "wikidata.dob": 1,
+   "season_totals.minutes": 1
+  },
+  "sort": {
+   "wikidata.dob": -1
+  }
+ },
+ "risultato": [
+  {
+   "name": "Gianluigi Donnarumma",
+   "season_totals": {
+    "minutes": 2784.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1999-02-25T00:00:00Z"
+    },
+    "birthplace": "Castellammare di Stabia"
+   }
+  },
+  {
+   "name": "Marco Tumminello",
+   "season_totals": {
+    "minutes": 2.9
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1998-11-06T00:00:00Z"
+    },
+    "birthplace": "Erice"
+   }
+  },
+  {
+   "name": "Giuseppe Pezzella",
+   "season_totals": {
+    "minutes": 630.3
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1997-11-29T00:00:00Z"
+    },
+    "birthplace": "Napoli"
+   }
+  },
+  {
+   "name": "Fabrizio Alastra",
+   "season_totals": {
+    "minutes": 152.9
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1997-10-01T00:00:00Z"
+    },
+    "birthplace": "Erice"
+   }
+  },
+  {
+   "name": "Giuseppe Panico",
+   "season_totals": {
+    "minutes": 10.4
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1997-05-10T00:00:00Z"
+    },
+    "birthplace": "Ottaviano"
+   }
+  },
+  {
+   "name": "Accursio Bentivegna",
+   "season_totals": {
+    "minutes": 12.5
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1996-06-21T00:00:00Z"
+    },
+    "birthplace": "Sciacca"
+   }
+  },
+  {
+   "name": "Daniele Verde",
+   "season_totals": {
+    "minutes": 156.1
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1996-06-20T00:00:00Z"
+    },
+    "birthplace": "Napoli"
+   }
+  },
+  {
+   "name": "Antonino La Gumina",
+   "season_totals": {
+    "minutes": 79.6
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1996-03-06T00:00:00Z"
+    },
+    "birthplace": "Palermo"
+   }
+  },
+  {
+   "name": "Domenico Berardi",
+   "season_totals": {
+    "minutes": 2305.1
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1994-08-01T00:00:00Z"
+    },
+    "birthplace": "Cariati"
+   }
+  },
+  {
+   "name": "Gaetano Monachello",
+   "season_totals": {
+    "minutes": 397.5
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1994-03-03T00:00:00Z"
+    },
+    "birthplace": "Agrigento"
+   }
+  },
+  {
+   "name": "Raffaele Bianco",
+   "season_totals": {
+    "minutes": 2008.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1993-01-22T00:00:00Z"
+    },
+    "birthplace": "Cagliari"
+   }
+  },
+  {
+   "name": "Marcello Trotta",
+   "season_totals": {
+    "minutes": 228.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1992-09-29T00:00:00Z"
+    },
+    "birthplace": "Santa Maria Capua Vetere"
+   }
+  },
+  {
+   "name": "Armando Izzo",
+   "season_totals": {
+    "minutes": 2915.2
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1992-03-02T00:00:00Z"
+    },
+    "birthplace": "Napoli"
+   }
+  },
+  {
+   "name": "Filippo Falco",
+   "season_totals": {
+    "minutes": 256.5
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1992-02-11T00:00:00Z"
+    },
+    "birthplace": "Pulsano"
+   }
+  },
+  {
+   "name": "Roberto Inglese",
+   "season_totals": {
+    "minutes": 1465.7
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1991-11-12T00:00:00Z"
+    },
+    "birthplace": "Lucera"
+   }
+  },
+  {
+   "name": "Roberto Crivello",
+   "season_totals": {
+    "minutes": 1518.4
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1991-09-14T00:00:00Z"
+    },
+    "birthplace": "Palermo"
+   }
+  },
+  {
+   "name": "Raffaele Maiello",
+   "season_totals": {
+    "minutes": 512.5
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1991-07-10T00:00:00Z"
+    },
+    "birthplace": "Acerra"
+   }
+  },
+  {
+   "name": "Simone Zaza",
+   "season_totals": {
+    "minutes": 726.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1991-06-25T00:00:00Z"
+    },
+    "birthplace": "Policoro"
+   }
+  },
+  {
+   "name": "Lorenzo Insigne",
+   "season_totals": {
+    "minutes": 2669.9
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1991-06-04T00:00:00Z"
+    },
+    "birthplace": "Frattamaggiore"
+   }
+  },
+  {
+   "name": "Mario Barwuah Balotelli",
+   "season_totals": {
+    "minutes": 919.5
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1990-08-12T00:00:00Z"
+    },
+    "birthplace": "Palermo"
+   }
+  },
+  {
+   "name": "Gaetano Letizia",
+   "season_totals": {
+    "minutes": 3069.2
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1990-06-29T00:00:00Z"
+    },
+    "birthplace": "Napoli"
+   }
+  },
+  {
+   "name": "Marco Crimi",
+   "season_totals": {
+    "minutes": 1090.1
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1990-03-17T00:00:00Z"
+    },
+    "birthplace": "Messina"
+   }
+  },
+  {
+   "name": "Ciro Immobile",
+   "season_totals": {
+    "minutes": 1040.4
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1990-02-20T00:00:00Z"
+    },
+    "birthplace": "Torre Annunziata"
+   }
+  },
+  {
+   "name": "Antonio Di Gaudio",
+   "season_totals": {
+    "minutes": 1607.7
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1989-08-16T00:00:00Z"
+    },
+    "birthplace": "Palermo"
+   }
+  },
+  {
+   "name": "Andrea Rispoli",
+   "season_totals": {
+    "minutes": 1511.3
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1988-09-29T00:00:00Z"
+    },
+    "birthplace": "Cava de' Tirreni"
+   }
+  },
+  {
+   "name": "Danilo D'Ambrosio",
+   "season_totals": {
+    "minutes": 1726.9
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1988-09-09T00:00:00Z"
+    },
+    "birthplace": "Napoli"
+   }
+  },
+  {
+   "name": "Matteo Ciofani",
+   "season_totals": {
+    "minutes": 1365.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1988-02-26T00:00:00Z"
+    },
+    "birthplace": "Avezzano"
+   }
+  },
+  {
+   "name": "Adriano Russo",
+   "season_totals": {
+    "minutes": 932.4
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1987-06-06T00:00:00Z"
+    },
+    "birthplace": "Napoli"
+   }
+  },
+  {
+   "name": "Emanuele Terranova",
+   "season_totals": {
+    "minutes": 360.9
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1987-04-14T00:00:00Z"
+    },
+    "birthplace": "Mazara del Vallo"
+   }
+  },
+  {
+   "name": "Ignazio Abate",
+   "season_totals": {
+    "minutes": 2379.3
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1986-11-12T00:00:00Z"
+    },
+    "birthplace": "Sant'Agata de' Goti"
+   }
+  },
+  {
+   "name": "Simone Missiroli",
+   "season_totals": {
+    "minutes": 1994.3
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1986-05-23T00:00:00Z"
+    },
+    "birthplace": "Reggio Calabria"
+   }
+  },
+  {
+   "name": "Daniel Ciofani",
+   "season_totals": {
+    "minutes": 3065.3
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1985-07-31T00:00:00Z"
+    },
+    "birthplace": "Avezzano"
+   }
+  },
+  {
+   "name": "Graziano Pellè",
+   "season_totals": {
+    "minutes": 2343.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1985-07-15T00:00:00Z"
+    },
+    "birthplace": "San Cesario di Lecce"
+   }
+  },
+  {
+   "name": "Antonio Nocerino",
+   "season_totals": {
+    "minutes": 71.5
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1985-04-09T00:00:00Z"
+    },
+    "birthplace": "Napoli"
+   }
+  },
+  {
+   "name": "Matteo Mancosu",
+   "season_totals": {
+    "minutes": 975.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1984-12-22T00:00:00Z"
+    },
+    "birthplace": "Cagliari"
+   }
+  },
+  {
+   "name": "Giovanni Marchese",
+   "season_totals": {
+    "minutes": 709.4
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1984-10-17T00:00:00Z"
+    },
+    "birthplace": "Caltanissetta"
+   }
+  },
+  {
+   "name": "Francesco Lodi",
+   "season_totals": {
+    "minutes": 1969.9
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1984-03-23T00:00:00Z"
+    },
+    "birthplace": "Napoli"
+   }
+  },
+  {
+   "name": "Archimede Morleo",
+   "season_totals": {
+    "minutes": 412.4
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1983-09-26T00:00:00Z"
+    },
+    "birthplace": "Mesagne"
+   }
+  },
+  {
+   "name": "Cristian Molinaro",
+   "season_totals": {
+    "minutes": 2096.2
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1983-07-30T00:00:00Z"
+    },
+    "birthplace": "Vallo della Lucania"
+   }
+  },
+  {
+   "name": "Antonio Mirante",
+   "season_totals": {
+    "minutes": 3145.4
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1983-07-08T00:00:00Z"
+    },
+    "birthplace": "Castellammare di Stabia"
+   }
+  },
+  {
+   "name": "Antonio Floro Flores",
+   "season_totals": {
+    "minutes": 1354.5
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1983-06-18T00:00:00Z"
+    },
+    "birthplace": "Napoli"
+   }
+  },
+  {
+   "name": "Roberto Vitiello",
+   "season_totals": {
+    "minutes": 754.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1983-05-08T00:00:00Z"
+    },
+    "birthplace": "Scafati"
+   }
+  },
+  {
+   "name": "Fabio Quagliarella",
+   "season_totals": {
+    "minutes": 2712.3
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1983-01-31T00:00:00Z"
+    },
+    "birthplace": "Castellammare di Stabia"
+   }
+  },
+  {
+   "name": "Daniele Croce",
+   "season_totals": {
+    "minutes": 1896.2
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1982-09-09T00:00:00Z"
+    },
+    "birthplace": "Giulianova"
+   }
+  },
+  {
+   "name": "Domenico Maietta",
+   "season_totals": {
+    "minutes": 1642.1
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1982-08-03T00:00:00Z"
+    },
+    "birthplace": "Cariati"
+   }
+  },
+  {
+   "name": "Antonio Cassano",
+   "season_totals": {
+    "minutes": 1297.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1982-07-12T00:00:00Z"
+    },
+    "birthplace": "Bari"
+   }
+  },
+  {
+   "name": "Marco Borriello",
+   "season_totals": {
+    "minutes": 1715.5
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1982-06-18T00:00:00Z"
+    },
+    "birthplace": "Napoli"
+   }
+  },
+  {
+   "name": "Sergio Floccari",
+   "season_totals": {
+    "minutes": 1657.1
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1981-11-12T00:00:00Z"
+    },
+    "birthplace": "Vibo Valentia"
+   }
+  },
+  {
+   "name": "Paolo Cannavaro",
+   "season_totals": {
+    "minutes": 2790.1
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1981-06-26T00:00:00Z"
+    },
+    "birthplace": "Napoli"
+   }
+  },
+  {
+   "name": "Giulio Migliaccio",
+   "season_totals": {
+    "minutes": 622.2
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1981-06-23T00:00:00Z"
+    },
+    "birthplace": "Mugnano di Napoli"
+   }
+  },
+  {
+   "name": "Guglielmo Stendardo",
+   "season_totals": {
+    "minutes": 1188.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1981-05-06T00:00:00Z"
+    },
+    "birthplace": "Napoli"
+   }
+  },
+  {
+   "name": "Enzo Maresca",
+   "season_totals": {
+    "minutes": 1049.7
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1981-02-10T00:00:00Z"
+    },
+    "birthplace": "Pontecagnano Faiano"
+   }
+  },
+  {
+   "name": "Giuseppe Vives",
+   "season_totals": {
+    "minutes": 2718.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1980-07-14T00:00:00Z"
+    },
+    "birthplace": "Napoli"
+   }
+  },
+  {
+   "name": "Gennaro Sardo",
+   "season_totals": {
+    "minutes": 349.7
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1979-05-08T00:00:00Z"
+    },
+    "birthplace": "Pozzuoli"
+   }
+  },
+  {
+   "name": "Stefano Sorrentino",
+   "season_totals": {
+    "minutes": 3265.4
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1979-03-28T00:00:00Z"
+    },
+    "birthplace": "Cava de' Tirreni"
+   }
+  },
+  {
+   "name": "Ferdinando Coppola",
+   "season_totals": {
+    "minutes": 95.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1978-06-10T00:00:00Z"
+    },
+    "birthplace": "Napoli"
+   }
+  },
+  {
+   "name": "Antonio Di Natale",
+   "season_totals": {
+    "minutes": 1221.7
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1977-10-13T00:00:00Z"
+    },
+    "birthplace": "Napoli"
+   }
+  },
+  {
+   "name": "Morgan De Sanctis",
+   "season_totals": {
+    "minutes": 377.1
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1977-03-26T00:00:00Z"
+    },
+    "birthplace": "Guardiagrele"
+   }
+  }
+ ]
+}

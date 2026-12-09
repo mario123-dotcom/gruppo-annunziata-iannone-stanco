@@ -1,0 +1,695 @@
+[
+  {
+    "collection": "events",
+    "rule": "tiro senza xG e con coordinata x fuori dal campo (130 > 120)",
+    "document": {
+      "_id": "test-tiro-1",
+      "match_id": 1,
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "index": 1,
+      "period": 1,
+      "minute": 10,
+      "second": 0,
+      "type": "Shot",
+      "location": [
+        130,
+        40
+      ],
+      "shot": {
+        "end_location": [
+          120,
+          40,
+          1
+        ]
+      }
+    },
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": "test-tiro-1",
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "location",
+                "details": [
+                  {
+                    "operatorName": "items",
+                    "details": [
+                      {
+                        "itemIndex": 0,
+                        "details": [
+                          {
+                            "operatorName": "maximum",
+                            "specifiedAs": {
+                              "maximum": 120
+                            },
+                            "reason": "comparison failed",
+                            "consideredValue": 130
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "operatorName": "oneOf",
+            "schemasNotSatisfied": [
+              {
+                "index": 0,
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "shot",
+                        "details": [
+                          {
+                            "operatorName": "required",
+                            "specifiedAs": {
+                              "required": [
+                                "statsbomb_xg",
+                                "end_location"
+                              ]
+                            },
+                            "missingProperties": [
+                              "statsbomb_xg"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "index": 1,
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "type",
+                        "details": [
+                          {
+                            "operatorName": "enum",
+                            "specifiedAs": {
+                              "enum": [
+                                "Pass"
+                              ]
+                            },
+                            "reason": "value was not found in enum",
+                            "consideredValue": "Shot"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "operatorName": "required",
+                    "specifiedAs": {
+                      "required": [
+                        "pass",
+                        "location"
+                      ]
+                    },
+                    "missingProperties": [
+                      "pass"
+                    ]
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "type",
+                        "details": [
+                          {
+                            "operatorName": "not",
+                            "reason": "child expression matched"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "collection": "events",
+    "rule": "tipo di evento non previsto dall'enum ('Passaggio')",
+    "document": {
+      "_id": "test-tipo-1",
+      "match_id": 1,
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "index": 1,
+      "period": 1,
+      "minute": 10,
+      "second": 0,
+      "type": "Passaggio",
+      "location": [
+        60,
+        40
+      ]
+    },
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": "test-tipo-1",
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "type",
+                "details": [
+                  {
+                    "operatorName": "enum",
+                    "specifiedAs": {
+                      "enum": [
+                        "Starting XI",
+                        "Half Start",
+                        "Half End",
+                        "Pass",
+                        "Ball Receipt*",
+                        "Carry",
+                        "Pressure",
+                        "Ball Recovery",
+                        "Duel",
+                        "Clearance",
+                        "Block",
+                        "Shot",
+                        "Goal Keeper",
+                        "Dribble",
+                        "Dispossessed",
+                        "Miscontrol",
+                        "Foul Committed",
+                        "Foul Won",
+                        "Interception",
+                        "Dribbled Past",
+                        "Injury Stoppage",
+                        "Player Off",
+                        "Player On",
+                        "Substitution",
+                        "Tactical Shift",
+                        "50/50",
+                        "Shield",
+                        "Referee Ball-Drop",
+                        "Offside",
+                        "Error",
+                        "Bad Behaviour",
+                        "Own Goal Against",
+                        "Own Goal For",
+                        "Camera On",
+                        "Camera off"
+                      ]
+                    },
+                    "reason": "value was not found in enum",
+                    "consideredValue": "Passaggio"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "collection": "events",
+    "rule": "xG fuori dall'intervallo 0-1",
+    "document": {
+      "_id": "test-tiro-2",
+      "match_id": 1,
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "index": 1,
+      "period": 1,
+      "minute": 10,
+      "second": 0,
+      "type": "Shot",
+      "location": [
+        110,
+        40
+      ],
+      "shot": {
+        "statsbomb_xg": 1.7,
+        "end_location": [
+          120,
+          40,
+          1
+        ]
+      }
+    },
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": "test-tiro-2",
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "oneOf",
+            "schemasNotSatisfied": [
+              {
+                "index": 0,
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "shot",
+                        "details": [
+                          {
+                            "operatorName": "properties",
+                            "propertiesNotSatisfied": [
+                              {
+                                "propertyName": "statsbomb_xg",
+                                "details": [
+                                  {
+                                    "operatorName": "maximum",
+                                    "specifiedAs": {
+                                      "maximum": 1
+                                    },
+                                    "reason": "comparison failed",
+                                    "consideredValue": 1.7
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "index": 1,
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "type",
+                        "details": [
+                          {
+                            "operatorName": "enum",
+                            "specifiedAs": {
+                              "enum": [
+                                "Pass"
+                              ]
+                            },
+                            "reason": "value was not found in enum",
+                            "consideredValue": "Shot"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "operatorName": "required",
+                    "specifiedAs": {
+                      "required": [
+                        "pass",
+                        "location"
+                      ]
+                    },
+                    "missingProperties": [
+                      "pass"
+                    ]
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "type",
+                        "details": [
+                          {
+                            "operatorName": "not",
+                            "reason": "child expression matched"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "collection": "appearances",
+    "rule": "minuti giocati oltre il massimo (140 > 130)",
+    "document": {
+      "_id": "1-1",
+      "match_id": 1,
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "team_id": 1,
+      "player_id": 1,
+      "started": true,
+      "minutes": 140
+    },
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": "1-1",
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "minutes",
+                "details": [
+                  {
+                    "operatorName": "maximum",
+                    "specifiedAs": {
+                      "maximum": 130
+                    },
+                    "reason": "comparison failed",
+                    "consideredValue": 140
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "collection": "appearances",
+    "rule": "data della partita come stringa invece che come Date",
+    "document": {
+      "_id": "1-2",
+      "match_id": 1,
+      "match_date": "2016-01-17",
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "team_id": 1,
+      "player_id": 2,
+      "started": true,
+      "minutes": 90
+    },
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": "1-2",
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "match_date",
+                "details": [
+                  {
+                    "operatorName": "bsonType",
+                    "specifiedAs": {
+                      "bsonType": "date"
+                    },
+                    "reason": "type did not match",
+                    "consideredValue": "2016-01-17",
+                    "consideredType": "string"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "collection": "players",
+    "rule": "manca la nazionalita' (campo obbligatorio)",
+    "document": {
+      "_id": 999999,
+      "name": "Giocatore di prova",
+      "wikidata": {
+        "status": "non trovato"
+      },
+      "career": []
+    },
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": 999999,
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "required",
+            "specifiedAs": {
+              "required": [
+                "_id",
+                "name",
+                "nationality",
+                "wikidata",
+                "career"
+              ]
+            },
+            "missingProperties": [
+              "nationality"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "collection": "players",
+    "rule": "minuti stagionali negativi (season_totals.minutes = -82.1)",
+    "document": {
+      "_id": 999998,
+      "name": "Giocatore di prova",
+      "nationality": "Italy",
+      "wikidata": {
+        "status": "non trovato"
+      },
+      "career": [],
+      "season_totals": {
+        "minutes": -82.1,
+        "appearances": 0,
+        "starts": 0
+      }
+    },
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": 999998,
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "season_totals",
+                "details": [
+                  {
+                    "operatorName": "properties",
+                    "propertiesNotSatisfied": [
+                      {
+                        "propertyName": "minutes",
+                        "details": [
+                          {
+                            "operatorName": "minimum",
+                            "specifiedAs": {
+                              "minimum": 0
+                            },
+                            "reason": "comparison failed",
+                            "consideredValue": -82.1
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "collection": "events",
+    "rule": "manca la competizione (campo obbligatorio, usato dalle analisi per campionato)",
+    "document": {
+      "_id": "test-comp-1",
+      "match_id": 1,
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "season": "2015/2016",
+      "index": 1,
+      "period": 1,
+      "minute": 10,
+      "second": 0,
+      "type": "Pass",
+      "location": [
+        60,
+        40
+      ],
+      "pass": {
+        "end_location": [
+          70,
+          40
+        ]
+      }
+    },
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": "test-comp-1",
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "required",
+            "specifiedAs": {
+              "required": [
+                "_id",
+                "match_id",
+                "match_date",
+                "competition",
+                "season",
+                "index",
+                "period",
+                "minute",
+                "second",
+                "type"
+              ]
+            },
+            "missingProperties": [
+              "competition"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "collection": "matches",
+    "rule": "competizione non prevista ('Serie B') e formazioni vuote",
+    "document": {
+      "_id": 999999,
+      "competition": "Serie B",
+      "season": "2015/2016",
+      "match_date": {
+        "$date": "2016-01-17T00:00:00Z"
+      },
+      "home": {
+        "team_id": 1,
+        "name": "A",
+        "score": 0,
+        "managers": []
+      },
+      "away": {
+        "team_id": 2,
+        "name": "B",
+        "score": 0,
+        "managers": []
+      },
+      "lineups": []
+    },
+    "result": "rifiutato",
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": 999999,
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "competition",
+                "details": [
+                  {
+                    "operatorName": "enum",
+                    "specifiedAs": {
+                      "enum": [
+                        "Serie A",
+                        "Premier League"
+                      ]
+                    },
+                    "reason": "value was not found in enum",
+                    "consideredValue": "Serie B"
+                  }
+                ]
+              },
+              {
+                "propertyName": "lineups",
+                "details": [
+                  {
+                    "operatorName": "minItems",
+                    "specifiedAs": {
+                      "minItems": 22
+                    },
+                    "reason": "array did not match specified length",
+                    "consideredValue": [],
+                    "numberOfItems": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+]

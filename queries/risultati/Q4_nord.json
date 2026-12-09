@@ -1,0 +1,1674 @@
+{
+ "comando": {
+  "find": "players",
+  "filter": {
+   "wikidata.birth_location": {
+    "$geoWithin": {
+     "$geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         12.745,
+         43.99
+        ],
+        [
+         12.745,
+         43.92
+        ],
+        [
+         12.55,
+         43.9
+        ],
+        [
+         12.4,
+         43.85
+        ],
+        [
+         12.25,
+         43.75
+        ],
+        [
+         12.05,
+         43.75
+        ],
+        [
+         11.88,
+         43.88
+        ],
+        [
+         11.7,
+         43.98
+        ],
+        [
+         11.68,
+         44.1
+        ],
+        [
+         11.55,
+         44.2
+        ],
+        [
+         11.3,
+         44.22
+        ],
+        [
+         11.15,
+         44.1
+        ],
+        [
+         10.9,
+         44.1
+        ],
+        [
+         10.7,
+         44.13
+        ],
+        [
+         10.45,
+         44.22
+        ],
+        [
+         10.2,
+         44.33
+        ],
+        [
+         10.0,
+         44.4
+        ],
+        [
+         9.85,
+         44.47
+        ],
+        [
+         9.7,
+         44.4
+        ],
+        [
+         9.72,
+         44.33
+        ],
+        [
+         9.86,
+         44.26
+        ],
+        [
+         9.93,
+         44.18
+        ],
+        [
+         9.98,
+         44.16
+        ],
+        [
+         9.99,
+         44.125
+        ],
+        [
+         10.04,
+         44.115
+        ],
+        [
+         10.065,
+         44.085
+        ],
+        [
+         10.025,
+         44.045
+        ],
+        [
+         9.7,
+         43.9
+        ],
+        [
+         8.0,
+         43.6
+        ],
+        [
+         7.53,
+         43.78
+        ],
+        [
+         7.7,
+         44.1
+        ],
+        [
+         7.0,
+         44.25
+        ],
+        [
+         6.9,
+         44.45
+        ],
+        [
+         7.0,
+         44.7
+        ],
+        [
+         6.62,
+         45.1
+        ],
+        [
+         7.1,
+         45.25
+        ],
+        [
+         6.8,
+         45.65
+        ],
+        [
+         7.05,
+         45.92
+        ],
+        [
+         7.6,
+         45.95
+        ],
+        [
+         7.9,
+         45.95
+        ],
+        [
+         8.45,
+         46.45
+        ],
+        [
+         8.6,
+         46.12
+        ],
+        [
+         8.72,
+         46.1
+        ],
+        [
+         8.85,
+         45.98
+        ],
+        [
+         9.0,
+         45.82
+        ],
+        [
+         9.06,
+         45.82
+        ],
+        [
+         9.05,
+         45.95
+        ],
+        [
+         9.25,
+         46.3
+        ],
+        [
+         9.32,
+         46.5
+        ],
+        [
+         9.55,
+         46.3
+        ],
+        [
+         9.75,
+         46.28
+        ],
+        [
+         10.05,
+         46.23
+        ],
+        [
+         10.15,
+         46.4
+        ],
+        [
+         10.0,
+         46.6
+        ],
+        [
+         10.45,
+         46.55
+        ],
+        [
+         10.47,
+         46.87
+        ],
+        [
+         11.0,
+         46.77
+        ],
+        [
+         11.5,
+         47.0
+        ],
+        [
+         12.2,
+         47.09
+        ],
+        [
+         12.7,
+         46.65
+        ],
+        [
+         13.7,
+         46.52
+        ],
+        [
+         13.55,
+         46.2
+        ],
+        [
+         13.65,
+         45.95
+        ],
+        [
+         13.85,
+         45.6
+        ],
+        [
+         13.3,
+         45.5
+        ],
+        [
+         12.9,
+         44.6
+        ],
+        [
+         13.3,
+         44.1
+        ],
+        [
+         12.745,
+         43.99
+        ]
+       ]
+      ]
+     }
+    }
+   },
+   "nationality": "Italy",
+   "season_totals.minutes": {
+    "$gt": 0
+   }
+  },
+  "projection": {
+   "_id": 0,
+   "name": 1,
+   "wikidata.birthplace": 1,
+   "wikidata.dob": 1,
+   "season_totals.minutes": 1
+  },
+  "sort": {
+   "wikidata.dob": -1
+  }
+ },
+ "risultato": [
+  {
+   "name": "Aaron Mattia Tabacchi",
+   "season_totals": {
+    "minutes": 10.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1998-06-26T00:00:00Z"
+    },
+    "birthplace": "Bologna"
+   }
+  },
+  {
+   "name": "Claud Adjapong",
+   "season_totals": {
+    "minutes": 27.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1998-05-06T00:00:00Z"
+    },
+    "birthplace": "Modena"
+   }
+  },
+  {
+   "name": "Manuel Locatelli",
+   "season_totals": {
+    "minutes": 102.5
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1998-01-08T00:00:00Z"
+    },
+    "birthplace": "Lecco"
+   }
+  },
+  {
+   "name": "Federico Bonazzoli",
+   "season_totals": {
+    "minutes": 84.9
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1997-05-21T00:00:00Z"
+    },
+    "birthplace": "Manerbio"
+   }
+  },
+  {
+   "name": "Luca Checchin",
+   "season_totals": {
+    "minutes": 113.3
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1997-05-03T00:00:00Z"
+    },
+    "birthplace": "Voghera"
+   }
+  },
+  {
+   "name": "Fabio Della Giovanna",
+   "season_totals": {
+    "minutes": 11.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1997-03-21T00:00:00Z"
+    },
+    "birthplace": "Vizzolo Predabissi"
+   }
+  },
+  {
+   "name": "Lorenzo Di Livio",
+   "season_totals": {
+    "minutes": 24.5
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1997-01-11T00:00:00Z"
+    },
+    "birthplace": "Torino"
+   }
+  },
+  {
+   "name": "Simone Edera",
+   "season_totals": {
+    "minutes": 6.5
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1997-01-09T00:00:00Z"
+    },
+    "birthplace": "Torino"
+   }
+  },
+  {
+   "name": "Davide Calabria",
+   "season_totals": {
+    "minutes": 402.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1996-12-06T00:00:00Z"
+    },
+    "birthplace": "Brescia"
+   }
+  },
+  {
+   "name": "Alessandro Piu",
+   "season_totals": {
+    "minutes": 254.7
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1996-07-30T00:00:00Z"
+    },
+    "birthplace": "Udine"
+   }
+  },
+  {
+   "name": "Michele Rocca",
+   "season_totals": {
+    "minutes": 32.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1996-02-06T00:00:00Z"
+    },
+    "birthplace": "Milano"
+   }
+  },
+  {
+   "name": "Mattia Zaccagni",
+   "season_totals": {
+    "minutes": 61.4
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1995-06-16T00:00:00Z"
+    },
+    "birthplace": "Cesena"
+   }
+  },
+  {
+   "name": "Filippo Costa",
+   "season_totals": {
+    "minutes": 152.4
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1995-05-21T00:00:00Z"
+    },
+    "birthplace": "Noventa Vicentina"
+   }
+  },
+  {
+   "name": "Pierluigi Gollini",
+   "season_totals": {
+    "minutes": 2457.6
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1995-03-18T00:00:00Z"
+    },
+    "birthplace": "Bologna"
+   }
+  },
+  {
+   "name": "Alberto Grassi",
+   "season_totals": {
+    "minutes": 1010.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1995-03-07T00:00:00Z"
+    },
+    "birthplace": "Brescia"
+   }
+  },
+  {
+   "name": "Bryan Cristante",
+   "season_totals": {
+    "minutes": 104.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1995-03-03T00:00:00Z"
+    },
+    "birthplace": "San Vito al Tagliamento"
+   }
+  },
+  {
+   "name": "Marco Benassi",
+   "season_totals": {
+    "minutes": 2025.9
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1994-09-08T00:00:00Z"
+    },
+    "birthplace": "Modena"
+   }
+  },
+  {
+   "name": "Alex Ferrari",
+   "season_totals": {
+    "minutes": 1345.1
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1994-07-01T00:00:00Z"
+    },
+    "birthplace": "Modena"
+   }
+  },
+  {
+   "name": "Roberto Gagliardini",
+   "season_totals": {
+    "minutes": 81.4
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1994-04-07T00:00:00Z"
+    },
+    "birthplace": "Bergamo"
+   }
+  },
+  {
+   "name": "Andrea Conti",
+   "season_totals": {
+    "minutes": 859.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1994-03-02T00:00:00Z"
+    },
+    "birthplace": "Lecco"
+   }
+  },
+  {
+   "name": "Andrea Belotti",
+   "season_totals": {
+    "minutes": 2732.5
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1993-12-20T00:00:00Z"
+    },
+    "birthplace": "Calcinate"
+   }
+  },
+  {
+   "name": "Edoardo Goldaniga",
+   "season_totals": {
+    "minutes": 1278.4
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1993-11-02T00:00:00Z"
+    },
+    "birthplace": "Milano"
+   }
+  },
+  {
+   "name": "Luca Bittante",
+   "season_totals": {
+    "minutes": 582.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1993-08-14T00:00:00Z"
+    },
+    "birthplace": "Bassano del Grappa"
+   }
+  },
+  {
+   "name": "Riccardo Fiamozzi",
+   "season_totals": {
+    "minutes": 505.2
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1993-05-18T00:00:00Z"
+    },
+    "birthplace": "Mezzocorona"
+   }
+  },
+  {
+   "name": "Matteo Bianchetti",
+   "season_totals": {
+    "minutes": 1696.4
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1993-03-17T00:00:00Z"
+    },
+    "birthplace": "Como"
+   }
+  },
+  {
+   "name": "Stefano Sturaro",
+   "season_totals": {
+    "minutes": 1085.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1993-03-09T00:00:00Z"
+    },
+    "birthplace": "Sanremo"
+   }
+  },
+  {
+   "name": "Nicola Leali",
+   "season_totals": {
+    "minutes": 3147.5
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1993-02-17T00:00:00Z"
+    },
+    "birthplace": "Castiglione delle Stiviere"
+   }
+  },
+  {
+   "name": "Lorenzo Crisetig",
+   "season_totals": {
+    "minutes": 369.4
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1993-01-20T00:00:00Z"
+    },
+    "birthplace": "Cividale del Friuli"
+   }
+  },
+  {
+   "name": "Emanuele Suagher",
+   "season_totals": {
+    "minutes": 769.6
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1992-11-26T00:00:00Z"
+    },
+    "birthplace": "Romano di Lombardia"
+   }
+  },
+  {
+   "name": "Stephan El Shaarawy",
+   "season_totals": {
+    "minutes": 1235.3
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1992-10-27T00:00:00Z"
+    },
+    "birthplace": "Savona"
+   }
+  },
+  {
+   "name": "Mattia De Sciglio",
+   "season_totals": {
+    "minutes": 1943.5
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1992-10-20T00:00:00Z"
+    },
+    "birthplace": "Milano"
+   }
+  },
+  {
+   "name": "Kevin Lasagna",
+   "season_totals": {
+    "minutes": 1636.9
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1992-08-10T00:00:00Z"
+    },
+    "birthplace": "Suzzara"
+   }
+  },
+  {
+   "name": "Simone Verdi",
+   "season_totals": {
+    "minutes": 296.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1992-07-12T00:00:00Z"
+    },
+    "birthplace": "Broni"
+   }
+  },
+  {
+   "name": "Marco Sportiello",
+   "season_totals": {
+    "minutes": 3442.7
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1992-05-10T00:00:00Z"
+    },
+    "birthplace": "Desio"
+   }
+  },
+  {
+   "name": "Luca Rizzo",
+   "season_totals": {
+    "minutes": 1526.4
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1992-04-24T00:00:00Z"
+    },
+    "birthplace": "Genova"
+   }
+  },
+  {
+   "name": "Federico Viviani",
+   "season_totals": {
+    "minutes": 1690.3
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1992-03-24T00:00:00Z"
+    },
+    "birthplace": "Lecco"
+   }
+  },
+  {
+   "name": "Daniele Baselli",
+   "season_totals": {
+    "minutes": 2373.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1992-03-12T00:00:00Z"
+    },
+    "birthplace": "Manerbio"
+   }
+  },
+  {
+   "name": "Samuele Longo",
+   "season_totals": {
+    "minutes": 386.7
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1992-01-12T00:00:00Z"
+    },
+    "birthplace": "Valdobbiadene"
+   }
+  },
+  {
+   "name": "Riccardo Saponara",
+   "season_totals": {
+    "minutes": 2757.5
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1991-12-21T00:00:00Z"
+    },
+    "birthplace": "Forlì"
+   }
+  },
+  {
+   "name": "Jacopo Sala",
+   "season_totals": {
+    "minutes": 1750.9
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1991-12-05T00:00:00Z"
+    },
+    "birthplace": "Alzano Lombardo"
+   }
+  },
+  {
+   "name": "Manolo Gabbiadini",
+   "season_totals": {
+    "minutes": 624.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1991-11-26T00:00:00Z"
+    },
+    "birthplace": "Calcinate"
+   }
+  },
+  {
+   "name": "Alberto Brignoli",
+   "season_totals": {
+    "minutes": 90.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1991-08-19T00:00:00Z"
+    },
+    "birthplace": "Trescore Balneario"
+   }
+  },
+  {
+   "name": "Simone Colombi",
+   "season_totals": {
+    "minutes": 191.1
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1991-07-01T00:00:00Z"
+    },
+    "birthplace": "Seriate"
+   }
+  },
+  {
+   "name": "Davide Bertoncini",
+   "season_totals": {
+    "minutes": 381.1
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1991-05-09T00:00:00Z"
+    },
+    "birthplace": "Fiorenzuola d'Arda"
+   }
+  },
+  {
+   "name": "Fabio Borini",
+   "season_totals": {
+    "minutes": 2012.3
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1991-03-29T00:00:00Z"
+    },
+    "birthplace": "Bentivoglio"
+   }
+  },
+  {
+   "name": "Michelangelo Albertazzi",
+   "season_totals": {
+    "minutes": 731.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1991-01-07T00:00:00Z"
+    },
+    "birthplace": "Bologna"
+   }
+  },
+  {
+   "name": "Davide Santon",
+   "season_totals": {
+    "minutes": 1026.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1991-01-02T00:00:00Z"
+    },
+    "birthplace": "Portomaggiore"
+   }
+  },
+  {
+   "name": "Nicola Rigoni",
+   "season_totals": {
+    "minutes": 2089.6
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1990-11-12T00:00:00Z"
+    },
+    "birthplace": "Schio"
+   }
+  },
+  {
+   "name": "Vasco Regini",
+   "season_totals": {
+    "minutes": 1280.2
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1990-09-09T00:00:00Z"
+    },
+    "birthplace": "Cesena"
+   }
+  },
+  {
+   "name": "Andrea Seculin",
+   "season_totals": {
+    "minutes": 284.2
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1990-07-14T00:00:00Z"
+    },
+    "birthplace": "Gorizia"
+   }
+  },
+  {
+   "name": "Luca Marrone",
+   "season_totals": {
+    "minutes": 1666.7
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1990-03-28T00:00:00Z"
+    },
+    "birthplace": "Torino"
+   }
+  },
+  {
+   "name": "Simone Romagnoli",
+   "season_totals": {
+    "minutes": 2806.7
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1990-02-09T00:00:00Z"
+    },
+    "birthplace": "Cremona"
+   }
+  },
+  {
+   "name": "Alberto Paloschi",
+   "season_totals": {
+    "minutes": 2456.6
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1990-01-04T00:00:00Z"
+    },
+    "birthplace": "Chiari"
+   }
+  },
+  {
+   "name": "Matteo Darmian",
+   "season_totals": {
+    "minutes": 2023.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1989-12-02T00:00:00Z"
+    },
+    "birthplace": "Legnano"
+   }
+  },
+  {
+   "name": "Andrea Poli",
+   "season_totals": {
+    "minutes": 644.9
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1989-09-29T00:00:00Z"
+    },
+    "birthplace": "Vittorio Veneto"
+   }
+  },
+  {
+   "name": "Lorenzo Pasciuti",
+   "season_totals": {
+    "minutes": 1783.2
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1989-09-24T00:00:00Z"
+    },
+    "birthplace": "Castelnuovo Magra"
+   }
+  },
+  {
+   "name": "Eugenio Lamanna",
+   "season_totals": {
+    "minutes": 1237.6
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1989-08-07T00:00:00Z"
+    },
+    "birthplace": "Como"
+   }
+  },
+  {
+   "name": "Alessandro Longhi",
+   "season_totals": {
+    "minutes": 327.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1989-06-25T00:00:00Z"
+    },
+    "birthplace": "Desenzano del Garda"
+   }
+  },
+  {
+   "name": "Lorenzo Ariaudo",
+   "season_totals": {
+    "minutes": 693.9
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1989-06-11T00:00:00Z"
+    },
+    "birthplace": "Torino"
+   }
+  },
+  {
+   "name": "Fabrizio Poli",
+   "season_totals": {
+    "minutes": 904.3
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1989-05-26T00:00:00Z"
+    },
+    "birthplace": "Bordighera"
+   }
+  },
+  {
+   "name": "Luca Martinelli",
+   "season_totals": {
+    "minutes": 95.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1988-12-20T00:00:00Z"
+    },
+    "birthplace": "Milano"
+   }
+  },
+  {
+   "name": "Davide Brivio",
+   "season_totals": {
+    "minutes": 1085.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1988-03-17T00:00:00Z"
+    },
+    "birthplace": "Milano"
+   }
+  },
+  {
+   "name": "Vito Mannone",
+   "season_totals": {
+    "minutes": 1840.6
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1988-03-02T00:00:00Z"
+    },
+    "birthplace": "Desio"
+   }
+  },
+  {
+   "name": "Francesco Acerbi",
+   "season_totals": {
+    "minutes": 3421.1
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1988-02-10T00:00:00Z"
+    },
+    "birthplace": "Vizzolo Predabissi"
+   }
+  },
+  {
+   "name": "Luca Siligardi",
+   "season_totals": {
+    "minutes": 1487.7
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1988-01-26T00:00:00Z"
+    },
+    "birthplace": "Correggio"
+   }
+  },
+  {
+   "name": "Robert Acquafresca",
+   "season_totals": {
+    "minutes": 223.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1987-09-11T00:00:00Z"
+    },
+    "birthplace": "Torino"
+   }
+  },
+  {
+   "name": "Eros Pisano",
+   "season_totals": {
+    "minutes": 3069.5
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1987-03-31T00:00:00Z"
+    },
+    "birthplace": "Busto Arsizio"
+   }
+  },
+  {
+   "name": "Luca Antonelli",
+   "season_totals": {
+    "minutes": 2484.6
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1987-02-11T00:00:00Z"
+    },
+    "birthplace": "Monza"
+   }
+  },
+  {
+   "name": "Andrea Consigli",
+   "season_totals": {
+    "minutes": 3517.3
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1987-01-27T00:00:00Z"
+    },
+    "birthplace": "Milano"
+   }
+  },
+  {
+   "name": "Davide Astori",
+   "season_totals": {
+    "minutes": 3057.5
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1987-01-07T00:00:00Z"
+    },
+    "birthplace": "San Giovanni Bianco"
+   }
+  },
+  {
+   "name": "Nicolò Cherubin",
+   "season_totals": {
+    "minutes": 1130.2
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1986-12-02T00:00:00Z"
+    },
+    "birthplace": "Vicenza"
+   }
+  },
+  {
+   "name": "Fabrizio Cacciatore",
+   "season_totals": {
+    "minutes": 2444.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1986-10-08T00:00:00Z"
+    },
+    "birthplace": "Torino"
+   }
+  },
+  {
+   "name": "Luca Cigarini",
+   "season_totals": {
+    "minutes": 1921.1
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1986-06-20T00:00:00Z"
+    },
+    "birthplace": "Montecchio Emilia"
+   }
+  },
+  {
+   "name": "Mirko Valdifiori",
+   "season_totals": {
+    "minutes": 476.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1986-04-21T00:00:00Z"
+    },
+    "birthplace": "Russi"
+   }
+  },
+  {
+   "name": "Andrea Costa",
+   "season_totals": {
+    "minutes": 2206.4
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1986-02-01T00:00:00Z"
+    },
+    "birthplace": "Reggio Emilia"
+   }
+  },
+  {
+   "name": "Claudio Marchisio",
+   "season_totals": {
+    "minutes": 2027.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1986-01-19T00:00:00Z"
+    },
+    "birthplace": "Torino"
+   }
+  },
+  {
+   "name": "Daniele Padelli",
+   "season_totals": {
+    "minutes": 3352.9
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1985-10-25T00:00:00Z"
+    },
+    "birthplace": "Lecco"
+   }
+  },
+  {
+   "name": "Riccardo Meggiorini",
+   "season_totals": {
+    "minutes": 1721.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1985-09-04T00:00:00Z"
+    },
+    "birthplace": "Isola della Scala"
+   }
+  },
+  {
+   "name": "Marco Zambelli",
+   "season_totals": {
+    "minutes": 1317.9
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1985-08-22T00:00:00Z"
+    },
+    "birthplace": "Gavardo"
+   }
+  },
+  {
+   "name": "Luca Rossettini",
+   "season_totals": {
+    "minutes": 2682.2
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1985-05-09T00:00:00Z"
+    },
+    "birthplace": "Padova"
+   }
+  },
+  {
+   "name": "Davide Bassi",
+   "season_totals": {
+    "minutes": 93.9
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1985-04-12T00:00:00Z"
+    },
+    "birthplace": "Sarzana"
+   }
+  },
+  {
+   "name": "Marcello Gazzola",
+   "season_totals": {
+    "minutes": 513.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1985-04-03T00:00:00Z"
+    },
+    "birthplace": "Borgo Val di Taro"
+   }
+  },
+  {
+   "name": "Marco Parolo",
+   "season_totals": {
+    "minutes": 2722.3
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1985-01-25T00:00:00Z"
+    },
+    "birthplace": "Gallarate"
+   }
+  },
+  {
+   "name": "Riccardo Montolivo",
+   "season_totals": {
+    "minutes": 2826.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1985-01-18T00:00:00Z"
+    },
+    "birthplace": "Milano"
+   }
+  },
+  {
+   "name": "Luca Rigoni",
+   "season_totals": {
+    "minutes": 1976.6
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1984-12-07T00:00:00Z"
+    },
+    "birthplace": "Schio"
+   }
+  },
+  {
+   "name": "Andrea Lazzari",
+   "season_totals": {
+    "minutes": 364.9
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1984-12-03T00:00:00Z"
+    },
+    "birthplace": "Bergamo"
+   }
+  },
+  {
+   "name": "Alessandro Matri",
+   "season_totals": {
+    "minutes": 879.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1984-08-19T00:00:00Z"
+    },
+    "birthplace": "Sant'Angelo Lodigiano"
+   }
+  },
+  {
+   "name": "Filippo Porcari",
+   "season_totals": {
+    "minutes": 193.9
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1984-04-28T00:00:00Z"
+    },
+    "birthplace": "Fidenza"
+   }
+  },
+  {
+   "name": "Simone Padoin",
+   "season_totals": {
+    "minutes": 624.7
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1984-03-18T00:00:00Z"
+    },
+    "birthplace": "Gemona del Friuli"
+   }
+  },
+  {
+   "name": "Mattia Cassani",
+   "season_totals": {
+    "minutes": 2184.4
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1983-08-26T00:00:00Z"
+    },
+    "birthplace": "Borgomanero"
+   }
+  },
+  {
+   "name": "Daniele Gastaldello",
+   "season_totals": {
+    "minutes": 2330.7
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1983-06-25T00:00:00Z"
+    },
+    "birthplace": "Camposampiero"
+   }
+  },
+  {
+   "name": "Paolo Sammarco",
+   "season_totals": {
+    "minutes": 2454.9
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1983-03-17T00:00:00Z"
+    },
+    "birthplace": "Como"
+   }
+  },
+  {
+   "name": "Federico Marchetti",
+   "season_totals": {
+    "minutes": 2696.7
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1983-02-07T00:00:00Z"
+    },
+    "birthplace": "Bassano del Grappa"
+   }
+  },
+  {
+   "name": "Alessandro Gazzi",
+   "season_totals": {
+    "minutes": 1043.4
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1983-01-28T00:00:00Z"
+    },
+    "birthplace": "Feltre"
+   }
+  },
+  {
+   "name": "Davide Biondini",
+   "season_totals": {
+    "minutes": 1168.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1983-01-24T00:00:00Z"
+    },
+    "birthplace": "Cesena"
+   }
+  },
+  {
+   "name": "Alessandro Frara",
+   "season_totals": {
+    "minutes": 1229.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1982-11-07T00:00:00Z"
+    },
+    "birthplace": "Torino"
+   }
+  },
+  {
+   "name": "Alberto Gilardino",
+   "season_totals": {
+    "minutes": 2467.7
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1982-07-05T00:00:00Z"
+    },
+    "birthplace": "Biella"
+   }
+  },
+  {
+   "name": "Manuel Pasqual",
+   "season_totals": {
+    "minutes": 1091.6
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1982-03-13T00:00:00Z"
+    },
+    "birthplace": "San Donà di Piave"
+   }
+  },
+  {
+   "name": "Christian Maggio",
+   "season_totals": {
+    "minutes": 432.5
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1982-02-11T00:00:00Z"
+    },
+    "birthplace": "Montecchio Maggiore"
+   }
+  },
+  {
+   "name": "Giovanni Pasquale",
+   "season_totals": {
+    "minutes": 255.5
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1982-01-05T00:00:00Z"
+    },
+    "birthplace": "Venaria Reale"
+   }
+  },
+  {
+   "name": "Cristian Zaccardo",
+   "season_totals": {
+    "minutes": 2549.7
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1981-12-21T00:00:00Z"
+    },
+    "birthplace": "Formigine"
+   }
+  },
+  {
+   "name": "Francesco Benussi",
+   "season_totals": {
+    "minutes": 312.5
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1981-10-15T00:00:00Z"
+    },
+    "birthplace": "Mestre"
+   }
+  },
+  {
+   "name": "Alessandro Gamberini",
+   "season_totals": {
+    "minutes": 1897.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1981-08-27T00:00:00Z"
+    },
+    "birthplace": "Bologna"
+   }
+  },
+  {
+   "name": "Cristian Raimondi",
+   "season_totals": {
+    "minutes": 810.2
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1981-04-30T00:00:00Z"
+    },
+    "birthplace": "San Giovanni Bianco"
+   }
+  },
+  {
+   "name": "Gianluca Pegolo",
+   "season_totals": {
+    "minutes": 160.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1981-03-25T00:00:00Z"
+    },
+    "birthplace": "Bassano del Grappa"
+   }
+  },
+  {
+   "name": "Matteo Brighi",
+   "season_totals": {
+    "minutes": 1570.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1981-02-14T00:00:00Z"
+    },
+    "birthplace": "Rimini"
+   }
+  },
+  {
+   "name": "Massimo Gobbi",
+   "season_totals": {
+    "minutes": 2948.7
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1980-10-31T00:00:00Z"
+    },
+    "birthplace": "Milano"
+   }
+  },
+  {
+   "name": "Gianpaolo Bellini",
+   "season_totals": {
+    "minutes": 1003.2
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1980-03-27T00:00:00Z"
+    },
+    "birthplace": "Sarnico"
+   }
+  },
+  {
+   "name": "Stefano Mauri",
+   "season_totals": {
+    "minutes": 539.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1980-01-08T00:00:00Z"
+    },
+    "birthplace": "Monza"
+   }
+  },
+  {
+   "name": "Massimo Maccarone",
+   "season_totals": {
+    "minutes": 2861.9
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1979-09-06T00:00:00Z"
+    },
+    "birthplace": "Galliate"
+   }
+  },
+  {
+   "name": "Sergio Pellissier",
+   "season_totals": {
+    "minutes": 1010.3
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1979-04-12T00:00:00Z"
+    },
+    "birthplace": "Aosta"
+   }
+  },
+  {
+   "name": "Franco Brienza",
+   "season_totals": {
+    "minutes": 1800.4
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1979-03-19T00:00:00Z"
+    },
+    "birthplace": "Cantù"
+   }
+  },
+  {
+   "name": "Christian Abbiati",
+   "season_totals": {
+    "minutes": 78.5
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1977-07-08T00:00:00Z"
+    },
+    "birthplace": "Abbiategrasso"
+   }
+  },
+  {
+   "name": "Luca Toni",
+   "season_totals": {
+    "minutes": 1866.6
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1977-05-26T00:00:00Z"
+    },
+    "birthplace": "Pavullo nel Frignano"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1029 @@
+{
+ "comando": {
+  "aggregate": "teams",
+  "pipeline": [
+   {
+    "$match": {
+     "manager_spells.1": {
+      "$exists": true
+     }
+    }
+   },
+   {
+    "$unwind": {
+     "path": "$manager_spells",
+     "includeArrayIndex": "n"
+    }
+   },
+   {
+    "$lookup": {
+     "from": "appearances",
+     "let": {
+      "t": "$_id",
+      "da": "$manager_spells.from",
+      "a": "$manager_spells.to"
+     },
+     "pipeline": [
+      {
+       "$match": {
+        "$expr": {
+         "$and": [
+          {
+           "$eq": [
+            "$team_id",
+            "$$t"
+           ]
+          },
+          {
+           "$gte": [
+            "$match_date",
+            "$$da"
+           ]
+          },
+          {
+           "$lte": [
+            "$match_date",
+            "$$a"
+           ]
+          }
+         ]
+        }
+       }
+      },
+      {
+       "$group": {
+        "_id": null,
+        "tot": {
+         "$sum": "$minutes"
+        },
+        "u23": {
+         "$sum": {
+          "$cond": [
+           {
+            "$and": [
+             {
+              "$isNumber": "$age_at_match"
+             },
+             {
+              "$lt": [
+               "$age_at_match",
+               23
+              ]
+             }
+            ]
+           },
+           "$minutes",
+           0
+          ]
+         }
+        },
+        "u23_locali": {
+         "$sum": {
+          "$cond": [
+           {
+            "$and": [
+             {
+              "$and": [
+               {
+                "$isNumber": "$age_at_match"
+               },
+               {
+                "$lt": [
+                 "$age_at_match",
+                 23
+                ]
+               }
+              ]
+             },
+             {
+              "$eq": [
+               "$nationality",
+               {
+                "$cond": [
+                 {
+                  "$eq": [
+                   "$competition",
+                   "Serie A"
+                  ]
+                 },
+                 "Italy",
+                 "England"
+                ]
+               }
+              ]
+             }
+            ]
+           },
+           "$minutes",
+           0
+          ]
+         }
+        }
+       }
+      }
+     ],
+     "as": "m"
+    }
+   },
+   {
+    "$unwind": "$m"
+   },
+   {
+    "$group": {
+     "_id": "$_id",
+     "squadra": {
+      "$first": "$name"
+     },
+     "competizione": {
+      "$first": "$competition"
+     },
+     "periodi": {
+      "$push": {
+       "n": "$n",
+       "allenatori": "$manager_spells.names",
+       "da": "$manager_spells.from",
+       "a": "$manager_spells.to",
+       "partite": "$manager_spells.matches",
+       "quota_u23": {
+        "$cond": [
+         {
+          "$gt": [
+           "$m.tot",
+           0
+          ]
+         },
+         {
+          "$round": [
+           {
+            "$multiply": [
+             {
+              "$divide": [
+               "$m.u23",
+               "$m.tot"
+              ]
+             },
+             100
+            ]
+           },
+           1
+          ]
+         },
+         null
+        ]
+       },
+       "quota_u23_locali": {
+        "$cond": [
+         {
+          "$gt": [
+           "$m.tot",
+           0
+          ]
+         },
+         {
+          "$round": [
+           {
+            "$multiply": [
+             {
+              "$divide": [
+               "$m.u23_locali",
+               "$m.tot"
+              ]
+             },
+             100
+            ]
+           },
+           1
+          ]
+         },
+         null
+        ]
+       }
+      }
+     }
+    }
+   },
+   {
+    "$set": {
+     "periodi": {
+      "$sortArray": {
+       "input": "$periodi",
+       "sortBy": {
+        "n": 1
+       }
+      }
+     }
+    }
+   },
+   {
+    "$sort": {
+     "competizione": 1,
+     "squadra": 1
+    }
+   }
+  ],
+  "cursor": {}
+ },
+ "risultato": [
+  {
+   "_id": 59,
+   "squadra": "Aston Villa",
+   "competizione": "Premier League",
+   "periodi": [
+    {
+     "n": 0,
+     "allenatori": [
+      "Tim Sherwood"
+     ],
+     "da": {
+      "$date": "2015-08-08T00:00:00Z"
+     },
+     "a": {
+      "$date": "2015-10-24T00:00:00Z"
+     },
+     "partite": 10,
+     "quota_u23": 19.6,
+     "quota_u23_locali": 5.5
+    },
+    {
+     "n": 1,
+     "allenatori": [
+      "Kevin MacDonald"
+     ],
+     "da": {
+      "$date": "2015-11-02T00:00:00Z"
+     },
+     "a": {
+      "$date": "2015-11-02T00:00:00Z"
+     },
+     "partite": 1,
+     "quota_u23": 9.1,
+     "quota_u23_locali": 6.3
+    },
+    {
+     "n": 2,
+     "allenatori": [
+      "Rémi Garde"
+     ],
+     "da": {
+      "$date": "2015-11-08T00:00:00Z"
+     },
+     "a": {
+      "$date": "2016-03-19T00:00:00Z"
+     },
+     "partite": 20,
+     "quota_u23": 9.3,
+     "quota_u23_locali": 1.1
+    },
+    {
+     "n": 3,
+     "allenatori": [
+      "Eric Black"
+     ],
+     "da": {
+      "$date": "2016-04-02T00:00:00Z"
+     },
+     "a": {
+      "$date": "2016-05-15T00:00:00Z"
+     },
+     "partite": 7,
+     "quota_u23": 7.9,
+     "quota_u23_locali": 1.2
+    }
+   ]
+  },
+  {
+   "_id": 33,
+   "squadra": "Chelsea",
+   "competizione": "Premier League",
+   "periodi": [
+    {
+     "n": 0,
+     "allenatori": [
+      "José Mario Felix dos Santos Mourinho"
+     ],
+     "da": {
+      "$date": "2015-08-08T00:00:00Z"
+     },
+     "a": {
+      "$date": "2015-12-14T00:00:00Z"
+     },
+     "partite": 16,
+     "quota_u23": 11.0,
+     "quota_u23_locali": 0.4
+    },
+    {
+     "n": 1,
+     "allenatori": [
+      "Steve Holland"
+     ],
+     "da": {
+      "$date": "2015-12-19T00:00:00Z"
+     },
+     "a": {
+      "$date": "2015-12-19T00:00:00Z"
+     },
+     "partite": 1,
+     "quota_u23": 9.1,
+     "quota_u23_locali": 0.0
+    },
+    {
+     "n": 2,
+     "allenatori": [
+      "Guus Hiddink"
+     ],
+     "da": {
+      "$date": "2015-12-26T00:00:00Z"
+     },
+     "a": {
+      "$date": "2016-05-15T00:00:00Z"
+     },
+     "partite": 21,
+     "quota_u23": 13.1,
+     "quota_u23_locali": 2.2
+    }
+   ]
+  },
+  {
+   "_id": 29,
+   "squadra": "Everton",
+   "competizione": "Premier League",
+   "periodi": [
+    {
+     "n": 0,
+     "allenatori": [
+      "Roberto Martínez Montoliú"
+     ],
+     "da": {
+      "$date": "2015-08-08T00:00:00Z"
+     },
+     "a": {
+      "$date": "2016-05-11T00:00:00Z"
+     },
+     "partite": 37,
+     "quota_u23": 32.5,
+     "quota_u23_locali": 16.4
+    },
+    {
+     "n": 1,
+     "allenatori": [
+      "David Unsworth"
+     ],
+     "da": {
+      "$date": "2016-05-15T00:00:00Z"
+     },
+     "a": {
+      "$date": "2016-05-15T00:00:00Z"
+     },
+     "partite": 1,
+     "quota_u23": 36.4,
+     "quota_u23_locali": 36.4
+    }
+   ]
+  },
+  {
+   "_id": 24,
+   "squadra": "Liverpool",
+   "competizione": "Premier League",
+   "periodi": [
+    {
+     "n": 0,
+     "allenatori": [
+      "Brendan Rodgers"
+     ],
+     "da": {
+      "$date": "2015-08-09T00:00:00Z"
+     },
+     "a": {
+      "$date": "2015-10-04T00:00:00Z"
+     },
+     "partite": 8,
+     "quota_u23": 15.7,
+     "quota_u23_locali": 8.4
+    },
+    {
+     "n": 1,
+     "allenatori": [
+      "Jürgen Klopp"
+     ],
+     "da": {
+      "$date": "2015-10-17T00:00:00Z"
+     },
+     "a": {
+      "$date": "2016-05-15T00:00:00Z"
+     },
+     "partite": 30,
+     "quota_u23": 18.0,
+     "quota_u23_locali": 5.6
+    }
+   ]
+  },
+  {
+   "_id": 37,
+   "squadra": "Newcastle United",
+   "competizione": "Premier League",
+   "periodi": [
+    {
+     "n": 0,
+     "allenatori": [
+      "Steve McClaren"
+     ],
+     "da": {
+      "$date": "2015-08-09T00:00:00Z"
+     },
+     "a": {
+      "$date": "2016-03-05T00:00:00Z"
+     },
+     "partite": 28,
+     "quota_u23": 26.8,
+     "quota_u23_locali": 3.2
+    },
+    {
+     "n": 1,
+     "allenatori": [
+      "Rafael Benítez Maudes"
+     ],
+     "da": {
+      "$date": "2016-03-14T00:00:00Z"
+     },
+     "a": {
+      "$date": "2016-05-15T00:00:00Z"
+     },
+     "partite": 10,
+     "quota_u23": 25.2,
+     "quota_u23_locali": 7.1
+    }
+   ]
+  },
+  {
+   "_id": 41,
+   "squadra": "Sunderland",
+   "competizione": "Premier League",
+   "periodi": [
+    {
+     "n": 0,
+     "allenatori": [
+      "Dick Advocaat"
+     ],
+     "da": {
+      "$date": "2015-08-08T00:00:00Z"
+     },
+     "a": {
+      "$date": "2015-10-03T00:00:00Z"
+     },
+     "partite": 8,
+     "quota_u23": 1.8,
+     "quota_u23_locali": 0.6
+    },
+    {
+     "n": 1,
+     "allenatori": [
+      "Sam Allardyce"
+     ],
+     "da": {
+      "$date": "2015-10-17T00:00:00Z"
+     },
+     "a": {
+      "$date": "2016-05-15T00:00:00Z"
+     },
+     "partite": 30,
+     "quota_u23": 10.0,
+     "quota_u23_locali": 4.2
+    }
+   ]
+  },
+  {
+   "_id": 26,
+   "squadra": "Swansea City",
+   "competizione": "Premier League",
+   "periodi": [
+    {
+     "n": 0,
+     "allenatori": [
+      "Garry Monk"
+     ],
+     "da": {
+      "$date": "2015-08-08T00:00:00Z"
+     },
+     "a": {
+      "$date": "2015-12-05T00:00:00Z"
+     },
+     "partite": 15,
+     "quota_u23": 0.2,
+     "quota_u23_locali": 0.0
+    },
+    {
+     "n": 1,
+     "allenatori": [
+      "Alan Curtis"
+     ],
+     "da": {
+      "$date": "2015-12-12T00:00:00Z"
+     },
+     "a": {
+      "$date": "2016-01-18T00:00:00Z"
+     },
+     "partite": 7,
+     "quota_u23": 1.3,
+     "quota_u23_locali": 1.3
+    },
+    {
+     "n": 2,
+     "allenatori": [
+      "Francesco Guidolin"
+     ],
+     "da": {
+      "$date": "2016-01-24T00:00:00Z"
+     },
+     "a": {
+      "$date": "2016-03-02T00:00:00Z"
+     },
+     "partite": 6,
+     "quota_u23": 1.9,
+     "quota_u23_locali": 0.0
+    },
+    {
+     "n": 3,
+     "allenatori": [
+      "Alan Curtis",
+      "Francesco Guidolin"
+     ],
+     "da": {
+      "$date": "2016-03-05T00:00:00Z"
+     },
+     "a": {
+      "$date": "2016-03-12T00:00:00Z"
+     },
+     "partite": 2,
+     "quota_u23": 0.0,
+     "quota_u23_locali": 0.0
+    },
+    {
+     "n": 4,
+     "allenatori": [
+      "Francesco Guidolin"
+     ],
+     "da": {
+      "$date": "2016-03-19T00:00:00Z"
+     },
+     "a": {
+      "$date": "2016-05-15T00:00:00Z"
+     },
+     "partite": 8,
+     "quota_u23": 3.3,
+     "quota_u23_locali": 0.0
+    }
+   ]
+  },
+  {
+   "_id": 243,
+   "squadra": "AC Milan",
+   "competizione": "Serie A",
+   "periodi": [
+    {
+     "n": 0,
+     "allenatori": [
+      "Siniša Mihajlović"
+     ],
+     "da": {
+      "$date": "2015-08-23T00:00:00Z"
+     },
+     "a": {
+      "$date": "2016-04-09T00:00:00Z"
+     },
+     "partite": 32,
+     "quota_u23": 21.6,
+     "quota_u23_locali": 17.2
+    },
+    {
+     "n": 1,
+     "allenatori": [
+      "Cristian Brocchi"
+     ],
+     "da": {
+      "$date": "2016-04-17T00:00:00Z"
+     },
+     "a": {
+      "$date": "2016-05-14T00:00:00Z"
+     },
+     "partite": 6,
+     "quota_u23": 25.7,
+     "quota_u23_locali": 25.7
+    }
+   ]
+  },
+  {
+   "_id": 229,
+   "squadra": "AS Roma",
+   "competizione": "Serie A",
+   "periodi": [
+    {
+     "n": 0,
+     "allenatori": [
+      "Rudi Garcia"
+     ],
+     "da": {
+      "$date": "2015-08-22T00:00:00Z"
+     },
+     "a": {
+      "$date": "2016-01-09T00:00:00Z"
+     },
+     "partite": 19,
+     "quota_u23": 26.3,
+     "quota_u23_locali": 0.3
+    },
+    {
+     "n": 1,
+     "allenatori": [
+      "Luciano Spalletti"
+     ],
+     "da": {
+      "$date": "2016-01-17T00:00:00Z"
+     },
+     "a": {
+      "$date": "2016-05-14T00:00:00Z"
+     },
+     "partite": 19,
+     "quota_u23": 15.8,
+     "quota_u23_locali": 0.9
+    }
+   ]
+  },
+  {
+   "_id": 240,
+   "squadra": "Bologna",
+   "competizione": "Serie A",
+   "periodi": [
+    {
+     "n": 0,
+     "allenatori": [
+      "Delio Rossi"
+     ],
+     "da": {
+      "$date": "2015-08-22T00:00:00Z"
+     },
+     "a": {
+      "$date": "2015-10-27T00:00:00Z"
+     },
+     "partite": 10,
+     "quota_u23": 39.0,
+     "quota_u23_locali": 9.7
+    },
+    {
+     "n": 1,
+     "allenatori": [
+      "Roberto Donadoni"
+     ],
+     "da": {
+      "$date": "2015-11-01T00:00:00Z"
+     },
+     "a": {
+      "$date": "2016-05-15T00:00:00Z"
+     },
+     "partite": 28,
+     "quota_u23": 24.3,
+     "quota_u23_locali": 2.1
+    }
+   ]
+  },
+  {
+   "_id": 1683,
+   "squadra": "Carpi",
+   "competizione": "Serie A",
+   "periodi": [
+    {
+     "n": 0,
+     "allenatori": [
+      "Fabrizio Castori"
+     ],
+     "da": {
+      "$date": "2015-08-23T00:00:00Z"
+     },
+     "a": {
+      "$date": "2015-09-26T00:00:00Z"
+     },
+     "partite": 6,
+     "quota_u23": 15.7,
+     "quota_u23_locali": 2.8
+    },
+    {
+     "n": 1,
+     "allenatori": [
+      "Giuseppe Sannino"
+     ],
+     "da": {
+      "$date": "2015-10-03T00:00:00Z"
+     },
+     "a": {
+      "$date": "2015-11-01T00:00:00Z"
+     },
+     "partite": 5,
+     "quota_u23": 13.5,
+     "quota_u23_locali": 4.2
+    },
+    {
+     "n": 2,
+     "allenatori": [
+      "Fabrizio Castori"
+     ],
+     "da": {
+      "$date": "2015-11-08T00:00:00Z"
+     },
+     "a": {
+      "$date": "2016-05-15T00:00:00Z"
+     },
+     "partite": 27,
+     "quota_u23": 2.2,
+     "quota_u23_locali": 1.2
+    }
+   ]
+  },
+  {
+   "_id": 226,
+   "squadra": "Hellas Verona",
+   "competizione": "Serie A",
+   "periodi": [
+    {
+     "n": 0,
+     "allenatori": [
+      "Andrea Mandorlini"
+     ],
+     "da": {
+      "$date": "2015-08-22T00:00:00Z"
+     },
+     "a": {
+      "$date": "2015-11-29T00:00:00Z"
+     },
+     "partite": 14,
+     "quota_u23": 8.7,
+     "quota_u23_locali": 5.1
+    },
+    {
+     "n": 1,
+     "allenatori": [
+      "Luigi Delneri"
+     ],
+     "da": {
+      "$date": "2015-12-06T00:00:00Z"
+     },
+     "a": {
+      "$date": "2016-05-15T00:00:00Z"
+     },
+     "partite": 24,
+     "quota_u23": 22.3,
+     "quota_u23_locali": 11.2
+    }
+   ]
+  },
+  {
+   "_id": 236,
+   "squadra": "Lazio",
+   "competizione": "Serie A",
+   "periodi": [
+    {
+     "n": 0,
+     "allenatori": [
+      "Stefano Pioli"
+     ],
+     "da": {
+      "$date": "2015-08-22T00:00:00Z"
+     },
+     "a": {
+      "$date": "2016-04-03T00:00:00Z"
+     },
+     "partite": 31,
+     "quota_u23": 29.7,
+     "quota_u23_locali": 4.1
+    },
+    {
+     "n": 1,
+     "allenatori": [
+      "Simone Inzaghi"
+     ],
+     "da": {
+      "$date": "2016-04-10T00:00:00Z"
+     },
+     "a": {
+      "$date": "2016-05-15T00:00:00Z"
+     },
+     "partite": 7,
+     "quota_u23": 14.3,
+     "quota_u23_locali": 1.1
+    }
+   ]
+  },
+  {
+   "_id": 2256,
+   "squadra": "Palermo",
+   "competizione": "Serie A",
+   "periodi": [
+    {
+     "n": 0,
+     "allenatori": [
+      "Giuseppe Iachini"
+     ],
+     "da": {
+      "$date": "2015-08-23T00:00:00Z"
+     },
+     "a": {
+      "$date": "2015-11-08T00:00:00Z"
+     },
+     "partite": 12,
+     "quota_u23": 11.8,
+     "quota_u23_locali": 0.6
+    },
+    {
+     "n": 1,
+     "allenatori": [
+      "Davide Ballardini"
+     ],
+     "da": {
+      "$date": "2015-11-22T00:00:00Z"
+     },
+     "a": {
+      "$date": "2016-01-10T00:00:00Z"
+     },
+     "partite": 7,
+     "quota_u23": 19.4,
+     "quota_u23_locali": 9.6
+    },
+    {
+     "n": 2,
+     "allenatori": [
+      "Guillermo Barros Schelotto"
+     ],
+     "da": {
+      "$date": "2016-01-17T00:00:00Z"
+     },
+     "a": {
+      "$date": "2016-01-17T00:00:00Z"
+     },
+     "partite": 1,
+     "quota_u23": 24.5,
+     "quota_u23_locali": 16.2
+    },
+    {
+     "n": 3,
+     "allenatori": [],
+     "da": {
+      "$date": "2016-01-24T00:00:00Z"
+     },
+     "a": {
+      "$date": "2016-01-24T00:00:00Z"
+     },
+     "partite": 1,
+     "quota_u23": 28.1,
+     "quota_u23_locali": 9.1
+    },
+    {
+     "n": 4,
+     "allenatori": [
+      "Giovanni Tedesco"
+     ],
+     "da": {
+      "$date": "2016-01-30T00:00:00Z"
+     },
+     "a": {
+      "$date": "2016-02-07T00:00:00Z"
+     },
+     "partite": 3,
+     "quota_u23": 26.9,
+     "quota_u23_locali": 10.1
+    },
+    {
+     "n": 5,
+     "allenatori": [
+      "Giovanni Bosi"
+     ],
+     "da": {
+      "$date": "2016-02-14T00:00:00Z"
+     },
+     "a": {
+      "$date": "2016-02-14T00:00:00Z"
+     },
+     "partite": 1,
+     "quota_u23": 25.1,
+     "quota_u23_locali": 6.9
+    },
+    {
+     "n": 6,
+     "allenatori": [
+      "Giuseppe Iachini"
+     ],
+     "da": {
+      "$date": "2016-02-21T00:00:00Z"
+     },
+     "a": {
+      "$date": "2016-03-06T00:00:00Z"
+     },
+     "partite": 3,
+     "quota_u23": 19.0,
+     "quota_u23_locali": 12.1
+    },
+    {
+     "n": 7,
+     "allenatori": [
+      "Walter Novellino"
+     ],
+     "da": {
+      "$date": "2016-03-13T00:00:00Z"
+     },
+     "a": {
+      "$date": "2016-04-10T00:00:00Z"
+     },
+     "partite": 4,
+     "quota_u23": 15.5,
+     "quota_u23_locali": 7.1
+    },
+    {
+     "n": 8,
+     "allenatori": [
+      "Davide Ballardini"
+     ],
+     "da": {
+      "$date": "2016-04-17T00:00:00Z"
+     },
+     "a": {
+      "$date": "2016-05-15T00:00:00Z"
+     },
+     "partite": 6,
+     "quota_u23": 5.9,
+     "quota_u23_locali": 2.7
+    }
+   ]
+  },
+  {
+   "_id": 234,
+   "squadra": "Sampdoria",
+   "competizione": "Serie A",
+   "periodi": [
+    {
+     "n": 0,
+     "allenatori": [
+      "Walter Zenga"
+     ],
+     "da": {
+      "$date": "2015-08-23T00:00:00Z"
+     },
+     "a": {
+      "$date": "2015-11-08T00:00:00Z"
+     },
+     "partite": 12,
+     "quota_u23": 11.1,
+     "quota_u23_locali": 0.5
+    },
+    {
+     "n": 1,
+     "allenatori": [
+      "Vincenzo Montella"
+     ],
+     "da": {
+      "$date": "2015-11-22T00:00:00Z"
+     },
+     "a": {
+      "$date": "2016-05-14T00:00:00Z"
+     },
+     "partite": 26,
+     "quota_u23": 8.0,
+     "quota_u23_locali": 0.2
+    }
+   ]
+  },
+  {
+   "_id": 230,
+   "squadra": "Udinese",
+   "competizione": "Serie A",
+   "periodi": [
+    {
+     "n": 0,
+     "allenatori": [
+      "Stefano Colantuono"
+     ],
+     "da": {
+      "$date": "2015-08-23T00:00:00Z"
+     },
+     "a": {
+      "$date": "2016-03-13T00:00:00Z"
+     },
+     "partite": 29,
+     "quota_u23": 18.0,
+     "quota_u23_locali": 0.0
+    },
+    {
+     "n": 1,
+     "allenatori": [
+      "Luigi De Canio"
+     ],
+     "da": {
+      "$date": "2016-03-20T00:00:00Z"
+     },
+     "a": {
+      "$date": "2016-05-15T00:00:00Z"
+     },
+     "partite": 9,
+     "quota_u23": 10.6,
+     "quota_u23_locali": 0.0
+    }
+   ]
+  }
+ ]
+}

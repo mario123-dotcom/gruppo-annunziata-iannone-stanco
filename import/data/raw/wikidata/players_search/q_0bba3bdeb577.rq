@@ -1,0 +1,21 @@
+SELECT ?search ?p ?dob WHERE {
+  hint:Query hint:optimizer "None" .
+  { SERVICE wikibase:mwapi {
+      bd:serviceParam wikibase:endpoint "www.wikidata.org" ;
+                      wikibase:api "EntitySearch" ;
+                      mwapi:search "Vasyl Pryyma" ;
+                      mwapi:language "en" .
+      ?p wikibase:apiOutputItem mwapi:item .
+    }
+    BIND("Vasyl Pryyma" AS ?search) }
+  UNION{ SERVICE wikibase:mwapi {
+      bd:serviceParam wikibase:endpoint "www.wikidata.org" ;
+                      wikibase:api "EntitySearch" ;
+                      mwapi:search "Vincenzo Ceci" ;
+                      mwapi:language "en" .
+      ?p wikibase:apiOutputItem mwapi:item .
+    }
+    BIND("Vincenzo Ceci" AS ?search) }
+  ?p wdt:P106 wd:Q937857 .
+  OPTIONAL { ?p wdt:P569 ?dob }
+}

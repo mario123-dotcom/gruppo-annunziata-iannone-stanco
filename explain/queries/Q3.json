@@ -1,0 +1,482 @@
+{
+ "explainVersion": "1",
+ "queryPlanner": {
+  "namespace": "dms_giovani.events",
+  "parsedQuery": {
+   "$and": [
+    {
+     "$or": [
+      {
+       "$and": [
+        {
+         "dribble.outcome": {
+          "$eq": "Complete"
+         }
+        },
+        {
+         "type": {
+          "$eq": "Dribble"
+         }
+        }
+       ]
+      },
+      {
+       "$and": [
+        {
+         "pass.goal_assist": {
+          "$eq": true
+         }
+        },
+        {
+         "type": {
+          "$eq": "Pass"
+         }
+        }
+       ]
+      },
+      {
+       "$and": [
+        {
+         "pass.shot_assist": {
+          "$eq": true
+         }
+        },
+        {
+         "type": {
+          "$eq": "Pass"
+         }
+        }
+       ]
+      },
+      {
+       "type": {
+        "$eq": "Shot"
+       }
+      }
+     ]
+    },
+    {
+     "player.u23": {
+      "$eq": true
+     }
+    },
+    {
+     "location": {
+      "$geoWithin": {
+       "$box": [
+        [
+         80,
+         0
+        ],
+        [
+         120,
+         80
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "indexFilterSet": false,
+  "queryHash": "84E56010",
+  "planCacheShapeHash": "84E56010",
+  "planCacheKey": "16F33828",
+  "optimizationTimeMillis": 0,
+  "maxIndexedOrSolutionsReached": false,
+  "maxIndexedAndSolutionsReached": false,
+  "maxScansToExplodeReached": false,
+  "prunedSimilarIndexes": false,
+  "winningPlan": {
+   "isCached": false,
+   "stage": "PROJECTION_DEFAULT",
+   "transformBy": {
+    "_id": 0,
+    "type": 1,
+    "player.name": 1,
+    "team.name": 1,
+    "location": 1
+   },
+   "inputStage": {
+    "stage": "FETCH",
+    "filter": {
+     "$and": [
+      {
+       "location": {
+        "$geoWithin": {
+         "$box": [
+          [
+           80,
+           0
+          ],
+          [
+           120,
+           80
+          ]
+         ]
+        }
+       }
+      },
+      {
+       "$or": [
+        {
+         "$and": [
+          {
+           "dribble.outcome": {
+            "$eq": "Complete"
+           }
+          },
+          {
+           "type": {
+            "$eq": "Dribble"
+           }
+          }
+         ]
+        },
+        {
+         "$and": [
+          {
+           "pass.goal_assist": {
+            "$eq": true
+           }
+          },
+          {
+           "type": {
+            "$eq": "Pass"
+           }
+          }
+         ]
+        },
+        {
+         "$and": [
+          {
+           "pass.shot_assist": {
+            "$eq": true
+           }
+          },
+          {
+           "type": {
+            "$eq": "Pass"
+           }
+          }
+         ]
+        },
+        {
+         "type": {
+          "$eq": "Shot"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "inputStage": {
+     "stage": "IXSCAN",
+     "filter": {
+      "player.u23": {
+       "$eq": true
+      }
+     },
+     "keyPattern": {
+      "location": "2d",
+      "player.u23": 1
+     },
+     "indexName": "op4_loc2d_u23",
+     "isMultiKey": false,
+     "isUnique": false,
+     "isSparse": false,
+     "isPartial": false,
+     "indexVersion": 2,
+     "direction": "forward",
+     "indexBounds": {
+      "location": [
+       "[BinData(128, 8800000000000000), BinData(128, 8BFFFFFFFFFFFFFF)]",
+       "[BinData(128, 8C00000000000000), BinData(128, 8FFFFFFFFFFFFFFF)]",
+       "[BinData(128, 9800000000000000), BinData(128, 9BFFFFFFFFFFFFFF)]",
+       "[BinData(128, 9C00000000000000), BinData(128, 9FFFFFFFFFFFFFFF)]",
+       "[BinData(128, A000000000000000), BinData(128, A3FFFFFFFFFFFFFF)]",
+       "[BinData(128, A400000000000000), BinData(128, A7FFFFFFFFFFFFFF)]",
+       "[BinData(128, A800000000000000), BinData(128, ABFFFFFFFFFFFFFF)]",
+       "[BinData(128, AC00000000000000), BinData(128, AFFFFFFFFFFFFFFF)]",
+       "[BinData(128, B000000000000000), BinData(128, BFFFFFFFFFFFFFFF)]",
+       "[BinData(128, C800000000000000), BinData(128, CBFFFFFFFFFFFFFF)]",
+       "[BinData(128, CC00000000000000), BinData(128, CFFFFFFFFFFFFFFF)]",
+       "[BinData(128, E000000000000000), BinData(128, E3FFFFFFFFFFFFFF)]",
+       "[BinData(128, E400000000000000), BinData(128, E7FFFFFFFFFFFFFF)]",
+       "[BinData(128, E800000000000000), BinData(128, EBFFFFFFFFFFFFFF)]",
+       "[BinData(128, EC00000000000000), BinData(128, ECFFFFFFFFFFFFFF)]",
+       "[BinData(128, EE00000000000000), BinData(128, EEFFFFFFFFFFFFFF)]"
+      ],
+      "player.u23": [
+       "[MinKey, MaxKey]"
+      ]
+     }
+    }
+   }
+  },
+  "rejectedPlans": []
+ },
+ "executionStats": {
+  "executionSuccess": true,
+  "nReturned": 6317,
+  "executionTimeMillis": 533,
+  "totalKeysExamined": 821316,
+  "totalDocsExamined": 132291,
+  "executionStages": {
+   "isCached": false,
+   "stage": "PROJECTION_DEFAULT",
+   "nReturned": 6317,
+   "executionTimeMillisEstimate": 517,
+   "works": 821317,
+   "advanced": 6317,
+   "needTime": 814999,
+   "needYield": 0,
+   "saveState": 28,
+   "restoreState": 28,
+   "isEOF": 1,
+   "transformBy": {
+    "_id": 0,
+    "type": 1,
+    "player.name": 1,
+    "team.name": 1,
+    "location": 1
+   },
+   "inputStage": {
+    "stage": "FETCH",
+    "filter": {
+     "$and": [
+      {
+       "location": {
+        "$geoWithin": {
+         "$box": [
+          [
+           80,
+           0
+          ],
+          [
+           120,
+           80
+          ]
+         ]
+        }
+       }
+      },
+      {
+       "$or": [
+        {
+         "$and": [
+          {
+           "dribble.outcome": {
+            "$eq": "Complete"
+           }
+          },
+          {
+           "type": {
+            "$eq": "Dribble"
+           }
+          }
+         ]
+        },
+        {
+         "$and": [
+          {
+           "pass.goal_assist": {
+            "$eq": true
+           }
+          },
+          {
+           "type": {
+            "$eq": "Pass"
+           }
+          }
+         ]
+        },
+        {
+         "$and": [
+          {
+           "pass.shot_assist": {
+            "$eq": true
+           }
+          },
+          {
+           "type": {
+            "$eq": "Pass"
+           }
+          }
+         ]
+        },
+        {
+         "type": {
+          "$eq": "Shot"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "nReturned": 6317,
+    "executionTimeMillisEstimate": 514,
+    "works": 821317,
+    "advanced": 6317,
+    "needTime": 814999,
+    "needYield": 0,
+    "saveState": 28,
+    "restoreState": 28,
+    "isEOF": 1,
+    "docsExamined": 132291,
+    "alreadyHasObj": 0,
+    "inputStage": {
+     "stage": "IXSCAN",
+     "filter": {
+      "player.u23": {
+       "$eq": true
+      }
+     },
+     "nReturned": 132291,
+     "executionTimeMillisEstimate": 146,
+     "works": 821317,
+     "advanced": 132291,
+     "needTime": 689025,
+     "needYield": 0,
+     "saveState": 28,
+     "restoreState": 28,
+     "isEOF": 1,
+     "keyPattern": {
+      "location": "2d",
+      "player.u23": 1
+     },
+     "indexName": "op4_loc2d_u23",
+     "isMultiKey": false,
+     "isUnique": false,
+     "isSparse": false,
+     "isPartial": false,
+     "indexVersion": 2,
+     "direction": "forward",
+     "indexBounds": {
+      "location": [
+       "[BinData(128, 8800000000000000), BinData(128, 8BFFFFFFFFFFFFFF)]",
+       "[BinData(128, 8C00000000000000), BinData(128, 8FFFFFFFFFFFFFFF)]",
+       "[BinData(128, 9800000000000000), BinData(128, 9BFFFFFFFFFFFFFF)]",
+       "[BinData(128, 9C00000000000000), BinData(128, 9FFFFFFFFFFFFFFF)]",
+       "[BinData(128, A000000000000000), BinData(128, A3FFFFFFFFFFFFFF)]",
+       "[BinData(128, A400000000000000), BinData(128, A7FFFFFFFFFFFFFF)]",
+       "[BinData(128, A800000000000000), BinData(128, ABFFFFFFFFFFFFFF)]",
+       "[BinData(128, AC00000000000000), BinData(128, AFFFFFFFFFFFFFFF)]",
+       "[BinData(128, B000000000000000), BinData(128, BFFFFFFFFFFFFFFF)]",
+       "[BinData(128, C800000000000000), BinData(128, CBFFFFFFFFFFFFFF)]",
+       "[BinData(128, CC00000000000000), BinData(128, CFFFFFFFFFFFFFFF)]",
+       "[BinData(128, E000000000000000), BinData(128, E3FFFFFFFFFFFFFF)]",
+       "[BinData(128, E400000000000000), BinData(128, E7FFFFFFFFFFFFFF)]",
+       "[BinData(128, E800000000000000), BinData(128, EBFFFFFFFFFFFFFF)]",
+       "[BinData(128, EC00000000000000), BinData(128, ECFFFFFFFFFFFFFF)]",
+       "[BinData(128, EE00000000000000), BinData(128, EEFFFFFFFFFFFFFF)]"
+      ],
+      "player.u23": [
+       "[MinKey, MaxKey]"
+      ]
+     },
+     "keysExamined": 821316,
+     "seeks": 3,
+     "dupsTested": 0,
+     "dupsDropped": 0
+    }
+   }
+  }
+ },
+ "queryShapeHash": "8B5EF6000E9EB365A7410A85AE7636C9E2E0556ED6FAB725DA5E17AB82FF70CB",
+ "command": {
+  "find": "events",
+  "filter": {
+   "$and": [
+    {
+     "location": {
+      "$geoWithin": {
+       "$box": [
+        [
+         80,
+         0
+        ],
+        [
+         120,
+         80
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "player.u23": true
+    },
+    {
+     "$or": [
+      {
+       "type": "Shot"
+      },
+      {
+       "type": "Dribble",
+       "dribble.outcome": "Complete"
+      },
+      {
+       "type": "Pass",
+       "pass.shot_assist": true
+      },
+      {
+       "type": "Pass",
+       "pass.goal_assist": true
+      }
+     ]
+    }
+   ]
+  },
+  "projection": {
+   "_id": 0,
+   "type": 1,
+   "player.name": 1,
+   "team.name": 1,
+   "location": 1
+  },
+  "$db": "dms_giovani"
+ },
+ "serverInfo": {
+  "host": "armann",
+  "port": 27017,
+  "version": "8.0.38",
+  "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+ },
+ "serverParameters": {
+  "internalQueryFacetBufferSizeBytes": 104857600,
+  "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+  "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+  "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+  "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+  "internalQueryProhibitBlockingMergeOnMongoS": 0,
+  "internalQueryMaxAddToSetBytes": 104857600,
+  "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+  "internalQueryFrameworkControl": "trySbeRestricted",
+  "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+ },
+ "ok": 1.0,
+ "$clusterTime": {
+  "clusterTime": {
+   "$timestamp": {
+    "t": 1796745173,
+    "i": 1
+   }
+  },
+  "signature": {
+   "hash": {
+    "$binary": {
+     "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+     "subType": "00"
+    }
+   },
+   "keyId": 0
+  }
+ },
+ "operationTime": {
+  "$timestamp": {
+   "t": 1796745173,
+   "i": 1
+  }
+ }
+}

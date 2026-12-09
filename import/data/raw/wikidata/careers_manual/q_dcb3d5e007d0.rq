@@ -1,0 +1,12 @@
+SELECT ?p ?st ?team ?rank ?start ?end ?acquisition ?departure ?apps ?goals WHERE {
+  VALUES ?p { wd:Q1465044 wd:Q17523783 wd:Q1989585 wd:Q2422937 wd:Q28528644 wd:Q313570 wd:Q56753664 wd:Q7386854 wd:Q961889 }
+  ?p p:P54 ?st .
+  ?st ps:P54 ?team ;
+      wikibase:rank ?rank .
+  OPTIONAL { ?st pq:P580 ?start }
+  OPTIONAL { ?st pq:P582 ?end }
+  OPTIONAL { ?st pq:P1642 ?acquisition }
+  OPTIONAL { ?st pq:P1643 ?departure }
+  OPTIONAL { ?st pq:P1350 ?apps }
+  OPTIONAL { ?st pq:P1351 ?goals }
+}

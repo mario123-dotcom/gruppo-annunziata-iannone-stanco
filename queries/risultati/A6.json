@@ -1,0 +1,342 @@
+{
+ "comando": {
+  "aggregate": "events",
+  "pipeline": [
+   {
+    "$geoNear": {
+     "near": [
+      108,
+      40
+     ],
+     "distanceField": "distanza",
+     "key": "location",
+     "maxDistance": 12,
+     "query": {
+      "player.u23": true,
+      "type": "Ball Receipt*",
+      "position": {
+       "$in": [
+        "Center Forward",
+        "Left Center Forward",
+        "Right Center Forward",
+        "Left Wing",
+        "Right Wing",
+        "Center Attacking Midfield",
+        "Left Attacking Midfield",
+        "Right Attacking Midfield"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "$group": {
+     "_id": {
+      "player": "$player.id",
+      "competition": "$competition"
+     },
+     "ricezioni": {
+      "$sum": 1
+     },
+     "somma_distanze": {
+      "$sum": "$distanza"
+     }
+    }
+   },
+   {
+    "$unionWith": {
+     "coll": "appearances",
+     "pipeline": [
+      {
+       "$match": {
+        "season": "2015/2016",
+        "age_at_match": {
+         "$lt": 23
+        },
+        "positions": {
+         "$in": [
+          "Center Forward",
+          "Left Center Forward",
+          "Right Center Forward",
+          "Left Wing",
+          "Right Wing",
+          "Center Attacking Midfield",
+          "Left Attacking Midfield",
+          "Right Attacking Midfield"
+         ]
+        }
+       }
+      },
+      {
+       "$group": {
+        "_id": {
+         "player": "$player_id",
+         "competition": "$competition"
+        },
+        "naz": {
+         "$first": "$nationality"
+        },
+        "minuti": {
+         "$sum": {
+          "$multiply": [
+           "$minutes",
+           {
+            "$divide": [
+             {
+              "$size": {
+               "$filter": {
+                "input": "$positions",
+                "cond": {
+                 "$in": [
+                  "$$this",
+                  [
+                   "Center Forward",
+                   "Left Center Forward",
+                   "Right Center Forward",
+                   "Left Wing",
+                   "Right Wing",
+                   "Center Attacking Midfield",
+                   "Left Attacking Midfield",
+                   "Right Attacking Midfield"
+                  ]
+                 ]
+                }
+               }
+              }
+             },
+             {
+              "$size": "$positions"
+             }
+            ]
+           }
+          ]
+         }
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "$group": {
+     "_id": "$_id",
+     "naz": {
+      "$max": "$naz"
+     },
+     "minuti": {
+      "$sum": "$minuti"
+     },
+     "ricezioni": {
+      "$sum": "$ricezioni"
+     },
+     "somma_distanze": {
+      "$sum": "$somma_distanze"
+     }
+    }
+   },
+   {
+    "$match": {
+     "minuti": {
+      "$gte": 450
+     }
+    }
+   },
+   {
+    "$set": {
+     "gruppo": {
+      "$cond": [
+       {
+        "$eq": [
+         "$naz",
+         {
+          "$cond": [
+           {
+            "$eq": [
+             "$_id.competition",
+             "Serie A"
+            ]
+           },
+           "Italy",
+           "England"
+          ]
+         }
+        ]
+       },
+       "U23 del paese",
+       "U23 stranieri"
+      ]
+     },
+     "per_90_giocatore": {
+      "$multiply": [
+       {
+        "$divide": [
+         "$ricezioni",
+         "$minuti"
+        ]
+       },
+       90
+      ]
+     }
+    }
+   },
+   {
+    "$group": {
+     "_id": {
+      "competition": "$_id.competition",
+      "gruppo": "$gruppo"
+     },
+     "giocatori": {
+      "$sum": 1
+     },
+     "senza_ricezioni": {
+      "$sum": {
+       "$cond": [
+        {
+         "$eq": [
+          "$ricezioni",
+          0
+         ]
+        },
+        1,
+        0
+       ]
+      }
+     },
+     "ricezioni": {
+      "$sum": "$ricezioni"
+     },
+     "minuti": {
+      "$sum": "$minuti"
+     },
+     "somma_distanze": {
+      "$sum": "$somma_distanze"
+     },
+     "mediana_per_90": {
+      "$median": {
+       "input": "$per_90_giocatore",
+       "method": "approximate"
+      }
+     }
+    }
+   },
+   {
+    "$project": {
+     "giocatori": 1,
+     "senza_ricezioni": 1,
+     "ricezioni": 1,
+     "minuti": {
+      "$round": [
+       "$minuti",
+       0
+      ]
+     },
+     "distanza_media": {
+      "$cond": [
+       {
+        "$gt": [
+         "$ricezioni",
+         0
+        ]
+       },
+       {
+        "$round": [
+         {
+          "$divide": [
+           "$somma_distanze",
+           "$ricezioni"
+          ]
+         },
+         1
+        ]
+       },
+       null
+      ]
+     },
+     "per_90": {
+      "$round": [
+       {
+        "$multiply": [
+         {
+          "$divide": [
+           "$ricezioni",
+           "$minuti"
+          ]
+         },
+         90
+        ]
+       },
+       2
+      ]
+     },
+     "mediana_per_90": {
+      "$round": [
+       "$mediana_per_90",
+       2
+      ]
+     }
+    }
+   },
+   {
+    "$sort": {
+     "_id.competition": 1,
+     "_id.gruppo": 1
+    }
+   }
+  ],
+  "cursor": {}
+ },
+ "risultato": [
+  {
+   "_id": {
+    "competition": "Premier League",
+    "gruppo": "U23 del paese"
+   },
+   "giocatori": 12,
+   "senza_ricezioni": 0,
+   "ricezioni": 689,
+   "minuti": 16409.0,
+   "distanza_media": 6.7,
+   "per_90": 3.78,
+   "mediana_per_90": 2.03
+  },
+  {
+   "_id": {
+    "competition": "Premier League",
+    "gruppo": "U23 stranieri"
+   },
+   "giocatori": 12,
+   "senza_ricezioni": 0,
+   "ricezioni": 1039,
+   "minuti": 17468.0,
+   "distanza_media": 6.5,
+   "per_90": 5.35,
+   "mediana_per_90": 3.23
+  },
+  {
+   "_id": {
+    "competition": "Serie A",
+    "gruppo": "U23 del paese"
+   },
+   "giocatori": 5,
+   "senza_ricezioni": 0,
+   "ricezioni": 373,
+   "minuti": 7492.0,
+   "distanza_media": 7.0,
+   "per_90": 4.48,
+   "mediana_per_90": 2.8
+  },
+  {
+   "_id": {
+    "competition": "Serie A",
+    "gruppo": "U23 stranieri"
+   },
+   "giocatori": 19,
+   "senza_ricezioni": 0,
+   "ricezioni": 998,
+   "minuti": 18818.0,
+   "distanza_media": 6.8,
+   "per_90": 4.77,
+   "mediana_per_90": 4.03
+  }
+ ]
+}

@@ -1,0 +1,170 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "dms_giovani.events",
+    "parsedQuery": {
+      "type": {
+        "$in": [
+          "Ball Receipt*",
+          "Carry",
+          "Pass",
+          "Pressure"
+        ]
+      }
+    },
+    "indexFilterSet": false,
+    "queryHash": "C1DA9CCA",
+    "planCacheShapeHash": "C1DA9CCA",
+    "planCacheKey": "E8F99396",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "FETCH",
+      "inputStage": {
+        "stage": "IXSCAN",
+        "keyPattern": {
+          "type": 1
+        },
+        "indexName": "scartato_type",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "type": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "type": [
+            "[\"Ball Receipt*\", \"Ball Receipt*\"]",
+            "[\"Carry\", \"Carry\"]",
+            "[\"Pass\", \"Pass\"]",
+            "[\"Pressure\", \"Pressure\"]"
+          ]
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 2244576,
+    "executionTimeMillis": 1587,
+    "totalKeysExamined": 2244580,
+    "totalDocsExamined": 2244576,
+    "executionStages": {
+      "isCached": false,
+      "stage": "FETCH",
+      "nReturned": 2244576,
+      "executionTimeMillisEstimate": 1530,
+      "works": 2244580,
+      "advanced": 2244576,
+      "needTime": 3,
+      "needYield": 0,
+      "saveState": 80,
+      "restoreState": 80,
+      "isEOF": 1,
+      "docsExamined": 2244576,
+      "alreadyHasObj": 0,
+      "inputStage": {
+        "stage": "IXSCAN",
+        "nReturned": 2244576,
+        "executionTimeMillisEstimate": 448,
+        "works": 2244580,
+        "advanced": 2244576,
+        "needTime": 3,
+        "needYield": 0,
+        "saveState": 80,
+        "restoreState": 80,
+        "isEOF": 1,
+        "keyPattern": {
+          "type": 1
+        },
+        "indexName": "scartato_type",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "type": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "type": [
+            "[\"Ball Receipt*\", \"Ball Receipt*\"]",
+            "[\"Carry\", \"Carry\"]",
+            "[\"Pass\", \"Pass\"]",
+            "[\"Pressure\", \"Pressure\"]"
+          ]
+        },
+        "keysExamined": 2244580,
+        "seeks": 4,
+        "dupsTested": 0,
+        "dupsDropped": 0
+      }
+    }
+  },
+  "queryShapeHash": "5F84639425F4207B3E8586A82F5D1262E027B16143E606B56C2402375F9F820F",
+  "command": {
+    "find": "events",
+    "filter": {
+      "type": {
+        "$in": [
+          "Pass",
+          "Ball Receipt*",
+          "Carry",
+          "Pressure"
+        ]
+      }
+    },
+    "$db": "dms_giovani"
+  },
+  "serverInfo": {
+    "host": "armann",
+    "port": 27017,
+    "version": "8.0.38",
+    "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1796744538,
+        "i": 3
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1796744538,
+      "i": 3
+    }
+  }
+}

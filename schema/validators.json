@@ -1,0 +1,146 @@
+{
+  "_info": "Validatori $jsonSchema (MongoDB usa il draft 4 di JSON Schema: niente if/then/else, la validazione per tipo di evento usa oneOf). Letti da import/05_load_mongodb.py e da schema/test_rifiutati.py. Le chiavi che iniziano con '_' sono commenti e non vengono passate a MongoDB.",
+
+  "events": {
+    "bsonType": "object",
+    "required": ["_id", "match_id", "match_date", "competition", "season", "index", "period", "minute", "second", "type"],
+    "properties": {
+      "_id":        {"bsonType": "string", "description": "UUID dell'evento StatsBomb"},
+      "match_id":   {"bsonType": ["int", "long"]},
+      "match_date": {"bsonType": "date"},
+      "competition":{"enum": ["Serie A", "Premier League"]},
+      "season":     {"bsonType": "string", "pattern": "^[0-9]{4}/[0-9]{4}$"},
+      "index":      {"bsonType": ["int", "long"], "minimum": 1},
+      "period":     {"bsonType": ["int", "long"], "minimum": 1, "maximum": 5},
+      "minute":     {"bsonType": ["int", "long"], "minimum": 0, "maximum": 130},
+      "second":     {"bsonType": ["int", "long"], "minimum": 0, "maximum": 59},
+      "type": {"enum": ["Starting XI", "Half Start", "Half End", "Pass", "Ball Receipt*", "Carry",
+                        "Pressure", "Ball Recovery", "Duel", "Clearance", "Block", "Shot", "Goal Keeper",
+                        "Dribble", "Dispossessed", "Miscontrol", "Foul Committed", "Foul Won",
+                        "Interception", "Dribbled Past", "Injury Stoppage", "Player Off", "Player On",
+                        "Substitution", "Tactical Shift", "50/50", "Shield", "Referee Ball-Drop",
+                        "Offside", "Error", "Bad Behaviour", "Own Goal Against", "Own Goal For",
+                        "Camera On", "Camera off"]},
+      "location": {
+        "bsonType": "array", "minItems": 2, "maxItems": 2,
+        "items": [
+          {"bsonType": "number", "minimum": 0, "maximum": 120, "description": "x: lunghezza del campo (0-120)"},
+          {"bsonType": "number", "minimum": 0, "maximum": 80,  "description": "y: larghezza del campo (0-80)"}
+        ]
+      },
+      "team":   {"bsonType": "object", "required": ["id", "name"]},
+      "player": {"bsonType": "object", "required": ["id", "name"],
+                 "properties": {"id": {"bsonType": ["int", "long"]},
+                                "age": {"bsonType": ["number", "null"], "minimum": 14, "maximum": 50},
+                                "u23": {"bsonType": ["bool", "null"]}}},
+      "related_events": {"bsonType": "array", "items": {"bsonType": "string"}}
+    },
+    "oneOf": [
+      {"properties": {"type": {"enum": ["Shot"]},
+                      "shot": {"bsonType": "object", "required": ["statsbomb_xg", "end_location"],
+                               "properties": {"statsbomb_xg": {"bsonType": "number", "minimum": 0, "maximum": 1}}}},
+       "required": ["shot", "location"]},
+      {"properties": {"type": {"enum": ["Pass"]},
+                      "pass": {"bsonType": "object", "required": ["end_location"]}},
+       "required": ["pass", "location"]},
+      {"properties": {"type": {"not": {"enum": ["Shot", "Pass"]}}}}
+    ]
+  },
+
+  "matches": {
+    "bsonType": "object",
+    "required": ["_id", "competition", "season", "match_date", "home", "away", "lineups"],
+    "properties": {
+      "_id":         {"bsonType": ["int", "long"]},
+      "competition": {"enum": ["Serie A", "Premier League"]},
+      "season":      {"bsonType": "string", "pattern": "^[0-9]{4}/[0-9]{4}$"},
+      "match_date":  {"bsonType": "date"},
+      "home": {"bsonType": "object", "required": ["team_id", "name", "score", "managers"],
+               "properties": {"score": {"bsonType": ["int", "long"], "minimum": 0},
+                              "managers": {"bsonType": "array", "maxItems": 3}}},
+      "away": {"bsonType": "object", "required": ["team_id", "name", "score", "managers"],
+               "properties": {"score": {"bsonType": ["int", "long"], "minimum": 0},
+                              "managers": {"bsonType": "array", "maxItems": 3}}},
+      "lineups": {
+        "bsonType": "array", "minItems": 22, "maxItems": 60,
+        "items": {"bsonType": "object", "required": ["team_id", "player_id", "name", "started", "minutes", "positions"],
+                  "properties": {"minutes": {"bsonType": "number", "minimum": 0, "maximum": 130},
+                                 "started": {"bsonType": "bool"},
+                                 "positions": {"bsonType": "array"}}}
+      }
+    }
+  },
+
+  "appearances": {
+    "bsonType": "object",
+    "required": ["_id", "match_id", "match_date", "competition", "season", "team_id", "player_id", "started", "minutes"],
+    "properties": {
+      "_id":          {"bsonType": "string", "pattern": "^[0-9]+-[0-9]+$", "description": "<match_id>-<player_id>"},
+      "match_id":     {"bsonType": ["int", "long"]},
+      "match_date":   {"bsonType": "date"},
+      "competition":  {"enum": ["Serie A", "Premier League"]},
+      "player_id":    {"bsonType": ["int", "long"]},
+      "team_id":      {"bsonType": ["int", "long"]},
+      "started":      {"bsonType": "bool"},
+      "minutes":      {"bsonType": "number", "minimum": 0, "maximum": 130},
+      "age_at_match": {"bsonType": ["number", "null"], "minimum": 14, "maximum": 50},
+      "nationality":  {"bsonType": ["string", "null"]}
+    }
+  },
+
+  "players": {
+    "bsonType": "object",
+    "required": ["_id", "name", "nationality", "wikidata", "career"],
+    "properties": {
+      "_id":         {"bsonType": ["int", "long"]},
+      "name":        {"bsonType": "string", "minLength": 2},
+      "nationality": {"bsonType": "string"},
+      "season_totals": {
+        "bsonType": "object",
+        "properties": {"minutes": {"bsonType": "number", "minimum": 0}}
+      },
+      "wikidata": {
+        "bsonType": "object", "required": ["status"],
+        "properties": {
+          "status": {"enum": ["abbinato", "manuale", "nessuna voce (verificato a mano)", "non trovato", "da rivedere"]},
+          "qid":    {"bsonType": ["string", "null"], "pattern": "^Q[0-9]+$"},
+          "dob":    {"bsonType": ["date", "null"]}
+        }
+      },
+      "career": {
+        "bsonType": "array", "maxItems": 100,
+        "items": {"bsonType": "object", "required": ["club_qid", "club", "loan"],
+                  "properties": {"loan": {"bsonType": "bool"},
+                                 "start": {"bsonType": ["date", "null"]},
+                                 "end": {"bsonType": ["date", "null"]},
+                                 "apps": {"bsonType": ["int", "long", "null"], "minimum": 0}}}
+      }
+    }
+  },
+
+  "teams": {
+    "bsonType": "object",
+    "required": ["_id", "name", "competition", "season", "manager_spells"],
+    "properties": {
+      "_id":         {"bsonType": ["int", "long"]},
+      "competition": {"enum": ["Serie A", "Premier League"]},
+      "manager_spells": {
+        "bsonType": "array", "minItems": 1, "maxItems": 20,
+        "items": {"bsonType": "object", "required": ["coach_ids", "from", "to", "matches"],
+                  "properties": {"from": {"bsonType": "date"}, "to": {"bsonType": "date"},
+                                 "matches": {"bsonType": ["int", "long"], "minimum": 1}}}
+      }
+    }
+  },
+
+  "coaches": {
+    "bsonType": "object",
+    "required": ["_id", "name", "wikidata"],
+    "properties": {
+      "_id":  {"bsonType": ["int", "long"]},
+      "name": {"bsonType": "string", "minLength": 2},
+      "dob":  {"bsonType": ["date", "null"]},
+      "dob_source": {"enum": ["statsbomb", "wikidata", null]}
+    }
+  }
+}

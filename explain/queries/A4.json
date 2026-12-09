@@ -1,0 +1,664 @@
+{
+ "explainVersion": "1",
+ "stages": [
+  {
+   "$cursor": {
+    "queryPlanner": {
+     "namespace": "dms_giovani.events",
+     "parsedQuery": {
+      "$and": [
+       {
+        "type": {
+         "$eq": "Shot"
+        }
+       },
+       {
+        "shot.type": {
+         "$not": {
+          "$eq": "Penalty"
+         }
+        }
+       }
+      ]
+     },
+     "indexFilterSet": false,
+     "queryHash": "261E3B34",
+     "planCacheShapeHash": "261E3B34",
+     "planCacheKey": "5B04950B",
+     "optimizationTimeMillis": 0,
+     "maxIndexedOrSolutionsReached": false,
+     "maxIndexedAndSolutionsReached": false,
+     "maxScansToExplodeReached": false,
+     "prunedSimilarIndexes": false,
+     "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_DEFAULT",
+      "transformBy": {
+       "competition": 1,
+       "location": 1,
+       "player.id": 1,
+       "player.u23": 1,
+       "shot.outcome": 1,
+       "shot.statsbomb_xg": 1,
+       "_id": 0
+      },
+      "inputStage": {
+       "stage": "COLLSCAN",
+       "filter": {
+        "$and": [
+         {
+          "type": {
+           "$eq": "Shot"
+          }
+         },
+         {
+          "shot.type": {
+           "$not": {
+            "$eq": "Penalty"
+           }
+          }
+         }
+        ]
+       },
+       "direction": "forward"
+      }
+     },
+     "rejectedPlans": []
+    },
+    "executionStats": {
+     "executionSuccess": true,
+     "nReturned": 19693,
+     "executionTimeMillis": 1569,
+     "totalKeysExamined": 0,
+     "totalDocsExamined": 2667508,
+     "executionStages": {
+      "isCached": false,
+      "stage": "PROJECTION_DEFAULT",
+      "nReturned": 19693,
+      "executionTimeMillisEstimate": 739,
+      "works": 2667509,
+      "advanced": 19693,
+      "needTime": 2647815,
+      "needYield": 0,
+      "saveState": 54,
+      "restoreState": 54,
+      "isEOF": 1,
+      "transformBy": {
+       "competition": 1,
+       "location": 1,
+       "player.id": 1,
+       "player.u23": 1,
+       "shot.outcome": 1,
+       "shot.statsbomb_xg": 1,
+       "_id": 0
+      },
+      "inputStage": {
+       "stage": "COLLSCAN",
+       "filter": {
+        "$and": [
+         {
+          "type": {
+           "$eq": "Shot"
+          }
+         },
+         {
+          "shot.type": {
+           "$not": {
+            "$eq": "Penalty"
+           }
+          }
+         }
+        ]
+       },
+       "nReturned": 19693,
+       "executionTimeMillisEstimate": 702,
+       "works": 2667509,
+       "advanced": 19693,
+       "needTime": 2647815,
+       "needYield": 0,
+       "saveState": 54,
+       "restoreState": 54,
+       "isEOF": 1,
+       "direction": "forward",
+       "docsExamined": 2667508
+      }
+     }
+    }
+   },
+   "nReturned": 19693,
+   "executionTimeMillisEstimate": 747
+  },
+  {
+   "$set": {
+    "distanza": {
+     "$sqrt": [
+      {
+       "$add": [
+        {
+         "$pow": [
+          {
+           "$subtract": [
+            {
+             "$const": 120
+            },
+            {
+             "$arrayElemAt": [
+              "$location",
+              {
+               "$const": 0
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "$const": 2
+          }
+         ]
+        },
+        {
+         "$pow": [
+          {
+           "$subtract": [
+            {
+             "$const": 40
+            },
+            {
+             "$arrayElemAt": [
+              "$location",
+              {
+               "$const": 1
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "$const": 2
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "nReturned": 19693,
+   "executionTimeMillisEstimate": 747
+  },
+  {
+   "$lookup": {
+    "from": "players",
+    "as": "p",
+    "localField": "player.id",
+    "foreignField": "_id",
+    "let": {},
+    "pipeline": [
+     {
+      "$project": {
+       "_id": 0,
+       "nationality": 1
+      }
+     }
+    ]
+   },
+   "totalDocsExamined": 19693,
+   "totalKeysExamined": 19693,
+   "collectionScans": 0,
+   "indexesUsed": [
+    "_id_"
+   ],
+   "nReturned": 19693,
+   "executionTimeMillisEstimate": 1569
+  },
+  {
+   "$set": {
+    "naz": {
+     "$first": [
+      "$p.nationality"
+     ]
+    },
+    "fascia": {
+     "$switch": {
+      "branches": [
+       {
+        "case": {
+         "$lt": [
+          "$distanza",
+          {
+           "$const": 6
+          }
+         ]
+        },
+        "then": {
+         "$const": "1) 0-6"
+        }
+       },
+       {
+        "case": {
+         "$lt": [
+          "$distanza",
+          {
+           "$const": 12
+          }
+         ]
+        },
+        "then": {
+         "$const": "2) 6-12"
+        }
+       },
+       {
+        "case": {
+         "$lt": [
+          "$distanza",
+          {
+           "$const": 18
+          }
+         ]
+        },
+        "then": {
+         "$const": "3) 12-18"
+        }
+       },
+       {
+        "case": {
+         "$lt": [
+          "$distanza",
+          {
+           "$const": 25
+          }
+         ]
+        },
+        "then": {
+         "$const": "4) 18-25"
+        }
+       }
+      ],
+      "default": {
+       "$const": "5) oltre 25"
+      }
+     }
+    }
+   },
+   "nReturned": 19693,
+   "executionTimeMillisEstimate": 1569
+  },
+  {
+   "$set": {
+    "gruppo": {
+     "$switch": {
+      "branches": [
+       {
+        "case": {
+         "$ne": [
+          "$player.u23",
+          {
+           "$const": true
+          }
+         ]
+        },
+        "then": {
+         "$const": "Over 23 / eta' ignota"
+        }
+       },
+       {
+        "case": {
+         "$eq": [
+          "$naz",
+          {
+           "$cond": [
+            {
+             "$eq": [
+              "$competition",
+              {
+               "$const": "Serie A"
+              }
+             ]
+            },
+            {
+             "$const": "Italy"
+            },
+            {
+             "$const": "England"
+            }
+           ]
+          }
+         ]
+        },
+        "then": {
+         "$const": "U23 del paese"
+        }
+       }
+      ],
+      "default": {
+       "$const": "U23 stranieri"
+      }
+     }
+    }
+   },
+   "nReturned": 19693,
+   "executionTimeMillisEstimate": 1569
+  },
+  {
+   "$group": {
+    "_id": {
+     "competition": "$competition",
+     "gruppo": "$gruppo",
+     "fascia": "$fascia"
+    },
+    "tiri": {
+     "$sum": {
+      "$const": 1
+     }
+    },
+    "distanza_media": {
+     "$avg": "$distanza"
+    },
+    "xg_medio": {
+     "$avg": "$shot.statsbomb_xg"
+    },
+    "xg": {
+     "$sum": "$shot.statsbomb_xg"
+    },
+    "gol": {
+     "$sum": {
+      "$cond": [
+       {
+        "$eq": [
+         "$shot.outcome",
+         {
+          "$const": "Goal"
+         }
+        ]
+       },
+       {
+        "$const": 1
+       },
+       {
+        "$const": 0
+       }
+      ]
+     }
+    }
+   },
+   "maxAccumulatorMemoryUsageBytes": {
+    "tiri": 3840,
+    "distanza_media": 3120,
+    "xg_medio": 3120,
+    "xg": 3840,
+    "gol": 3840
+   },
+   "totalOutputDataSizeBytes": 21260,
+   "usedDisk": false,
+   "spills": 0,
+   "spilledDataStorageSize": 0,
+   "numBytesSpilledEstimate": 0,
+   "spilledRecords": 0,
+   "nReturned": 30,
+   "executionTimeMillisEstimate": 1569
+  },
+  {
+   "$sort": {
+    "sortKey": {
+     "_id.competition": 1,
+     "_id.gruppo": 1,
+     "_id.fascia": 1
+    }
+   },
+   "totalDataSizeSortedBytesEstimate": 25900,
+   "usedDisk": false,
+   "spills": 0,
+   "spilledDataStorageSize": 0,
+   "nReturned": 30,
+   "executionTimeMillisEstimate": 1569
+  }
+ ],
+ "queryShapeHash": "401F1BC289A381D100DD5D7C466DB3FF7A0318AF299B03E8D452D9A0CF02BC94",
+ "serverInfo": {
+  "host": "armann",
+  "port": 27017,
+  "version": "8.0.38",
+  "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+ },
+ "serverParameters": {
+  "internalQueryFacetBufferSizeBytes": 104857600,
+  "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+  "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+  "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+  "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+  "internalQueryProhibitBlockingMergeOnMongoS": 0,
+  "internalQueryMaxAddToSetBytes": 104857600,
+  "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+  "internalQueryFrameworkControl": "trySbeRestricted",
+  "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+ },
+ "command": {
+  "aggregate": "events",
+  "pipeline": [
+   {
+    "$match": {
+     "type": "Shot",
+     "shot.type": {
+      "$ne": "Penalty"
+     }
+    }
+   },
+   {
+    "$set": {
+     "distanza": {
+      "$sqrt": {
+       "$add": [
+        {
+         "$pow": [
+          {
+           "$subtract": [
+            120,
+            {
+             "$arrayElemAt": [
+              "$location",
+              0
+             ]
+            }
+           ]
+          },
+          2
+         ]
+        },
+        {
+         "$pow": [
+          {
+           "$subtract": [
+            40,
+            {
+             "$arrayElemAt": [
+              "$location",
+              1
+             ]
+            }
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "$lookup": {
+     "from": "players",
+     "localField": "player.id",
+     "foreignField": "_id",
+     "pipeline": [
+      {
+       "$project": {
+        "_id": 0,
+        "nationality": 1
+       }
+      }
+     ],
+     "as": "p"
+    }
+   },
+   {
+    "$set": {
+     "naz": {
+      "$first": "$p.nationality"
+     },
+     "fascia": {
+      "$switch": {
+       "branches": [
+        {
+         "case": {
+          "$lt": [
+           "$distanza",
+           6
+          ]
+         },
+         "then": "1) 0-6"
+        },
+        {
+         "case": {
+          "$lt": [
+           "$distanza",
+           12
+          ]
+         },
+         "then": "2) 6-12"
+        },
+        {
+         "case": {
+          "$lt": [
+           "$distanza",
+           18
+          ]
+         },
+         "then": "3) 12-18"
+        },
+        {
+         "case": {
+          "$lt": [
+           "$distanza",
+           25
+          ]
+         },
+         "then": "4) 18-25"
+        }
+       ],
+       "default": "5) oltre 25"
+      }
+     }
+    }
+   },
+   {
+    "$set": {
+     "gruppo": {
+      "$switch": {
+       "branches": [
+        {
+         "case": {
+          "$ne": [
+           "$player.u23",
+           true
+          ]
+         },
+         "then": "Over 23 / eta' ignota"
+        },
+        {
+         "case": {
+          "$eq": [
+           "$naz",
+           {
+            "$cond": [
+             {
+              "$eq": [
+               "$competition",
+               "Serie A"
+              ]
+             },
+             "Italy",
+             "England"
+            ]
+           }
+          ]
+         },
+         "then": "U23 del paese"
+        }
+       ],
+       "default": "U23 stranieri"
+      }
+     }
+    }
+   },
+   {
+    "$group": {
+     "_id": {
+      "competition": "$competition",
+      "gruppo": "$gruppo",
+      "fascia": "$fascia"
+     },
+     "tiri": {
+      "$sum": 1
+     },
+     "distanza_media": {
+      "$avg": "$distanza"
+     },
+     "xg_medio": {
+      "$avg": "$shot.statsbomb_xg"
+     },
+     "xg": {
+      "$sum": "$shot.statsbomb_xg"
+     },
+     "gol": {
+      "$sum": {
+       "$cond": [
+        {
+         "$eq": [
+          "$shot.outcome",
+          "Goal"
+         ]
+        },
+        1,
+        0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "$sort": {
+     "_id.competition": 1,
+     "_id.gruppo": 1,
+     "_id.fascia": 1
+    }
+   }
+  ],
+  "cursor": {},
+  "$db": "dms_giovani"
+ },
+ "ok": 1.0,
+ "$clusterTime": {
+  "clusterTime": {
+   "$timestamp": {
+    "t": 1796745173,
+    "i": 1
+   }
+  },
+  "signature": {
+   "hash": {
+    "$binary": {
+     "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+     "subType": "00"
+    }
+   },
+   "keyId": 0
+  }
+ },
+ "operationTime": {
+  "$timestamp": {
+   "t": 1796745173,
+   "i": 1
+  }
+ }
+}

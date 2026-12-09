@@ -1,0 +1,12 @@
+SELECT ?p ?st ?team ?rank ?start ?end ?acquisition ?departure ?apps ?goals WHERE {
+  VALUES ?p { wd:Q112036549 wd:Q113872 wd:Q115110838 wd:Q124820830 wd:Q151025 wd:Q158995 wd:Q179172 wd:Q18127952 wd:Q18627270 wd:Q18637524 wd:Q189012 wd:Q191080 wd:Q1988873 wd:Q201776 wd:Q217104 wd:Q245057 wd:Q2481331 wd:Q26522 wd:Q2667180 wd:Q2703186 wd:Q311329 wd:Q313083 wd:Q314736 wd:Q3392804 wd:Q358660 wd:Q365934 wd:Q3758619 wd:Q3824352 wd:Q4724561 wd:Q5134192 wd:Q528078 wd:Q5365513 wd:Q546799 wd:Q552597 wd:Q5830311 wd:Q584957 wd:Q649788 wd:Q968361 }
+  ?p p:P54 ?st .
+  ?st ps:P54 ?team ;
+      wikibase:rank ?rank .
+  OPTIONAL { ?st pq:P580 ?start }
+  OPTIONAL { ?st pq:P582 ?end }
+  OPTIONAL { ?st pq:P1642 ?acquisition }
+  OPTIONAL { ?st pq:P1643 ?departure }
+  OPTIONAL { ?st pq:P1350 ?apps }
+  OPTIONAL { ?st pq:P1351 ?goals }
+}

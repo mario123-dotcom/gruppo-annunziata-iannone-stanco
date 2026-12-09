@@ -1,0 +1,85 @@
+SELECT ?search ?p ?dob WHERE {
+  hint:Query hint:optimizer "None" .
+  { SERVICE wikibase:mwapi {
+      bd:serviceParam wikibase:endpoint "www.wikidata.org" ;
+                      wikibase:api "EntitySearch" ;
+                      mwapi:search "Christian DUrso" ;
+                      mwapi:language "en" .
+      ?p wikibase:apiOutputItem mwapi:item .
+    }
+    BIND("Christian DUrso" AS ?search) }
+  UNION{ SERVICE wikibase:mwapi {
+      bd:serviceParam wikibase:endpoint "www.wikidata.org" ;
+                      wikibase:api "EntitySearch" ;
+                      mwapi:search "Chung-Yong Lee" ;
+                      mwapi:language "en" .
+      ?p wikibase:apiOutputItem mwapi:item .
+    }
+    BIND("Chung-Yong Lee" AS ?search) }
+  UNION{ SERVICE wikibase:mwapi {
+      bd:serviceParam wikibase:endpoint "www.wikidata.org" ;
+                      wikibase:api "EntitySearch" ;
+                      mwapi:search "Clinton Mua N''Jie" ;
+                      mwapi:language "en" .
+      ?p wikibase:apiOutputItem mwapi:item .
+    }
+    BIND("Clinton Mua N''Jie" AS ?search) }
+  UNION{ SERVICE wikibase:mwapi {
+      bd:serviceParam wikibase:endpoint "www.wikidata.org" ;
+                      wikibase:api "EntitySearch" ;
+                      mwapi:search "Clinton N'Jie" ;
+                      mwapi:language "en" .
+      ?p wikibase:apiOutputItem mwapi:item .
+    }
+    BIND("Clinton N'Jie" AS ?search) }
+  UNION{ SERVICE wikibase:mwapi {
+      bd:serviceParam wikibase:endpoint "www.wikidata.org" ;
+                      wikibase:api "EntitySearch" ;
+                      mwapi:search "Dejan Stojanovic" ;
+                      mwapi:language "en" .
+      ?p wikibase:apiOutputItem mwapi:item .
+    }
+    BIND("Dejan Stojanovic" AS ?search) }
+  UNION{ SERVICE wikibase:mwapi {
+      bd:serviceParam wikibase:endpoint "www.wikidata.org" ;
+                      wikibase:api "EntitySearch" ;
+                      mwapi:search "Dieumerci Mbokani Bezua" ;
+                      mwapi:language "en" .
+      ?p wikibase:apiOutputItem mwapi:item .
+    }
+    BIND("Dieumerci Mbokani Bezua" AS ?search) }
+  UNION{ SERVICE wikibase:mwapi {
+      bd:serviceParam wikibase:endpoint "www.wikidata.org" ;
+                      wikibase:api "EntitySearch" ;
+                      mwapi:search "Elliott Lee" ;
+                      mwapi:language "en" .
+      ?p wikibase:apiOutputItem mwapi:item .
+    }
+    BIND("Elliott Lee" AS ?search) }
+  UNION{ SERVICE wikibase:mwapi {
+      bd:serviceParam wikibase:endpoint "www.wikidata.org" ;
+                      wikibase:api "EntitySearch" ;
+                      mwapi:search "Emanuel Mariano Insua Zapata" ;
+                      mwapi:language "en" .
+      ?p wikibase:apiOutputItem mwapi:item .
+    }
+    BIND("Emanuel Mariano Insua Zapata" AS ?search) }
+  UNION{ SERVICE wikibase:mwapi {
+      bd:serviceParam wikibase:endpoint "www.wikidata.org" ;
+                      wikibase:api "EntitySearch" ;
+                      mwapi:search "Emanuel Mariano Insúa Zapata" ;
+                      mwapi:language "en" .
+      ?p wikibase:apiOutputItem mwapi:item .
+    }
+    BIND("Emanuel Mariano Insúa Zapata" AS ?search) }
+  UNION{ SERVICE wikibase:mwapi {
+      bd:serviceParam wikibase:endpoint "www.wikidata.org" ;
+                      wikibase:api "EntitySearch" ;
+                      mwapi:search "Enrico Vencato" ;
+                      mwapi:language "en" .
+      ?p wikibase:apiOutputItem mwapi:item .
+    }
+    BIND("Enrico Vencato" AS ?search) }
+  ?p wdt:P106 wd:Q937857 .
+  OPTIONAL { ?p wdt:P569 ?dob }
+}

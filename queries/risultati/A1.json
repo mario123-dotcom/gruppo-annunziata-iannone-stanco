@@ -1,0 +1,399 @@
+{
+ "comando": {
+  "aggregate": "appearances",
+  "pipeline": [
+   {
+    "$match": {
+     "season": "2015/2016",
+     "positions": {
+      "$ne": "Goalkeeper"
+     }
+    }
+   },
+   {
+    "$group": {
+     "_id": {
+      "competition": "$competition",
+      "team": "$team"
+     },
+     "tot": {
+      "$sum": "$minutes"
+     },
+     "u23": {
+      "$sum": {
+       "$cond": [
+        {
+         "$and": [
+          {
+           "$isNumber": "$age_at_match"
+          },
+          {
+           "$lt": [
+            "$age_at_match",
+            23
+           ]
+          }
+         ]
+        },
+        "$minutes",
+        0
+       ]
+      }
+     },
+     "u23_locali": {
+      "$sum": {
+       "$cond": [
+        {
+         "$and": [
+          {
+           "$and": [
+            {
+             "$isNumber": "$age_at_match"
+            },
+            {
+             "$lt": [
+              "$age_at_match",
+              23
+             ]
+            }
+           ]
+          },
+          {
+           "$eq": [
+            "$nationality",
+            {
+             "$cond": [
+              {
+               "$eq": [
+                "$competition",
+                "Serie A"
+               ]
+              },
+              "Italy",
+              "England"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        "$minutes",
+        0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "$project": {
+     "_id": 0,
+     "competition": "$_id.competition",
+     "team": "$_id.team",
+     "quota_u23": {
+      "$cond": [
+       {
+        "$gt": [
+         "$tot",
+         0
+        ]
+       },
+       {
+        "$round": [
+         {
+          "$multiply": [
+           {
+            "$divide": [
+             "$u23",
+             "$tot"
+            ]
+           },
+           100
+          ]
+         },
+         1
+        ]
+       },
+       null
+      ]
+     },
+     "quota_u23_locali": {
+      "$cond": [
+       {
+        "$gt": [
+         "$tot",
+         0
+        ]
+       },
+       {
+        "$round": [
+         {
+          "$multiply": [
+           {
+            "$divide": [
+             "$u23_locali",
+             "$tot"
+            ]
+           },
+           100
+          ]
+         },
+         1
+        ]
+       },
+       null
+      ]
+     }
+    }
+   },
+   {
+    "$sort": {
+     "competition": 1,
+     "quota_u23_locali": -1
+    }
+   }
+  ],
+  "cursor": {}
+ },
+ "risultato": [
+  {
+   "competition": "Premier League",
+   "team": "Tottenham Hotspur",
+   "quota_u23": 31.3,
+   "quota_u23_locali": 26.7
+  },
+  {
+   "competition": "Premier League",
+   "team": "Everton",
+   "quota_u23": 35.8,
+   "quota_u23_locali": 18.6
+  },
+  {
+   "competition": "Premier League",
+   "team": "Norwich City",
+   "quota_u23": 10.0,
+   "quota_u23_locali": 10.0
+  },
+  {
+   "competition": "Premier League",
+   "team": "Southampton",
+   "quota_u23": 8.3,
+   "quota_u23_locali": 7.7
+  },
+  {
+   "competition": "Premier League",
+   "team": "Manchester United",
+   "quota_u23": 22.7,
+   "quota_u23_locali": 7.0
+  },
+  {
+   "competition": "Premier League",
+   "team": "Liverpool",
+   "quota_u23": 18.7,
+   "quota_u23_locali": 6.8
+  },
+  {
+   "competition": "Premier League",
+   "team": "Manchester City",
+   "quota_u23": 8.0,
+   "quota_u23_locali": 5.6
+  },
+  {
+   "competition": "Premier League",
+   "team": "Newcastle United",
+   "quota_u23": 29.0,
+   "quota_u23_locali": 4.6
+  },
+  {
+   "competition": "Premier League",
+   "team": "Arsenal",
+   "quota_u23": 15.1,
+   "quota_u23_locali": 3.8
+  },
+  {
+   "competition": "Premier League",
+   "team": "Crystal Palace",
+   "quota_u23": 5.7,
+   "quota_u23_locali": 3.4
+  },
+  {
+   "competition": "Premier League",
+   "team": "Sunderland",
+   "quota_u23": 8.6,
+   "quota_u23_locali": 3.3
+  },
+  {
+   "competition": "Premier League",
+   "team": "Aston Villa",
+   "quota_u23": 12.9,
+   "quota_u23_locali": 2.7
+  },
+  {
+   "competition": "Premier League",
+   "team": "Chelsea",
+   "quota_u23": 13.3,
+   "quota_u23_locali": 1.6
+  },
+  {
+   "competition": "Premier League",
+   "team": "West Ham United",
+   "quota_u23": 4.3,
+   "quota_u23_locali": 1.5
+  },
+  {
+   "competition": "Premier League",
+   "team": "West Bromwich Albion",
+   "quota_u23": 6.3,
+   "quota_u23_locali": 1.0
+  },
+  {
+   "competition": "Premier League",
+   "team": "Leicester City",
+   "quota_u23": 4.0,
+   "quota_u23_locali": 0.6
+  },
+  {
+   "competition": "Premier League",
+   "team": "Swansea City",
+   "quota_u23": 1.4,
+   "quota_u23_locali": 0.3
+  },
+  {
+   "competition": "Premier League",
+   "team": "Watford",
+   "quota_u23": 5.6,
+   "quota_u23_locali": 0.0
+  },
+  {
+   "competition": "Premier League",
+   "team": "AFC Bournemouth",
+   "quota_u23": 1.2,
+   "quota_u23_locali": 0.0
+  },
+  {
+   "competition": "Premier League",
+   "team": "Stoke City",
+   "quota_u23": 1.6,
+   "quota_u23_locali": 0.0
+  },
+  {
+   "competition": "Serie A",
+   "team": "Torino",
+   "quota_u23": 18.5,
+   "quota_u23_locali": 13.1
+  },
+  {
+   "competition": "Serie A",
+   "team": "Sassuolo",
+   "quota_u23": 17.6,
+   "quota_u23_locali": 12.9
+  },
+  {
+   "competition": "Serie A",
+   "team": "AC Milan",
+   "quota_u23": 16.8,
+   "quota_u23_locali": 12.7
+  },
+  {
+   "competition": "Serie A",
+   "team": "Frosinone",
+   "quota_u23": 16.6,
+   "quota_u23_locali": 8.9
+  },
+  {
+   "competition": "Serie A",
+   "team": "Fiorentina",
+   "quota_u23": 10.2,
+   "quota_u23_locali": 6.6
+  },
+  {
+   "competition": "Serie A",
+   "team": "Atalanta",
+   "quota_u23": 6.5,
+   "quota_u23_locali": 6.5
+  },
+  {
+   "competition": "Serie A",
+   "team": "Juventus",
+   "quota_u23": 23.2,
+   "quota_u23_locali": 6.2
+  },
+  {
+   "competition": "Serie A",
+   "team": "Palermo",
+   "quota_u23": 16.3,
+   "quota_u23_locali": 5.8
+  },
+  {
+   "competition": "Serie A",
+   "team": "Empoli",
+   "quota_u23": 26.7,
+   "quota_u23_locali": 4.9
+  },
+  {
+   "competition": "Serie A",
+   "team": "Bologna",
+   "quota_u23": 31.0,
+   "quota_u23_locali": 4.5
+  },
+  {
+   "competition": "Serie A",
+   "team": "Lazio",
+   "quota_u23": 29.6,
+   "quota_u23_locali": 3.9
+  },
+  {
+   "competition": "Serie A",
+   "team": "Hellas Verona",
+   "quota_u23": 12.2,
+   "quota_u23_locali": 3.1
+  },
+  {
+   "competition": "Serie A",
+   "team": "Carpi",
+   "quota_u23": 6.3,
+   "quota_u23_locali": 2.0
+  },
+  {
+   "competition": "Serie A",
+   "team": "Genoa",
+   "quota_u23": 13.5,
+   "quota_u23_locali": 1.4
+  },
+  {
+   "competition": "Serie A",
+   "team": "Chievo",
+   "quota_u23": 0.7,
+   "quota_u23_locali": 0.7
+  },
+  {
+   "competition": "Serie A",
+   "team": "AS Roma",
+   "quota_u23": 23.2,
+   "quota_u23_locali": 0.7
+  },
+  {
+   "competition": "Serie A",
+   "team": "Sampdoria",
+   "quota_u23": 9.9,
+   "quota_u23_locali": 0.3
+  },
+  {
+   "competition": "Serie A",
+   "team": "Napoli",
+   "quota_u23": 9.7,
+   "quota_u23_locali": 0.0
+  },
+  {
+   "competition": "Serie A",
+   "team": "Udinese",
+   "quota_u23": 17.9,
+   "quota_u23_locali": 0.0
+  },
+  {
+   "competition": "Serie A",
+   "team": "Inter Milan",
+   "quota_u23": 12.6,
+   "quota_u23_locali": 0.0
+  }
+ ]
+}

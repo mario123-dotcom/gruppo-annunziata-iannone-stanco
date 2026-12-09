@@ -1,0 +1,189 @@
+{
+ "comando": {
+  "find": "players",
+  "filter": {
+   "nationality": "Italy",
+   "wikidata.dob": {
+    "$gte": {
+     "$date": "1995-01-01T00:00:00Z"
+    }
+   }
+  },
+  "projection": {
+   "_id": 0,
+   "name": 1,
+   "wikidata.dob": 1,
+   "season_totals.minutes": 1,
+   "teams_2015_16.team": 1
+  },
+  "sort": {
+   "season_totals.minutes": -1
+  },
+  "limit": 10
+ },
+ "risultato": [
+  {
+   "name": "Alessio Romagnoli",
+   "teams_2015_16": [
+    {
+     "team": "AC Milan"
+    }
+   ],
+   "season_totals": {
+    "minutes": 3184.5
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1995-01-12T00:00:00Z"
+    }
+   }
+  },
+  {
+   "name": "Gianluigi Donnarumma",
+   "teams_2015_16": [
+    {
+     "team": "AC Milan"
+    }
+   ],
+   "season_totals": {
+    "minutes": 2784.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1999-02-25T00:00:00Z"
+    }
+   }
+  },
+  {
+   "name": "Pierluigi Gollini",
+   "teams_2015_16": [
+    {
+     "team": "Hellas Verona"
+    }
+   ],
+   "season_totals": {
+    "minutes": 2457.6
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1995-03-18T00:00:00Z"
+    }
+   }
+  },
+  {
+   "name": "Lorenzo Pellegrini",
+   "teams_2015_16": [
+    {
+     "team": "Sassuolo"
+    }
+   ],
+   "season_totals": {
+    "minutes": 1207.1
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1996-06-19T00:00:00Z"
+    }
+   }
+  },
+  {
+   "name": "Alberto Grassi",
+   "teams_2015_16": [
+    {
+     "team": "Napoli"
+    },
+    {
+     "team": "Atalanta"
+    }
+   ],
+   "season_totals": {
+    "minutes": 1010.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1995-03-07T00:00:00Z"
+    }
+   }
+  },
+  {
+   "name": "Giuseppe Pezzella",
+   "teams_2015_16": [
+    {
+     "team": "Palermo"
+    }
+   ],
+   "season_totals": {
+    "minutes": 630.3
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1997-11-29T00:00:00Z"
+    }
+   }
+  },
+  {
+   "name": "Davide Calabria",
+   "teams_2015_16": [
+    {
+     "team": "AC Milan"
+    }
+   ],
+   "season_totals": {
+    "minutes": 402.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1996-12-06T00:00:00Z"
+    }
+   }
+  },
+  {
+   "name": "José Mauri",
+   "teams_2015_16": [
+    {
+     "team": "AC Milan"
+    }
+   ],
+   "season_totals": {
+    "minutes": 260.7
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1996-05-16T00:00:00Z"
+    }
+   }
+  },
+  {
+   "name": "Alessandro Piu",
+   "teams_2015_16": [
+    {
+     "team": "Empoli"
+    }
+   ],
+   "season_totals": {
+    "minutes": 254.7
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1996-07-30T00:00:00Z"
+    }
+   }
+  },
+  {
+   "name": "Daniele Verde",
+   "teams_2015_16": [
+    {
+     "team": "Frosinone"
+    }
+   ],
+   "season_totals": {
+    "minutes": 156.1
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1996-06-20T00:00:00Z"
+    }
+   }
+  }
+ ]
+}

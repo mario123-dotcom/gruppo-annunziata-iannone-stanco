@@ -1,0 +1,165 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "dms_giovani.events",
+    "parsedQuery": {
+      "match_id": {
+        "$eq": 3753972
+      }
+    },
+    "indexFilterSet": false,
+    "queryHash": "7979B41A",
+    "planCacheShapeHash": "7979B41A",
+    "planCacheKey": "4D034060",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "FETCH",
+      "inputStage": {
+        "stage": "IXSCAN",
+        "keyPattern": {
+          "match_id": 1,
+          "index": 1
+        },
+        "indexName": "op5_match_index",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "match_id": [],
+          "index": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "match_id": [
+            "[3753972, 3753972]"
+          ],
+          "index": [
+            "[MinKey, MaxKey]"
+          ]
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 3683,
+    "executionTimeMillis": 4,
+    "totalKeysExamined": 3683,
+    "totalDocsExamined": 3683,
+    "executionStages": {
+      "isCached": false,
+      "stage": "FETCH",
+      "nReturned": 3683,
+      "executionTimeMillisEstimate": 3,
+      "works": 3684,
+      "advanced": 3683,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "docsExamined": 3683,
+      "alreadyHasObj": 0,
+      "inputStage": {
+        "stage": "IXSCAN",
+        "nReturned": 3683,
+        "executionTimeMillisEstimate": 0,
+        "works": 3684,
+        "advanced": 3683,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "keyPattern": {
+          "match_id": 1,
+          "index": 1
+        },
+        "indexName": "op5_match_index",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "match_id": [],
+          "index": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "match_id": [
+            "[3753972, 3753972]"
+          ],
+          "index": [
+            "[MinKey, MaxKey]"
+          ]
+        },
+        "keysExamined": 3683,
+        "seeks": 1,
+        "dupsTested": 0,
+        "dupsDropped": 0
+      }
+    }
+  },
+  "queryShapeHash": "E4500041BBE61483BA0CEEA377C222082617AE3B27700EC21AC768A2422EF9F0",
+  "command": {
+    "find": "events",
+    "filter": {
+      "match_id": 3753972
+    },
+    "sort": {
+      "index": 1
+    },
+    "$db": "dms_giovani"
+  },
+  "serverInfo": {
+    "host": "armann",
+    "port": 27017,
+    "version": "8.0.38",
+    "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1796744471,
+        "i": 3
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1796744471,
+      "i": 3
+    }
+  }
+}

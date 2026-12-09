@@ -1,0 +1,8 @@
+SELECT ?club ?clubLabel ?type ?country ?league ?coord WHERE {
+  VALUES ?club { wd:Q116872269 wd:Q16826766 wd:Q18478 wd:Q191142 wd:Q1956993 wd:Q19577722 wd:Q195932 wd:Q20032615 wd:Q2054093 wd:Q2057734 wd:Q2137561 wd:Q2569964 wd:Q2630240 wd:Q265105 wd:Q2655899 wd:Q284281 wd:Q2980011 wd:Q3195941 wd:Q3351693 wd:Q34479193 wd:Q3589664 wd:Q3590614 wd:Q3590615 wd:Q3590623 wd:Q3873514 wd:Q429546 wd:Q478167 wd:Q495929 wd:Q5010950 wd:Q509170 wd:Q528675 wd:Q6067905 wd:Q60829969 wd:Q6417082 wd:Q647556 wd:Q692186 wd:Q732713 wd:Q816763 wd:Q847077 wd:Q853043 wd:Q856287 wd:Q9076584 wd:Q912438 }
+  OPTIONAL { ?club wdt:P31 ?type }
+  OPTIONAL { ?club wdt:P17 ?country }
+  OPTIONAL { ?club wdt:P118 ?league }
+  OPTIONAL { ?club wdt:P625 ?coord }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "it,en". }
+}

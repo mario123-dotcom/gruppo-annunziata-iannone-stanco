@@ -1,0 +1,344 @@
+{
+  "explainVersion": "2",
+  "stages": [
+    {
+      "$cursor": {
+        "queryPlanner": {
+          "namespace": "dms_giovani.appearances",
+          "parsedQuery": {
+            "$and": [
+              {
+                "competition": {
+                  "$eq": "Serie A"
+                }
+              },
+              {
+                "nationality": {
+                  "$eq": "Italy"
+                }
+              },
+              {
+                "age_at_match": {
+                  "$lt": 23
+                }
+              }
+            ]
+          },
+          "indexFilterSet": false,
+          "queryHash": "149D04E8",
+          "planCacheShapeHash": "149D04E8",
+          "planCacheKey": "289BD722",
+          "optimizationTimeMillis": 0,
+          "maxIndexedOrSolutionsReached": false,
+          "maxIndexedAndSolutionsReached": false,
+          "maxScansToExplodeReached": false,
+          "prunedSimilarIndexes": false,
+          "winningPlan": {
+            "isCached": false,
+            "queryPlan": {
+              "stage": "GROUP",
+              "planNodeId": 4,
+              "inputStage": {
+                "stage": "FETCH",
+                "planNodeId": 2,
+                "inputStage": {
+                  "stage": "IXSCAN",
+                  "planNodeId": 1,
+                  "keyPattern": {
+                    "competition": 1,
+                    "nationality": 1,
+                    "age_at_match": 1
+                  },
+                  "indexName": "op3_comp_naz_eta",
+                  "isMultiKey": false,
+                  "multiKeyPaths": {
+                    "competition": [],
+                    "nationality": [],
+                    "age_at_match": []
+                  },
+                  "isUnique": false,
+                  "isSparse": false,
+                  "isPartial": false,
+                  "indexVersion": 2,
+                  "direction": "forward",
+                  "indexBounds": {
+                    "competition": [
+                      "[\"Serie A\", \"Serie A\"]"
+                    ],
+                    "nationality": [
+                      "[\"Italy\", \"Italy\"]"
+                    ],
+                    "age_at_match": [
+                      "[-inf.0, 23)"
+                    ]
+                  }
+                }
+              }
+            },
+            "slotBasedPlan": {
+              "slots": "$$RESULT=s14 env: { s5 = {\"competition\" : 1, \"nationality\" : 1, \"age_at_match\" : 1} }",
+              "stages": "[4] project [s14 = newObj(\"_id\", s11, \"minuti_u23_italiani\", s13)] \n[4] project [s13 = doubleDoubleSumFinalize(s12)] \n[4] group [s11] [s12 = aggDoubleDoubleSum(s8)] spillSlots[s10] mergingExprs[aggMergeDoubleDoubleSums(s10)] \n[4] project [s11 = (s9 ?: null)] \n[2] nlj inner [] [s1, s2, s3, s4, s5] \n    left \n        [1] ixseek KS(3C53657269652041003C4974616C79001F00000000000000000104) KS(3C53657269652041003C4974616C79002B2E0104) s4 s1 s2 s3 [] @\"02af67ac-138d-42ee-a970-540308446ced\" @\"op3_comp_naz_eta\" true \n    right \n        [2] limit 1ll \n        [2] seek s1 s6 s7 s2 s3 s4 s5 none none [s8 = minutes, s9 = team] @\"02af67ac-138d-42ee-a970-540308446ced\" true false \n"
+            }
+          },
+          "rejectedPlans": []
+        },
+        "executionStats": {
+          "executionSuccess": true,
+          "nReturned": 20,
+          "executionTimeMillis": 3,
+          "totalKeysExamined": 1554,
+          "totalDocsExamined": 1554,
+          "executionStages": {
+            "stage": "project",
+            "planNodeId": 4,
+            "nReturned": 20,
+            "executionTimeMillisEstimate": 2,
+            "opens": 1,
+            "closes": 1,
+            "saveState": 1,
+            "restoreState": 1,
+            "isEOF": 1,
+            "projections": {
+              "14": "newObj(\"_id\", s11, \"minuti_u23_italiani\", s13) "
+            },
+            "inputStage": {
+              "stage": "project",
+              "planNodeId": 4,
+              "nReturned": 20,
+              "executionTimeMillisEstimate": 2,
+              "opens": 1,
+              "closes": 1,
+              "saveState": 1,
+              "restoreState": 1,
+              "isEOF": 1,
+              "projections": {
+                "13": "doubleDoubleSumFinalize(s12) "
+              },
+              "inputStage": {
+                "stage": "group",
+                "planNodeId": 4,
+                "nReturned": 20,
+                "executionTimeMillisEstimate": 2,
+                "opens": 1,
+                "closes": 1,
+                "saveState": 1,
+                "restoreState": 1,
+                "isEOF": 1,
+                "groupBySlots": [
+                  11
+                ],
+                "expressions": {
+                  "12": "aggDoubleDoubleSum(s8) ",
+                  "initExprs": {
+                    "12": null
+                  }
+                },
+                "mergingExprs": {
+                  "10": "aggMergeDoubleDoubleSums(s10) "
+                },
+                "usedDisk": false,
+                "spills": 0,
+                "spilledBytes": 0,
+                "spilledRecords": 0,
+                "spilledDataStorageSize": 0,
+                "inputStage": {
+                  "stage": "project",
+                  "planNodeId": 4,
+                  "nReturned": 1554,
+                  "executionTimeMillisEstimate": 2,
+                  "opens": 1,
+                  "closes": 1,
+                  "saveState": 1,
+                  "restoreState": 1,
+                  "isEOF": 1,
+                  "projections": {
+                    "11": "(s9 ?: null) "
+                  },
+                  "inputStage": {
+                    "stage": "nlj",
+                    "planNodeId": 2,
+                    "nReturned": 1554,
+                    "executionTimeMillisEstimate": 2,
+                    "opens": 1,
+                    "closes": 1,
+                    "saveState": 1,
+                    "restoreState": 1,
+                    "isEOF": 1,
+                    "totalDocsExamined": 1554,
+                    "totalKeysExamined": 1554,
+                    "collectionScans": 0,
+                    "collectionSeeks": 1554,
+                    "indexScans": 0,
+                    "indexSeeks": 1,
+                    "indexesUsed": [
+                      "op3_comp_naz_eta"
+                    ],
+                    "innerOpens": 1554,
+                    "innerCloses": 1,
+                    "outerProjects": [],
+                    "outerCorrelated": [
+                      1,
+                      2,
+                      3,
+                      4,
+                      5
+                    ],
+                    "outerStage": {
+                      "stage": "ixseek",
+                      "planNodeId": 1,
+                      "nReturned": 1554,
+                      "executionTimeMillisEstimate": 0,
+                      "opens": 1,
+                      "closes": 1,
+                      "saveState": 1,
+                      "restoreState": 1,
+                      "isEOF": 1,
+                      "indexName": "op3_comp_naz_eta",
+                      "keysExamined": 1554,
+                      "seeks": 1,
+                      "numReads": 1555,
+                      "indexKeySlot": 4,
+                      "recordIdSlot": 1,
+                      "snapshotIdSlot": 2,
+                      "indexIdentSlot": 3,
+                      "outputSlots": [],
+                      "indexKeysToInclude": "00000000000000000000000000000000",
+                      "seekKeyLow": "KS(3C53657269652041003C4974616C79001F00000000000000000104) ",
+                      "seekKeyHigh": "KS(3C53657269652041003C4974616C79002B2E0104) "
+                    },
+                    "innerStage": {
+                      "stage": "limit",
+                      "planNodeId": 2,
+                      "nReturned": 1554,
+                      "executionTimeMillisEstimate": 2,
+                      "opens": 1554,
+                      "closes": 1,
+                      "saveState": 1,
+                      "restoreState": 1,
+                      "isEOF": 1,
+                      "limit": 1,
+                      "inputStage": {
+                        "stage": "seek",
+                        "planNodeId": 2,
+                        "nReturned": 1554,
+                        "executionTimeMillisEstimate": 2,
+                        "opens": 1554,
+                        "closes": 1,
+                        "saveState": 1,
+                        "restoreState": 1,
+                        "isEOF": 0,
+                        "numReads": 1554,
+                        "recordSlot": 6,
+                        "recordIdSlot": 7,
+                        "seekRecordIdSlot": 1,
+                        "snapshotIdSlot": 2,
+                        "indexIdentSlot": 3,
+                        "indexKeySlot": 4,
+                        "indexKeyPatternSlot": 5,
+                        "scanFieldNames": [
+                          "minutes",
+                          "team"
+                        ],
+                        "scanFieldSlots": [
+                          8,
+                          9
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nReturned": 20,
+      "executionTimeMillisEstimate": 2
+    },
+    {
+      "$sort": {
+        "sortKey": {
+          "minuti_u23_italiani": -1
+        }
+      },
+      "totalDataSizeSortedBytesEstimate": 5097,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledDataStorageSize": 0,
+      "nReturned": 20,
+      "executionTimeMillisEstimate": 2
+    }
+  ],
+  "queryShapeHash": "A905E64C196DB02F24DD0AB15DF2A3B25F35CB0D6E66777659E2F9C8A458C702",
+  "serverInfo": {
+    "host": "armann",
+    "port": 27017,
+    "version": "8.0.38",
+    "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "command": {
+    "aggregate": "appearances",
+    "cursor": {},
+    "pipeline": [
+      {
+        "$match": {
+          "competition": "Serie A",
+          "nationality": "Italy",
+          "age_at_match": {
+            "$lt": 23
+          }
+        }
+      },
+      {
+        "$group": {
+          "_id": "$team",
+          "minuti_u23_italiani": {
+            "$sum": "$minutes"
+          }
+        }
+      },
+      {
+        "$sort": {
+          "minuti_u23_italiani": -1
+        }
+      }
+    ],
+    "$db": "dms_giovani"
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1796744545,
+        "i": 6
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1796744545,
+      "i": 6
+    }
+  }
+}

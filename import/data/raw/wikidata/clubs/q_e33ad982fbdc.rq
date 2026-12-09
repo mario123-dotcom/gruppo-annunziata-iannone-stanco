@@ -1,0 +1,8 @@
+SELECT ?club ?clubLabel ?type ?country ?league ?coord WHERE {
+  VALUES ?club { wd:Q994745 wd:Q994811 wd:Q994918 wd:Q995069 wd:Q995113 wd:Q999035 }
+  OPTIONAL { ?club wdt:P31 ?type }
+  OPTIONAL { ?club wdt:P17 ?country }
+  OPTIONAL { ?club wdt:P118 ?league }
+  OPTIONAL { ?club wdt:P625 ?coord }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "it,en". }
+}

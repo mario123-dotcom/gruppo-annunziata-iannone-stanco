@@ -1,0 +1,170 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "dms_giovani.appearances",
+    "parsedQuery": {
+      "$and": [
+        {
+          "team_id": {
+            "$eq": 229
+          }
+        },
+        {
+          "match_date": {
+            "$lte": {
+              "$date": "2016-05-14T00:00:00Z"
+            }
+          }
+        },
+        {
+          "match_date": {
+            "$gte": {
+              "$date": "2016-01-17T00:00:00Z"
+            }
+          }
+        }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "DDB4EB79",
+    "planCacheShapeHash": "DDB4EB79",
+    "planCacheKey": "7804A47D",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "COLLSCAN",
+      "filter": {
+        "$and": [
+          {
+            "team_id": {
+              "$eq": 229
+            }
+          },
+          {
+            "match_date": {
+              "$lte": {
+                "$date": "2016-05-14T00:00:00Z"
+              }
+            }
+          },
+          {
+            "match_date": {
+              "$gte": {
+                "$date": "2016-01-17T00:00:00Z"
+              }
+            }
+          }
+        ]
+      },
+      "direction": "forward"
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 422,
+    "executionTimeMillis": 6,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 30428,
+    "executionStages": {
+      "isCached": false,
+      "stage": "COLLSCAN",
+      "filter": {
+        "$and": [
+          {
+            "team_id": {
+              "$eq": 229
+            }
+          },
+          {
+            "match_date": {
+              "$lte": {
+                "$date": "2016-05-14T00:00:00Z"
+              }
+            }
+          },
+          {
+            "match_date": {
+              "$gte": {
+                "$date": "2016-01-17T00:00:00Z"
+              }
+            }
+          }
+        ]
+      },
+      "nReturned": 422,
+      "executionTimeMillisEstimate": 0,
+      "works": 30429,
+      "advanced": 422,
+      "needTime": 30006,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "direction": "forward",
+      "docsExamined": 30428
+    }
+  },
+  "queryShapeHash": "928E273F9B7DDBFBF0FD063F9550088B8334B3AA7E9EDBBA624480B0135ECEED",
+  "command": {
+    "find": "appearances",
+    "filter": {
+      "team_id": 229,
+      "match_date": {
+        "$gte": {
+          "$date": "2016-01-17T00:00:00Z"
+        },
+        "$lte": {
+          "$date": "2016-05-14T00:00:00Z"
+        }
+      }
+    },
+    "$db": "dms_giovani"
+  },
+  "serverInfo": {
+    "host": "armann",
+    "port": 27017,
+    "version": "8.0.38",
+    "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1796744546,
+        "i": 8
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1796744546,
+      "i": 8
+    }
+  }
+}

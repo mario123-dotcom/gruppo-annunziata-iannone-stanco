@@ -1,0 +1,145 @@
+{
+  "source": "Wikidata (https://www.wikidata.org), licenza CC0",
+  "endpoint": "https://query.wikidata.org/sparql",
+  "acquired_at": "2026-11-23T15:16:01+00:00",
+  "first_acquired_at": "2026-11-23T13:08:13+00:00",
+  "statsbomb_people": {
+    "players": 1335,
+    "coaches": 65
+  },
+  "candidates": {
+    "players": 1567,
+    "coaches": 519
+  },
+  "queries": {
+    "players_candidates": {
+      "query": "players_candidates",
+      "items": 1673,
+      "files": 12,
+      "rows": 4690,
+      "downloaded": 0,
+      "failed_items": []
+    },
+    "coaches_candidates": {
+      "query": "coaches_candidates",
+      "items": 64,
+      "files": 1,
+      "rows": 705,
+      "downloaded": 0,
+      "failed_items": []
+    },
+    "persons": {
+      "query": "persons",
+      "items": 2084,
+      "files": 21,
+      "rows": 2545,
+      "downloaded": 0,
+      "failed_items": []
+    },
+    "careers": {
+      "query": "careers",
+      "items": 2084,
+      "files": 21,
+      "rows": 15936,
+      "downloaded": 0,
+      "failed_items": []
+    },
+    "coaching": {
+      "query": "coaching",
+      "items": 519,
+      "files": 13,
+      "rows": 634,
+      "downloaded": 0,
+      "failed_items": []
+    },
+    "clubs": {
+      "query": "clubs",
+      "items": 2856,
+      "files": 20,
+      "rows": 3392,
+      "downloaded": 0,
+      "failed_items": []
+    },
+    "players_search": {
+      "query": "players_search",
+      "items": 92,
+      "files": 10,
+      "rows": 56,
+      "downloaded": 0,
+      "failed_items": []
+    },
+    "persons_extra": {
+      "query": "persons_extra",
+      "items": 38,
+      "files": 1,
+      "rows": 54,
+      "downloaded": 0,
+      "failed_items": []
+    },
+    "careers_extra": {
+      "query": "careers_extra",
+      "items": 38,
+      "files": 1,
+      "rows": 416,
+      "downloaded": 0,
+      "failed_items": []
+    },
+    "clubs_extra": {
+      "query": "clubs_extra",
+      "items": 44,
+      "files": 1,
+      "rows": 48,
+      "downloaded": 0,
+      "failed_items": []
+    },
+    "countries": {
+      "query": "countries",
+      "items": 157,
+      "files": 1,
+      "rows": 157,
+      "downloaded": 0,
+      "failed_items": []
+    },
+    "persons_manual": {
+      "query": "persons_manual",
+      "items": 9,
+      "files": 1,
+      "rows": 9,
+      "downloaded": 0,
+      "failed_items": []
+    },
+    "careers_manual": {
+      "query": "careers_manual",
+      "items": 9,
+      "files": 1,
+      "rows": 91,
+      "downloaded": 0,
+      "failed_items": []
+    },
+    "clubs_manual": {
+      "query": "clubs_manual",
+      "items": 7,
+      "files": 1,
+      "rows": 12,
+      "downloaded": 0,
+      "failed_items": []
+    },
+    "coaching_manual": {
+      "query": "coaching_manual",
+      "items": 1,
+      "files": 1,
+      "rows": 0,
+      "downloaded": 0,
+      "failed_items": []
+    },
+    "labels": {
+      "query": "labels",
+      "items": 1365,
+      "files": 7,
+      "rows": 1365,
+      "downloaded": 7,
+      "failed_items": []
+    }
+  },
+  "note": "Risposte SPARQL salvate senza modifiche; il testo di ogni query e' nel file .rq accanto."
+}

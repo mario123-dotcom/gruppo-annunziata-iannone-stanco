@@ -1,0 +1,621 @@
+{
+ "explainVersion": "1",
+ "stages": [
+  {
+   "$cursor": {
+    "queryPlanner": {
+     "namespace": "dms_giovani.teams",
+     "parsedQuery": {
+      "manager_spells.1": {
+       "$exists": true
+      }
+     },
+     "indexFilterSet": false,
+     "queryHash": "DB83A361",
+     "planCacheShapeHash": "DB83A361",
+     "planCacheKey": "AAF0EFD5",
+     "optimizationTimeMillis": 0,
+     "maxIndexedOrSolutionsReached": false,
+     "maxIndexedAndSolutionsReached": false,
+     "maxScansToExplodeReached": false,
+     "prunedSimilarIndexes": false,
+     "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+       "_id": 1,
+       "competition": 1,
+       "manager_spells": 1,
+       "name": 1
+      },
+      "inputStage": {
+       "stage": "COLLSCAN",
+       "filter": {
+        "manager_spells.1": {
+         "$exists": true
+        }
+       },
+       "direction": "forward"
+      }
+     },
+     "rejectedPlans": []
+    },
+    "executionStats": {
+     "executionSuccess": true,
+     "nReturned": 16,
+     "executionTimeMillis": 22,
+     "totalKeysExamined": 0,
+     "totalDocsExamined": 40,
+     "executionStages": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "nReturned": 16,
+      "executionTimeMillisEstimate": 0,
+      "works": 41,
+      "advanced": 16,
+      "needTime": 24,
+      "needYield": 0,
+      "saveState": 1,
+      "restoreState": 1,
+      "isEOF": 1,
+      "transformBy": {
+       "_id": 1,
+       "competition": 1,
+       "manager_spells": 1,
+       "name": 1
+      },
+      "inputStage": {
+       "stage": "COLLSCAN",
+       "filter": {
+        "manager_spells.1": {
+         "$exists": true
+        }
+       },
+       "nReturned": 16,
+       "executionTimeMillisEstimate": 0,
+       "works": 41,
+       "advanced": 16,
+       "needTime": 24,
+       "needYield": 0,
+       "saveState": 1,
+       "restoreState": 1,
+       "isEOF": 1,
+       "direction": "forward",
+       "docsExamined": 40
+      }
+     }
+    }
+   },
+   "nReturned": 16,
+   "executionTimeMillisEstimate": 0
+  },
+  {
+   "$unwind": {
+    "path": "$manager_spells",
+    "includeArrayIndex": "n"
+   },
+   "nReturned": 46,
+   "executionTimeMillisEstimate": 0
+  },
+  {
+   "$lookup": {
+    "from": "appearances",
+    "as": "m",
+    "let": {
+     "t": "$_id",
+     "da": "$manager_spells.from",
+     "a": "$manager_spells.to"
+    },
+    "pipeline": [
+     {
+      "$match": {
+       "$expr": {
+        "$and": [
+         {
+          "$eq": [
+           "$team_id",
+           "$$t"
+          ]
+         },
+         {
+          "$gte": [
+           "$match_date",
+           "$$da"
+          ]
+         },
+         {
+          "$lte": [
+           "$match_date",
+           "$$a"
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "$group": {
+       "_id": null,
+       "tot": {
+        "$sum": "$minutes"
+       },
+       "u23": {
+        "$sum": {
+         "$cond": [
+          {
+           "$and": [
+            {
+             "$isNumber": "$age_at_match"
+            },
+            {
+             "$lt": [
+              "$age_at_match",
+              23
+             ]
+            }
+           ]
+          },
+          "$minutes",
+          0
+         ]
+        }
+       },
+       "u23_locali": {
+        "$sum": {
+         "$cond": [
+          {
+           "$and": [
+            {
+             "$and": [
+              {
+               "$isNumber": "$age_at_match"
+              },
+              {
+               "$lt": [
+                "$age_at_match",
+                23
+               ]
+              }
+             ]
+            },
+            {
+             "$eq": [
+              "$nationality",
+              {
+               "$cond": [
+                {
+                 "$eq": [
+                  "$competition",
+                  "Serie A"
+                 ]
+                },
+                "Italy",
+                "England"
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          "$minutes",
+          0
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "unwinding": {
+     "preserveNullAndEmptyArrays": false
+    }
+   },
+   "totalDocsExamined": 12550,
+   "totalKeysExamined": 12550,
+   "collectionScans": 0,
+   "indexesUsed": [
+    "op3_team_data"
+   ],
+   "nReturned": 46,
+   "executionTimeMillisEstimate": 22
+  },
+  {
+   "$group": {
+    "_id": "$_id",
+    "squadra": {
+     "$first": "$name"
+    },
+    "competizione": {
+     "$first": "$competition"
+    },
+    "periodi": {
+     "$push": {
+      "n": "$n",
+      "allenatori": "$manager_spells.names",
+      "da": "$manager_spells.from",
+      "a": "$manager_spells.to",
+      "partite": "$manager_spells.matches",
+      "quota_u23": {
+       "$cond": [
+        {
+         "$gt": [
+          "$m.tot",
+          {
+           "$const": 0
+          }
+         ]
+        },
+        {
+         "$round": [
+          {
+           "$multiply": [
+            {
+             "$divide": [
+              "$m.u23",
+              "$m.tot"
+             ]
+            },
+            {
+             "$const": 100
+            }
+           ]
+          },
+          {
+           "$const": 1
+          }
+         ]
+        },
+        {
+         "$const": null
+        }
+       ]
+      },
+      "quota_u23_locali": {
+       "$cond": [
+        {
+         "$gt": [
+          "$m.tot",
+          {
+           "$const": 0
+          }
+         ]
+        },
+        {
+         "$round": [
+          {
+           "$multiply": [
+            {
+             "$divide": [
+              "$m.u23_locali",
+              "$m.tot"
+             ]
+            },
+            {
+             "$const": 100
+            }
+           ]
+          },
+          {
+           "$const": 1
+          }
+         ]
+        },
+        {
+         "$const": null
+        }
+       ]
+      }
+     }
+    }
+   },
+   "maxAccumulatorMemoryUsageBytes": {
+    "squadra": 1229,
+    "competizione": 1418,
+    "periodi": 34871
+   },
+   "totalOutputDataSizeBytes": 39646,
+   "usedDisk": false,
+   "spills": 0,
+   "spilledDataStorageSize": 0,
+   "numBytesSpilledEstimate": 0,
+   "spilledRecords": 0,
+   "nReturned": 16,
+   "executionTimeMillisEstimate": 22
+  },
+  {
+   "$set": {
+    "periodi": {
+     "$sortArray": {
+      "input": "$periodi",
+      "sortBy": {
+       "n": 1
+      }
+     }
+    }
+   },
+   "nReturned": 16,
+   "executionTimeMillisEstimate": 22
+  },
+  {
+   "$sort": {
+    "sortKey": {
+     "competizione": 1,
+     "squadra": 1
+    }
+   },
+   "totalDataSizeSortedBytesEstimate": 41269,
+   "usedDisk": false,
+   "spills": 0,
+   "spilledDataStorageSize": 0,
+   "nReturned": 16,
+   "executionTimeMillisEstimate": 22
+  }
+ ],
+ "queryShapeHash": "90145513D33E6419942C45806ECC7A7EDB7165374CFE213BD45F3C679BBC24FA",
+ "serverInfo": {
+  "host": "armann",
+  "port": 27017,
+  "version": "8.0.38",
+  "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+ },
+ "serverParameters": {
+  "internalQueryFacetBufferSizeBytes": 104857600,
+  "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+  "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+  "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+  "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+  "internalQueryProhibitBlockingMergeOnMongoS": 0,
+  "internalQueryMaxAddToSetBytes": 104857600,
+  "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+  "internalQueryFrameworkControl": "trySbeRestricted",
+  "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+ },
+ "command": {
+  "aggregate": "teams",
+  "pipeline": [
+   {
+    "$match": {
+     "manager_spells.1": {
+      "$exists": true
+     }
+    }
+   },
+   {
+    "$unwind": {
+     "path": "$manager_spells",
+     "includeArrayIndex": "n"
+    }
+   },
+   {
+    "$lookup": {
+     "from": "appearances",
+     "let": {
+      "t": "$_id",
+      "da": "$manager_spells.from",
+      "a": "$manager_spells.to"
+     },
+     "pipeline": [
+      {
+       "$match": {
+        "$expr": {
+         "$and": [
+          {
+           "$eq": [
+            "$team_id",
+            "$$t"
+           ]
+          },
+          {
+           "$gte": [
+            "$match_date",
+            "$$da"
+           ]
+          },
+          {
+           "$lte": [
+            "$match_date",
+            "$$a"
+           ]
+          }
+         ]
+        }
+       }
+      },
+      {
+       "$group": {
+        "_id": null,
+        "tot": {
+         "$sum": "$minutes"
+        },
+        "u23": {
+         "$sum": {
+          "$cond": [
+           {
+            "$and": [
+             {
+              "$isNumber": "$age_at_match"
+             },
+             {
+              "$lt": [
+               "$age_at_match",
+               23
+              ]
+             }
+            ]
+           },
+           "$minutes",
+           0
+          ]
+         }
+        },
+        "u23_locali": {
+         "$sum": {
+          "$cond": [
+           {
+            "$and": [
+             {
+              "$and": [
+               {
+                "$isNumber": "$age_at_match"
+               },
+               {
+                "$lt": [
+                 "$age_at_match",
+                 23
+                ]
+               }
+              ]
+             },
+             {
+              "$eq": [
+               "$nationality",
+               {
+                "$cond": [
+                 {
+                  "$eq": [
+                   "$competition",
+                   "Serie A"
+                  ]
+                 },
+                 "Italy",
+                 "England"
+                ]
+               }
+              ]
+             }
+            ]
+           },
+           "$minutes",
+           0
+          ]
+         }
+        }
+       }
+      }
+     ],
+     "as": "m"
+    }
+   },
+   {
+    "$unwind": "$m"
+   },
+   {
+    "$group": {
+     "_id": "$_id",
+     "squadra": {
+      "$first": "$name"
+     },
+     "competizione": {
+      "$first": "$competition"
+     },
+     "periodi": {
+      "$push": {
+       "n": "$n",
+       "allenatori": "$manager_spells.names",
+       "da": "$manager_spells.from",
+       "a": "$manager_spells.to",
+       "partite": "$manager_spells.matches",
+       "quota_u23": {
+        "$cond": [
+         {
+          "$gt": [
+           "$m.tot",
+           0
+          ]
+         },
+         {
+          "$round": [
+           {
+            "$multiply": [
+             {
+              "$divide": [
+               "$m.u23",
+               "$m.tot"
+              ]
+             },
+             100
+            ]
+           },
+           1
+          ]
+         },
+         null
+        ]
+       },
+       "quota_u23_locali": {
+        "$cond": [
+         {
+          "$gt": [
+           "$m.tot",
+           0
+          ]
+         },
+         {
+          "$round": [
+           {
+            "$multiply": [
+             {
+              "$divide": [
+               "$m.u23_locali",
+               "$m.tot"
+              ]
+             },
+             100
+            ]
+           },
+           1
+          ]
+         },
+         null
+        ]
+       }
+      }
+     }
+    }
+   },
+   {
+    "$set": {
+     "periodi": {
+      "$sortArray": {
+       "input": "$periodi",
+       "sortBy": {
+        "n": 1
+       }
+      }
+     }
+    }
+   },
+   {
+    "$sort": {
+     "competizione": 1,
+     "squadra": 1
+    }
+   }
+  ],
+  "cursor": {},
+  "$db": "dms_giovani"
+ },
+ "ok": 1.0,
+ "$clusterTime": {
+  "clusterTime": {
+   "$timestamp": {
+    "t": 1796745173,
+    "i": 1
+   }
+  },
+  "signature": {
+   "hash": {
+    "$binary": {
+     "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+     "subType": "00"
+    }
+   },
+   "keyId": 0
+  }
+ },
+ "operationTime": {
+  "$timestamp": {
+   "t": 1796745173,
+   "i": 1
+  }
+ }
+}

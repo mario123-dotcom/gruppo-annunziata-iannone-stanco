@@ -1,0 +1,12 @@
+SELECT ?p ?source ?team ?start ?end WHERE {
+  VALUES ?p { wd:Q4957405 wd:Q4982721 wd:Q501079 wd:Q50355317 wd:Q5040093 wd:Q5043437 wd:Q5065951 wd:Q509165 wd:Q5170068 wd:Q5183842 wd:Q519550 wd:Q5231654 wd:Q5236546 wd:Q5236988 wd:Q5242214 wd:Q5257322 wd:Q52739268 wd:Q5279299 wd:Q5290381 wd:Q532232 wd:Q5336135 wd:Q5338817 wd:Q5499593 wd:Q55106339 wd:Q5511265 wd:Q552391 wd:Q55314822 wd:Q5534254 wd:Q5534301 wd:Q5544526 wd:Q557760 wd:Q56026235 wd:Q56026266 wd:Q561621 wd:Q562347 wd:Q5623802 wd:Q578145 wd:Q5800228 wd:Q581740 wd:Q582727 }
+  {
+    ?p p:P6087 ?st . ?st ps:P6087 ?team .
+    OPTIONAL { ?st pq:P580 ?start } OPTIONAL { ?st pq:P582 ?end }
+    BIND("P6087" AS ?source)
+  } UNION {
+    ?team wdt:P286 ?p . ?team p:P286 ?st . ?st ps:P286 ?p .
+    OPTIONAL { ?st pq:P580 ?start } OPTIONAL { ?st pq:P582 ?end }
+    BIND("P286" AS ?source)
+  }
+}

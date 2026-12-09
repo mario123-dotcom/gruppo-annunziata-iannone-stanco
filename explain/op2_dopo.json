@@ -1,0 +1,232 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "dms_giovani.events",
+    "parsedQuery": {
+      "$and": [
+        {
+          "player.id": {
+            "$eq": 7458
+          }
+        },
+        {
+          "type": {
+            "$eq": "Pass"
+          }
+        }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "2AF6187B",
+    "planCacheShapeHash": "2AF6187B",
+    "planCacheKey": "0E692C70",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_DEFAULT",
+      "transformBy": {
+        "match_date": 1,
+        "minute": 1,
+        "location": 1,
+        "pass.end_location": 1,
+        "pass.outcome": 1
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "player.id": 1,
+            "type": 1,
+            "match_date": 1,
+            "index": 1
+          },
+          "indexName": "op2_player_type_date_index",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "player.id": [],
+            "type": [],
+            "match_date": [],
+            "index": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "player.id": [
+              "[7458, 7458]"
+            ],
+            "type": [
+              "[\"Pass\", \"Pass\"]"
+            ],
+            "match_date": [
+              "[MinKey, MaxKey]"
+            ],
+            "index": [
+              "[MinKey, MaxKey]"
+            ]
+          }
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 1583,
+    "executionTimeMillis": 1,
+    "totalKeysExamined": 1583,
+    "totalDocsExamined": 1583,
+    "executionStages": {
+      "isCached": false,
+      "stage": "PROJECTION_DEFAULT",
+      "nReturned": 1583,
+      "executionTimeMillisEstimate": 1,
+      "works": 1584,
+      "advanced": 1583,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "transformBy": {
+        "match_date": 1,
+        "minute": 1,
+        "location": 1,
+        "pass.end_location": 1,
+        "pass.outcome": 1
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "nReturned": 1583,
+        "executionTimeMillisEstimate": 1,
+        "works": 1584,
+        "advanced": 1583,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "docsExamined": 1583,
+        "alreadyHasObj": 0,
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nReturned": 1583,
+          "executionTimeMillisEstimate": 0,
+          "works": 1584,
+          "advanced": 1583,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "keyPattern": {
+            "player.id": 1,
+            "type": 1,
+            "match_date": 1,
+            "index": 1
+          },
+          "indexName": "op2_player_type_date_index",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "player.id": [],
+            "type": [],
+            "match_date": [],
+            "index": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "player.id": [
+              "[7458, 7458]"
+            ],
+            "type": [
+              "[\"Pass\", \"Pass\"]"
+            ],
+            "match_date": [
+              "[MinKey, MaxKey]"
+            ],
+            "index": [
+              "[MinKey, MaxKey]"
+            ]
+          },
+          "keysExamined": 1583,
+          "seeks": 1,
+          "dupsTested": 0,
+          "dupsDropped": 0
+        }
+      }
+    }
+  },
+  "queryShapeHash": "AAC05962B80E4FC2087882E3C4CF078AE9B4A3F6B3A204D11B00E043A4353477",
+  "command": {
+    "find": "events",
+    "filter": {
+      "player.id": 7458,
+      "type": "Pass"
+    },
+    "sort": {
+      "match_date": 1,
+      "index": 1
+    },
+    "projection": {
+      "match_date": 1,
+      "minute": 1,
+      "location": 1,
+      "pass.end_location": 1,
+      "pass.outcome": 1
+    },
+    "$db": "dms_giovani"
+  },
+  "serverInfo": {
+    "host": "armann",
+    "port": 27017,
+    "version": "8.0.38",
+    "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1796744465,
+        "i": 3
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1796744465,
+      "i": 3
+    }
+  }
+}

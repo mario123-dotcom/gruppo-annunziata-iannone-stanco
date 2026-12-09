@@ -1,0 +1,819 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "dms_giovani.players",
+    "parsedQuery": {
+      "$and": [
+        {
+          "nationality": {
+            "$eq": "Italy"
+          }
+        },
+        {
+          "season_totals.minutes": {
+            "$gt": 0
+          }
+        },
+        {
+          "wikidata.birth_location": {
+            "$geoWithin": {
+              "$geometry": {
+                "type": "MultiPolygon",
+                "coordinates": [
+                  [
+                    [
+                      [
+                        13.76,
+                        41.22
+                      ],
+                      [
+                        13.2,
+                        40.7
+                      ],
+                      [
+                        14.0,
+                        39.5
+                      ],
+                      [
+                        13.0,
+                        38.6
+                      ],
+                      [
+                        11.9,
+                        38.2
+                      ],
+                      [
+                        11.7,
+                        37.2
+                      ],
+                      [
+                        12.3,
+                        36.4
+                      ],
+                      [
+                        15.8,
+                        36.4
+                      ],
+                      [
+                        17.0,
+                        38.8
+                      ],
+                      [
+                        18.8,
+                        39.7
+                      ],
+                      [
+                        18.8,
+                        40.6
+                      ],
+                      [
+                        16.0,
+                        42.4
+                      ],
+                      [
+                        14.3,
+                        42.9
+                      ],
+                      [
+                        13.92,
+                        42.89
+                      ],
+                      [
+                        13.55,
+                        42.8
+                      ],
+                      [
+                        13.4,
+                        42.7
+                      ],
+                      [
+                        13.25,
+                        42.58
+                      ],
+                      [
+                        13.15,
+                        42.45
+                      ],
+                      [
+                        13.08,
+                        42.25
+                      ],
+                      [
+                        13.03,
+                        42.05
+                      ],
+                      [
+                        13.2,
+                        41.92
+                      ],
+                      [
+                        13.35,
+                        41.86
+                      ],
+                      [
+                        13.55,
+                        41.77
+                      ],
+                      [
+                        13.75,
+                        41.75
+                      ],
+                      [
+                        13.95,
+                        41.62
+                      ],
+                      [
+                        13.97,
+                        41.5
+                      ],
+                      [
+                        13.87,
+                        41.35
+                      ],
+                      [
+                        13.76,
+                        41.22
+                      ]
+                    ]
+                  ],
+                  [
+                    [
+                      [
+                        8.0,
+                        38.8
+                      ],
+                      [
+                        9.9,
+                        38.8
+                      ],
+                      [
+                        9.9,
+                        41.33
+                      ],
+                      [
+                        8.0,
+                        41.33
+                      ],
+                      [
+                        8.0,
+                        38.8
+                      ]
+                    ]
+                  ]
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "BD0AC01A",
+    "planCacheShapeHash": "BD0AC01A",
+    "planCacheKey": "5C222396",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_DEFAULT",
+      "transformBy": {
+        "_id": 0,
+        "name": 1,
+        "wikidata.birthplace": 1,
+        "season_totals.minutes": 1
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "filter": {
+          "wikidata.birth_location": {
+            "$geoWithin": {
+              "$geometry": {
+                "type": "MultiPolygon",
+                "coordinates": [
+                  [
+                    [
+                      [
+                        13.76,
+                        41.22
+                      ],
+                      [
+                        13.2,
+                        40.7
+                      ],
+                      [
+                        14.0,
+                        39.5
+                      ],
+                      [
+                        13.0,
+                        38.6
+                      ],
+                      [
+                        11.9,
+                        38.2
+                      ],
+                      [
+                        11.7,
+                        37.2
+                      ],
+                      [
+                        12.3,
+                        36.4
+                      ],
+                      [
+                        15.8,
+                        36.4
+                      ],
+                      [
+                        17.0,
+                        38.8
+                      ],
+                      [
+                        18.8,
+                        39.7
+                      ],
+                      [
+                        18.8,
+                        40.6
+                      ],
+                      [
+                        16.0,
+                        42.4
+                      ],
+                      [
+                        14.3,
+                        42.9
+                      ],
+                      [
+                        13.92,
+                        42.89
+                      ],
+                      [
+                        13.55,
+                        42.8
+                      ],
+                      [
+                        13.4,
+                        42.7
+                      ],
+                      [
+                        13.25,
+                        42.58
+                      ],
+                      [
+                        13.15,
+                        42.45
+                      ],
+                      [
+                        13.08,
+                        42.25
+                      ],
+                      [
+                        13.03,
+                        42.05
+                      ],
+                      [
+                        13.2,
+                        41.92
+                      ],
+                      [
+                        13.35,
+                        41.86
+                      ],
+                      [
+                        13.55,
+                        41.77
+                      ],
+                      [
+                        13.75,
+                        41.75
+                      ],
+                      [
+                        13.95,
+                        41.62
+                      ],
+                      [
+                        13.97,
+                        41.5
+                      ],
+                      [
+                        13.87,
+                        41.35
+                      ],
+                      [
+                        13.76,
+                        41.22
+                      ]
+                    ]
+                  ],
+                  [
+                    [
+                      [
+                        8.0,
+                        38.8
+                      ],
+                      [
+                        9.9,
+                        38.8
+                      ],
+                      [
+                        9.9,
+                        41.33
+                      ],
+                      [
+                        8.0,
+                        41.33
+                      ],
+                      [
+                        8.0,
+                        38.8
+                      ]
+                    ]
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "nationality": 1,
+            "season_totals.minutes": -1,
+            "wikidata.dob": 1
+          },
+          "indexName": "q1_esr_naz_minuti_dob",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "nationality": [],
+            "season_totals.minutes": [],
+            "wikidata.dob": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "nationality": [
+              "[\"Italy\", \"Italy\"]"
+            ],
+            "season_totals.minutes": [
+              "[inf.0, 0)"
+            ],
+            "wikidata.dob": [
+              "[MinKey, MaxKey]"
+            ]
+          }
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 58,
+    "executionTimeMillis": 0,
+    "totalKeysExamined": 247,
+    "totalDocsExamined": 247,
+    "executionStages": {
+      "isCached": false,
+      "stage": "PROJECTION_DEFAULT",
+      "nReturned": 58,
+      "executionTimeMillisEstimate": 0,
+      "works": 248,
+      "advanced": 58,
+      "needTime": 189,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "transformBy": {
+        "_id": 0,
+        "name": 1,
+        "wikidata.birthplace": 1,
+        "season_totals.minutes": 1
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "filter": {
+          "wikidata.birth_location": {
+            "$geoWithin": {
+              "$geometry": {
+                "type": "MultiPolygon",
+                "coordinates": [
+                  [
+                    [
+                      [
+                        13.76,
+                        41.22
+                      ],
+                      [
+                        13.2,
+                        40.7
+                      ],
+                      [
+                        14.0,
+                        39.5
+                      ],
+                      [
+                        13.0,
+                        38.6
+                      ],
+                      [
+                        11.9,
+                        38.2
+                      ],
+                      [
+                        11.7,
+                        37.2
+                      ],
+                      [
+                        12.3,
+                        36.4
+                      ],
+                      [
+                        15.8,
+                        36.4
+                      ],
+                      [
+                        17.0,
+                        38.8
+                      ],
+                      [
+                        18.8,
+                        39.7
+                      ],
+                      [
+                        18.8,
+                        40.6
+                      ],
+                      [
+                        16.0,
+                        42.4
+                      ],
+                      [
+                        14.3,
+                        42.9
+                      ],
+                      [
+                        13.92,
+                        42.89
+                      ],
+                      [
+                        13.55,
+                        42.8
+                      ],
+                      [
+                        13.4,
+                        42.7
+                      ],
+                      [
+                        13.25,
+                        42.58
+                      ],
+                      [
+                        13.15,
+                        42.45
+                      ],
+                      [
+                        13.08,
+                        42.25
+                      ],
+                      [
+                        13.03,
+                        42.05
+                      ],
+                      [
+                        13.2,
+                        41.92
+                      ],
+                      [
+                        13.35,
+                        41.86
+                      ],
+                      [
+                        13.55,
+                        41.77
+                      ],
+                      [
+                        13.75,
+                        41.75
+                      ],
+                      [
+                        13.95,
+                        41.62
+                      ],
+                      [
+                        13.97,
+                        41.5
+                      ],
+                      [
+                        13.87,
+                        41.35
+                      ],
+                      [
+                        13.76,
+                        41.22
+                      ]
+                    ]
+                  ],
+                  [
+                    [
+                      [
+                        8.0,
+                        38.8
+                      ],
+                      [
+                        9.9,
+                        38.8
+                      ],
+                      [
+                        9.9,
+                        41.33
+                      ],
+                      [
+                        8.0,
+                        41.33
+                      ],
+                      [
+                        8.0,
+                        38.8
+                      ]
+                    ]
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        "nReturned": 58,
+        "executionTimeMillisEstimate": 0,
+        "works": 248,
+        "advanced": 58,
+        "needTime": 189,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "docsExamined": 247,
+        "alreadyHasObj": 0,
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nReturned": 247,
+          "executionTimeMillisEstimate": 0,
+          "works": 248,
+          "advanced": 247,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "keyPattern": {
+            "nationality": 1,
+            "season_totals.minutes": -1,
+            "wikidata.dob": 1
+          },
+          "indexName": "q1_esr_naz_minuti_dob",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "nationality": [],
+            "season_totals.minutes": [],
+            "wikidata.dob": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "nationality": [
+              "[\"Italy\", \"Italy\"]"
+            ],
+            "season_totals.minutes": [
+              "[inf.0, 0)"
+            ],
+            "wikidata.dob": [
+              "[MinKey, MaxKey]"
+            ]
+          },
+          "keysExamined": 247,
+          "seeks": 1,
+          "dupsTested": 0,
+          "dupsDropped": 0
+        }
+      }
+    }
+  },
+  "queryShapeHash": "5616EA8436C0867264E764A97CEBA8277A5FDEB8C1C34E7367C7C6115BD3624C",
+  "command": {
+    "find": "players",
+    "filter": {
+      "wikidata.birth_location": {
+        "$geoWithin": {
+          "$geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [
+              [
+                [
+                  [
+                    13.76,
+                    41.22
+                  ],
+                  [
+                    13.2,
+                    40.7
+                  ],
+                  [
+                    14.0,
+                    39.5
+                  ],
+                  [
+                    13.0,
+                    38.6
+                  ],
+                  [
+                    11.9,
+                    38.2
+                  ],
+                  [
+                    11.7,
+                    37.2
+                  ],
+                  [
+                    12.3,
+                    36.4
+                  ],
+                  [
+                    15.8,
+                    36.4
+                  ],
+                  [
+                    17.0,
+                    38.8
+                  ],
+                  [
+                    18.8,
+                    39.7
+                  ],
+                  [
+                    18.8,
+                    40.6
+                  ],
+                  [
+                    16.0,
+                    42.4
+                  ],
+                  [
+                    14.3,
+                    42.9
+                  ],
+                  [
+                    13.92,
+                    42.89
+                  ],
+                  [
+                    13.55,
+                    42.8
+                  ],
+                  [
+                    13.4,
+                    42.7
+                  ],
+                  [
+                    13.25,
+                    42.58
+                  ],
+                  [
+                    13.15,
+                    42.45
+                  ],
+                  [
+                    13.08,
+                    42.25
+                  ],
+                  [
+                    13.03,
+                    42.05
+                  ],
+                  [
+                    13.2,
+                    41.92
+                  ],
+                  [
+                    13.35,
+                    41.86
+                  ],
+                  [
+                    13.55,
+                    41.77
+                  ],
+                  [
+                    13.75,
+                    41.75
+                  ],
+                  [
+                    13.95,
+                    41.62
+                  ],
+                  [
+                    13.97,
+                    41.5
+                  ],
+                  [
+                    13.87,
+                    41.35
+                  ],
+                  [
+                    13.76,
+                    41.22
+                  ]
+                ]
+              ],
+              [
+                [
+                  [
+                    8.0,
+                    38.8
+                  ],
+                  [
+                    9.9,
+                    38.8
+                  ],
+                  [
+                    9.9,
+                    41.33
+                  ],
+                  [
+                    8.0,
+                    41.33
+                  ],
+                  [
+                    8.0,
+                    38.8
+                  ]
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      "nationality": "Italy",
+      "season_totals.minutes": {
+        "$gt": 0
+      }
+    },
+    "projection": {
+      "_id": 0,
+      "name": 1,
+      "wikidata.birthplace": 1,
+      "season_totals.minutes": 1
+    },
+    "$db": "dms_giovani"
+  },
+  "serverInfo": {
+    "host": "armann",
+    "port": 27017,
+    "version": "8.0.38",
+    "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1796744546,
+        "i": 3
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1796744546,
+      "i": 3
+    }
+  }
+}

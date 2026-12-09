@@ -1,0 +1,10 @@
+SELECT ?p ?pLabel ?dob ?citizenship ?position ?height ?birthplace ?birthCoord ?transfermarkt WHERE {
+  VALUES ?p { wd:Q17523783 wd:Q1989585 wd:Q2422937 wd:Q28528644 wd:Q313570 wd:Q56753664 wd:Q7386854 wd:Q961889 }
+  OPTIONAL { ?p wdt:P569 ?dob }
+  OPTIONAL { ?p wdt:P27 ?citizenship }
+  OPTIONAL { ?p wdt:P413 ?position }
+  OPTIONAL { ?p wdt:P2048 ?height }
+  OPTIONAL { ?p wdt:P19 ?birthplace . OPTIONAL { ?birthplace wdt:P625 ?birthCoord } }
+  OPTIONAL { ?p wdt:P2446 ?transfermarkt }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "it,en". }
+}

@@ -1,0 +1,591 @@
+[
+  {
+    "collection": "events",
+    "line": 636987,
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": "8537f75f-a29a-415a-9daf-bbf0a8451f3f",
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "location",
+                "details": [
+                  {
+                    "operatorName": "items",
+                    "details": [
+                      {
+                        "itemIndex": 0,
+                        "details": [
+                          {
+                            "operatorName": "maximum",
+                            "specifiedAs": {
+                              "maximum": 120
+                            },
+                            "reason": "comparison failed",
+                            "consideredValue": 120.3
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "document": {
+      "_id": "8537f75f-a29a-415a-9daf-bbf0a8451f3f",
+      "match_id": 3879580,
+      "match_date": {
+        "$date": "2015-10-25T00:00:00Z"
+      },
+      "competition": "Serie A",
+      "season": "2015/2016",
+      "index": 1836,
+      "period": 2,
+      "timestamp": "00:03:01.542",
+      "minute": 48,
+      "second": 1,
+      "type": "Pass",
+      "possession": 109,
+      "possession_team": {
+        "id": 224,
+        "name": "Juventus"
+      },
+      "play_pattern": "From Corner",
+      "team": {
+        "id": 224,
+        "name": "Juventus"
+      },
+      "player": {
+        "id": 5743,
+        "name": "Paulo Bruno Exequiel Dybala",
+        "age": 21.94,
+        "u23": true
+      },
+      "position": "Right Center Forward",
+      "location": [
+        120.3,
+        80.0
+      ],
+      "duration": 3.937426,
+      "pass": {
+        "length": 50.400894,
+        "angle": -1.5767486,
+        "height": "High Pass",
+        "end_location": [
+          120.0,
+          29.6
+        ],
+        "switch": true,
+        "type": "Corner",
+        "outcome": "Out",
+        "inswinging": true,
+        "technique": "Inswinging",
+        "body_part": "Left Foot"
+      }
+    }
+  },
+  {
+    "collection": "events",
+    "line": 1053345,
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": "538f0ed8-576f-420c-adab-09e8c97c34b4",
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "location",
+                "details": [
+                  {
+                    "operatorName": "items",
+                    "details": [
+                      {
+                        "itemIndex": 0,
+                        "details": [
+                          {
+                            "operatorName": "maximum",
+                            "specifiedAs": {
+                              "maximum": 120
+                            },
+                            "reason": "comparison failed",
+                            "consideredValue": 120.2
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "document": {
+      "_id": "538f0ed8-576f-420c-adab-09e8c97c34b4",
+      "match_id": 3754162,
+      "match_date": {
+        "$date": "2015-12-12T00:00:00Z"
+      },
+      "competition": "Premier League",
+      "season": "2015/2016",
+      "index": 39,
+      "period": 1,
+      "timestamp": "00:01:40.906",
+      "minute": 1,
+      "second": 40,
+      "type": "Shot",
+      "possession": 6,
+      "possession_team": {
+        "id": 28,
+        "name": "AFC Bournemouth"
+      },
+      "play_pattern": "From Corner",
+      "team": {
+        "id": 28,
+        "name": "AFC Bournemouth"
+      },
+      "player": {
+        "id": 3463,
+        "name": "Junior Stanislas",
+        "age": 26.04,
+        "u23": false
+      },
+      "position": "Left Midfield",
+      "location": [
+        120.2,
+        1.0
+      ],
+      "duration": 2.124788,
+      "related_events": [
+        "92485707-6487-4ef9-a8c0-91ef05c65deb"
+      ],
+      "shot": {
+        "one_on_one": true,
+        "statsbomb_xg": 0.00018,
+        "end_location": [
+          120.0,
+          43.4,
+          2.0
+        ],
+        "body_part": "Right Foot",
+        "type": "Corner",
+        "outcome": "Goal",
+        "technique": "Normal",
+        "freeze_frame": [
+          {
+            "location": [
+              119.3,
+              39.8
+            ],
+            "player": {
+              "id": 3333,
+              "name": "David de Gea Quintana"
+            },
+            "position": "Goalkeeper",
+            "teammate": false
+          },
+          {
+            "location": [
+              101.6,
+              22.0
+            ],
+            "player": {
+              "id": 3304,
+              "name": "Harry Arter"
+            },
+            "position": "Right Center Midfield",
+            "teammate": true
+          },
+          {
+            "location": [
+              112.0,
+              28.7
+            ],
+            "player": {
+              "id": 3294,
+              "name": "Juan Manuel Mata García"
+            },
+            "position": "Center Attacking Midfield",
+            "teammate": false
+          },
+          {
+            "location": [
+              111.7,
+              33.2
+            ],
+            "player": {
+              "id": 3341,
+              "name": "Steve Cook"
+            },
+            "position": "Left Center Back",
+            "teammate": true
+          },
+          {
+            "location": [
+              112.6,
+              36.3
+            ],
+            "player": {
+              "id": 10779,
+              "name": "Cameron Borthwick-Jackson"
+            },
+            "position": "Left Back",
+            "teammate": false
+          },
+          {
+            "location": [
+              112.6,
+              35.6
+            ],
+            "player": {
+              "id": 3608,
+              "name": "Simon Francis"
+            },
+            "position": "Right Center Back",
+            "teammate": true
+          },
+          {
+            "location": [
+              117.5,
+              38.0
+            ],
+            "player": {
+              "id": 3296,
+              "name": "Marouane Fellaini-Bakkioui"
+            },
+            "position": "Right Defensive Midfield",
+            "teammate": false
+          },
+          {
+            "location": [
+              108.7,
+              36.4
+            ],
+            "player": {
+              "id": 3345,
+              "name": "Charlie Daniels"
+            },
+            "position": "Left Back",
+            "teammate": true
+          },
+          {
+            "location": [
+              118.7,
+              40.2
+            ],
+            "player": {
+              "id": 3343,
+              "name": "Dan Gosling"
+            },
+            "position": "Left Center Midfield",
+            "teammate": true
+          },
+          {
+            "location": [
+              119.8,
+              42.2
+            ],
+            "player": {
+              "id": 20039,
+              "name": "Anthony Martial"
+            },
+            "position": "Center Forward",
+            "teammate": false
+          },
+          {
+            "location": [
+              111.2,
+              43.5
+            ],
+            "player": {
+              "id": 5264,
+              "name": "Guillermo Varela Olivera"
+            },
+            "position": "Right Back",
+            "teammate": false
+          },
+          {
+            "location": [
+              108.8,
+              37.0
+            ],
+            "player": {
+              "id": 4751,
+              "name": "Michael Carrick"
+            },
+            "position": "Left Defensive Midfield",
+            "teammate": false
+          },
+          {
+            "location": [
+              111.1,
+              43.2
+            ],
+            "player": {
+              "id": 3344,
+              "name": "Andrew Surman"
+            },
+            "position": "Center Defensive Midfield",
+            "teammate": true
+          },
+          {
+            "location": [
+              111.4,
+              33.8
+            ],
+            "player": {
+              "id": 9648,
+              "name": "Paddy McNair"
+            },
+            "position": "Right Center Back",
+            "teammate": false
+          },
+          {
+            "location": [
+              102.1,
+              41.9
+            ],
+            "player": {
+              "id": 3293,
+              "name": "Jesse Lingard"
+            },
+            "position": "Right Wing",
+            "teammate": false
+          },
+          {
+            "location": [
+              103.6,
+              32.0
+            ],
+            "player": {
+              "id": 2988,
+              "name": "Memphis Depay"
+            },
+            "position": "Left Wing",
+            "teammate": false
+          },
+          {
+            "location": [
+              105.9,
+              49.4
+            ],
+            "player": {
+              "id": 3311,
+              "name": "Daley Blind"
+            },
+            "position": "Left Center Back",
+            "teammate": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "collection": "events",
+    "line": 2116224,
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": "157e85a2-dd6e-4bcc-bbd1-21013fbefb0e",
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "location",
+                "details": [
+                  {
+                    "operatorName": "items",
+                    "details": [
+                      {
+                        "itemIndex": 0,
+                        "details": [
+                          {
+                            "operatorName": "maximum",
+                            "specifiedAs": {
+                              "maximum": 120
+                            },
+                            "reason": "comparison failed",
+                            "consideredValue": 120.9
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "document": {
+      "_id": "157e85a2-dd6e-4bcc-bbd1-21013fbefb0e",
+      "match_id": 3754087,
+      "match_date": {
+        "$date": "2016-04-02T00:00:00Z"
+      },
+      "competition": "Premier League",
+      "season": "2015/2016",
+      "index": 906,
+      "period": 1,
+      "timestamp": "00:20:33.996",
+      "minute": 20,
+      "second": 33,
+      "type": "Pass",
+      "possession": 46,
+      "possession_team": {
+        "id": 24,
+        "name": "Liverpool"
+      },
+      "play_pattern": "From Corner",
+      "team": {
+        "id": 24,
+        "name": "Liverpool"
+      },
+      "player": {
+        "id": 3473,
+        "name": "James Philip Milner",
+        "age": 30.24,
+        "u23": false
+      },
+      "position": "Right Wing",
+      "location": [
+        120.9,
+        2.8
+      ],
+      "duration": 0.859729,
+      "related_events": [
+        "db5c8e5e-d9f3-4b59-9797-b9d2562875c1"
+      ],
+      "pass": {
+        "recipient": {
+          "id": 3501,
+          "name": "Philippe Coutinho Correia"
+        },
+        "length": 12.116518,
+        "angle": 2.2919555,
+        "height": "Ground Pass",
+        "end_location": [
+          112.9,
+          11.9
+        ],
+        "body_part": "Right Foot",
+        "type": "Corner"
+      }
+    }
+  },
+  {
+    "collection": "events",
+    "line": 2614265,
+    "code": 121,
+    "errmsg": "Document failed validation",
+    "errInfo": {
+      "failingDocumentId": "515d009d-4842-4b51-8e98-91ca954e74af",
+      "details": {
+        "operatorName": "$jsonSchema",
+        "schemaRulesNotSatisfied": [
+          {
+            "operatorName": "properties",
+            "propertiesNotSatisfied": [
+              {
+                "propertyName": "location",
+                "details": [
+                  {
+                    "operatorName": "items",
+                    "details": [
+                      {
+                        "itemIndex": 0,
+                        "details": [
+                          {
+                            "operatorName": "maximum",
+                            "specifiedAs": {
+                              "maximum": 120
+                            },
+                            "reason": "comparison failed",
+                            "consideredValue": 120.7
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "document": {
+      "_id": "515d009d-4842-4b51-8e98-91ca954e74af",
+      "match_id": 3754041,
+      "match_date": {
+        "$date": "2016-05-15T00:00:00Z"
+      },
+      "competition": "Premier League",
+      "season": "2015/2016",
+      "index": 813,
+      "period": 1,
+      "timestamp": "00:17:43.379",
+      "minute": 17,
+      "second": 43,
+      "type": "Pass",
+      "possession": 48,
+      "possession_team": {
+        "id": 59,
+        "name": "Aston Villa"
+      },
+      "play_pattern": "From Corner",
+      "team": {
+        "id": 59,
+        "name": "Aston Villa"
+      },
+      "player": {
+        "id": 3583,
+        "name": "Ashley Westwood",
+        "age": 26.12,
+        "u23": false
+      },
+      "position": "Right Center Midfield",
+      "location": [
+        120.7,
+        0.7
+      ],
+      "duration": 2.44716,
+      "related_events": [
+        "449b518e-4472-4ef8-a89d-e50da665e896"
+      ],
+      "pass": {
+        "length": 45.494286,
+        "angle": 1.6632472,
+        "height": "High Pass",
+        "end_location": [
+          116.5,
+          46.0
+        ],
+        "switch": true,
+        "outcome": "Incomplete",
+        "technique": "Straight",
+        "straight": true,
+        "body_part": "Right Foot",
+        "type": "Corner"
+      }
+    }
+  }
+]

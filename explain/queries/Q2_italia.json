@@ -1,0 +1,289 @@
+{
+ "explainVersion": "1",
+ "queryPlanner": {
+  "namespace": "dms_giovani.players",
+  "parsedQuery": {
+   "$and": [
+    {
+     "career": {
+      "$elemMatch": {
+       "$and": [
+        {
+         "club_qid": {
+          "$eq": "Q676899"
+         }
+        },
+        {
+         "apps": {
+          "$gt": 0
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "nationality": {
+      "$eq": "Italy"
+     }
+    },
+    {
+     "wikidata.dob": {
+      "$gte": {
+       "$date": "1993-01-01T00:00:00Z"
+      }
+     }
+    }
+   ]
+  },
+  "indexFilterSet": false,
+  "queryHash": "85226DC9",
+  "planCacheShapeHash": "85226DC9",
+  "planCacheKey": "14CC2817",
+  "optimizationTimeMillis": 0,
+  "maxIndexedOrSolutionsReached": false,
+  "maxIndexedAndSolutionsReached": false,
+  "maxScansToExplodeReached": false,
+  "prunedSimilarIndexes": false,
+  "winningPlan": {
+   "isCached": false,
+   "stage": "PROJECTION_DEFAULT",
+   "transformBy": {
+    "_id": 0,
+    "name": 1,
+    "wikidata.dob": 1,
+    "season_totals.minutes": 1,
+    "career.$": 1
+   },
+   "inputStage": {
+    "stage": "FETCH",
+    "filter": {
+     "career": {
+      "$elemMatch": {
+       "$and": [
+        {
+         "apps": {
+          "$gt": 0
+         }
+        },
+        {
+         "club_qid": {
+          "$eq": "Q676899"
+         }
+        }
+       ]
+      }
+     }
+    },
+    "inputStage": {
+     "stage": "IXSCAN",
+     "keyPattern": {
+      "nationality": 1,
+      "season_totals.minutes": -1,
+      "wikidata.dob": 1
+     },
+     "indexName": "q1_esr_naz_minuti_dob",
+     "isMultiKey": false,
+     "multiKeyPaths": {
+      "nationality": [],
+      "season_totals.minutes": [],
+      "wikidata.dob": []
+     },
+     "isUnique": false,
+     "isSparse": false,
+     "isPartial": false,
+     "indexVersion": 2,
+     "direction": "forward",
+     "indexBounds": {
+      "nationality": [
+       "[\"Italy\", \"Italy\"]"
+      ],
+      "season_totals.minutes": [
+       "[MaxKey, MinKey]"
+      ],
+      "wikidata.dob": [
+       "[new Date(725846400000), new Date(9223372036854775807)]"
+      ]
+     }
+    }
+   }
+  },
+  "rejectedPlans": []
+ },
+ "executionStats": {
+  "executionSuccess": true,
+  "nReturned": 14,
+  "executionTimeMillis": 0,
+  "totalKeysExamined": 312,
+  "totalDocsExamined": 118,
+  "executionStages": {
+   "isCached": false,
+   "stage": "PROJECTION_DEFAULT",
+   "nReturned": 14,
+   "executionTimeMillisEstimate": 0,
+   "works": 312,
+   "advanced": 14,
+   "needTime": 297,
+   "needYield": 0,
+   "saveState": 0,
+   "restoreState": 0,
+   "isEOF": 1,
+   "transformBy": {
+    "_id": 0,
+    "name": 1,
+    "wikidata.dob": 1,
+    "season_totals.minutes": 1,
+    "career.$": 1
+   },
+   "inputStage": {
+    "stage": "FETCH",
+    "filter": {
+     "career": {
+      "$elemMatch": {
+       "$and": [
+        {
+         "apps": {
+          "$gt": 0
+         }
+        },
+        {
+         "club_qid": {
+          "$eq": "Q676899"
+         }
+        }
+       ]
+      }
+     }
+    },
+    "nReturned": 14,
+    "executionTimeMillisEstimate": 0,
+    "works": 312,
+    "advanced": 14,
+    "needTime": 297,
+    "needYield": 0,
+    "saveState": 0,
+    "restoreState": 0,
+    "isEOF": 1,
+    "docsExamined": 118,
+    "alreadyHasObj": 0,
+    "inputStage": {
+     "stage": "IXSCAN",
+     "nReturned": 118,
+     "executionTimeMillisEstimate": 0,
+     "works": 312,
+     "advanced": 118,
+     "needTime": 193,
+     "needYield": 0,
+     "saveState": 0,
+     "restoreState": 0,
+     "isEOF": 1,
+     "keyPattern": {
+      "nationality": 1,
+      "season_totals.minutes": -1,
+      "wikidata.dob": 1
+     },
+     "indexName": "q1_esr_naz_minuti_dob",
+     "isMultiKey": false,
+     "multiKeyPaths": {
+      "nationality": [],
+      "season_totals.minutes": [],
+      "wikidata.dob": []
+     },
+     "isUnique": false,
+     "isSparse": false,
+     "isPartial": false,
+     "indexVersion": 2,
+     "direction": "forward",
+     "indexBounds": {
+      "nationality": [
+       "[\"Italy\", \"Italy\"]"
+      ],
+      "season_totals.minutes": [
+       "[MaxKey, MinKey]"
+      ],
+      "wikidata.dob": [
+       "[new Date(725846400000), new Date(9223372036854775807)]"
+      ]
+     },
+     "keysExamined": 312,
+     "seeks": 194,
+     "dupsTested": 0,
+     "dupsDropped": 0
+    }
+   }
+  }
+ },
+ "queryShapeHash": "D518ACDAC148170583C338163D77B6E3A46E108E0795A2AE1DF72E3F413805DD",
+ "command": {
+  "find": "players",
+  "filter": {
+   "nationality": "Italy",
+   "wikidata.dob": {
+    "$gte": {
+     "$date": "1993-01-01T00:00:00Z"
+    }
+   },
+   "career": {
+    "$elemMatch": {
+     "club_qid": "Q676899",
+     "apps": {
+      "$gt": 0
+     }
+    }
+   }
+  },
+  "projection": {
+   "_id": 0,
+   "name": 1,
+   "wikidata.dob": 1,
+   "season_totals.minutes": 1,
+   "career.$": 1
+  },
+  "sort": {
+   "season_totals.minutes": -1
+  },
+  "$db": "dms_giovani"
+ },
+ "serverInfo": {
+  "host": "armann",
+  "port": 27017,
+  "version": "8.0.38",
+  "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+ },
+ "serverParameters": {
+  "internalQueryFacetBufferSizeBytes": 104857600,
+  "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+  "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+  "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+  "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+  "internalQueryProhibitBlockingMergeOnMongoS": 0,
+  "internalQueryMaxAddToSetBytes": 104857600,
+  "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+  "internalQueryFrameworkControl": "trySbeRestricted",
+  "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+ },
+ "ok": 1.0,
+ "$clusterTime": {
+  "clusterTime": {
+   "$timestamp": {
+    "t": 1796745173,
+    "i": 1
+   }
+  },
+  "signature": {
+   "hash": {
+    "$binary": {
+     "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+     "subType": "00"
+    }
+   },
+   "keyId": 0
+  }
+ },
+ "operationTime": {
+  "$timestamp": {
+   "t": 1796745173,
+   "i": 1
+  }
+ }
+}

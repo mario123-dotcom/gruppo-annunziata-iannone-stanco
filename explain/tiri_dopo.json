@@ -1,0 +1,217 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "dms_giovani.events",
+    "parsedQuery": {
+      "$and": [
+        {
+          "team.id": {
+            "$eq": 224
+          }
+        },
+        {
+          "type": {
+            "$eq": "Shot"
+          }
+        },
+        {
+          "match_date": {
+            "$gte": {
+              "$date": "2016-01-01T00:00:00Z"
+            }
+          }
+        }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "E189C4F9",
+    "planCacheShapeHash": "E189C4F9",
+    "planCacheKey": "7C8CC589",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_DEFAULT",
+      "transformBy": {
+        "player.name": 1,
+        "location": 1,
+        "shot.statsbomb_xg": 1,
+        "shot.outcome": 1
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "team.id": 1,
+            "match_date": 1
+          },
+          "indexName": "tiri_team_date_parziale",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "team.id": [],
+            "match_date": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": true,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "team.id": [
+              "[224, 224]"
+            ],
+            "match_date": [
+              "[new Date(1451606400000), new Date(9223372036854775807)]"
+            ]
+          }
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 327,
+    "executionTimeMillis": 0,
+    "totalKeysExamined": 327,
+    "totalDocsExamined": 327,
+    "executionStages": {
+      "isCached": false,
+      "stage": "PROJECTION_DEFAULT",
+      "nReturned": 327,
+      "executionTimeMillisEstimate": 0,
+      "works": 328,
+      "advanced": 327,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "transformBy": {
+        "player.name": 1,
+        "location": 1,
+        "shot.statsbomb_xg": 1,
+        "shot.outcome": 1
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "nReturned": 327,
+        "executionTimeMillisEstimate": 0,
+        "works": 328,
+        "advanced": 327,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "docsExamined": 327,
+        "alreadyHasObj": 0,
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nReturned": 327,
+          "executionTimeMillisEstimate": 0,
+          "works": 328,
+          "advanced": 327,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "keyPattern": {
+            "team.id": 1,
+            "match_date": 1
+          },
+          "indexName": "tiri_team_date_parziale",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "team.id": [],
+            "match_date": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": true,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "team.id": [
+              "[224, 224]"
+            ],
+            "match_date": [
+              "[new Date(1451606400000), new Date(9223372036854775807)]"
+            ]
+          },
+          "keysExamined": 327,
+          "seeks": 1,
+          "dupsTested": 0,
+          "dupsDropped": 0
+        }
+      }
+    }
+  },
+  "queryShapeHash": "91ADD62BD76530E9211FC161927099843B74EEDCEFC94E5CB6751D41429D74BF",
+  "command": {
+    "find": "events",
+    "filter": {
+      "type": "Shot",
+      "team.id": 224,
+      "match_date": {
+        "$gte": {
+          "$date": "2016-01-01T00:00:00Z"
+        }
+      }
+    },
+    "projection": {
+      "player.name": 1,
+      "location": 1,
+      "shot.statsbomb_xg": 1,
+      "shot.outcome": 1
+    },
+    "$db": "dms_giovani"
+  },
+  "serverInfo": {
+    "host": "armann",
+    "port": 27017,
+    "version": "8.0.38",
+    "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1796744528,
+        "i": 3
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1796744528,
+      "i": 3
+    }
+  }
+}

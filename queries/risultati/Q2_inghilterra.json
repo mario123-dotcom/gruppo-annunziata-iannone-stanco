@@ -1,0 +1,617 @@
+{
+ "comando": {
+  "find": "players",
+  "filter": {
+   "nationality": "England",
+   "wikidata.dob": {
+    "$gte": {
+     "$date": "1993-01-01T00:00:00Z"
+    }
+   },
+   "career": {
+    "$elemMatch": {
+     "club_qid": "Q47762",
+     "apps": {
+      "$gt": 0
+     }
+    }
+   }
+  },
+  "projection": {
+   "_id": 0,
+   "name": 1,
+   "wikidata.dob": 1,
+   "season_totals.minutes": 1,
+   "career.$": 1
+  },
+  "sort": {
+   "season_totals.minutes": -1
+  }
+ },
+ "risultato": [
+  {
+   "name": "Harry Kane",
+   "season_totals": {
+    "minutes": 3556.7
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1993-07-28T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q47762",
+     "club": "nazionale di calcio dell'Inghilterra",
+     "start": {
+      "$date": "2015-01-01T00:00:00Z"
+     },
+     "end": null,
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 125,
+     "goals": 91,
+     "national_team": true,
+     "youth_team": false
+    }
+   ]
+  },
+  {
+   "name": "Eric Dier",
+   "season_totals": {
+    "minutes": 3463.3
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1994-01-15T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q47762",
+     "club": "nazionale di calcio dell'Inghilterra",
+     "start": {
+      "$date": "2015-01-01T00:00:00Z"
+     },
+     "end": {
+      "$date": "2022-01-01T00:00:00Z"
+     },
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 49,
+     "goals": 3,
+     "national_team": true,
+     "youth_team": false
+    }
+   ]
+  },
+  {
+   "name": "Ross Barkley",
+   "season_totals": {
+    "minutes": 3265.6
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1993-12-05T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q47762",
+     "club": "nazionale di calcio dell'Inghilterra",
+     "start": {
+      "$date": "2013-01-01T00:00:00Z"
+     },
+     "end": {
+      "$date": "2019-01-01T00:00:00Z"
+     },
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 33,
+     "goals": 6,
+     "national_team": true,
+     "youth_team": false
+    }
+   ]
+  },
+  {
+   "name": "John Stones",
+   "season_totals": {
+    "minutes": 2981.4
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1994-05-28T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q47762",
+     "club": "nazionale di calcio dell'Inghilterra",
+     "start": {
+      "$date": "2014-01-01T00:00:00Z"
+     },
+     "end": null,
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 94,
+     "goals": 3,
+     "national_team": true,
+     "youth_team": false
+    }
+   ]
+  },
+  {
+   "name": "Bamidele Alli",
+   "season_totals": {
+    "minutes": 2581.6
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1996-04-11T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q47762",
+     "club": "nazionale di calcio dell'Inghilterra",
+     "start": {
+      "$date": "2015-01-01T00:00:00Z"
+     },
+     "end": {
+      "$date": "2019-01-01T00:00:00Z"
+     },
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 37,
+     "goals": 3,
+     "national_team": true,
+     "youth_team": false
+    }
+   ]
+  },
+  {
+   "name": "Nathan Redmond",
+   "season_totals": {
+    "minutes": 2511.1
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1994-03-06T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q47762",
+     "club": "nazionale di calcio dell'Inghilterra",
+     "start": {
+      "$date": "2017-01-01T00:00:00Z"
+     },
+     "end": {
+      "$date": "2017-01-01T00:00:00Z"
+     },
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 1,
+     "goals": 0,
+     "national_team": true,
+     "youth_team": false
+    }
+   ]
+  },
+  {
+   "name": "Raheem Sterling",
+   "season_totals": {
+    "minutes": 2036.2
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1994-12-08T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q47762",
+     "club": "nazionale di calcio dell'Inghilterra",
+     "start": {
+      "$date": "2012-01-01T00:00:00Z"
+     },
+     "end": {
+      "$date": "2022-01-01T00:00:00Z"
+     },
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 82,
+     "goals": 20,
+     "national_team": true,
+     "youth_team": false
+    }
+   ]
+  },
+  {
+   "name": "James Ward-Prowse",
+   "season_totals": {
+    "minutes": 1682.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1994-11-01T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q47762",
+     "club": "nazionale di calcio dell'Inghilterra",
+     "start": {
+      "$date": "2017-01-01T00:00:00Z"
+     },
+     "end": {
+      "$date": "2022-01-01T00:00:00Z"
+     },
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 11,
+     "goals": 2,
+     "national_team": true,
+     "youth_team": false
+    }
+   ]
+  },
+  {
+   "name": "Alex Oxlade-Chamberlain",
+   "season_totals": {
+    "minutes": 1000.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1993-08-15T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q47762",
+     "club": "nazionale di calcio dell'Inghilterra",
+     "start": {
+      "$date": "2012-01-01T00:00:00Z"
+     },
+     "end": {
+      "$date": "2019-01-01T00:00:00Z"
+     },
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 35,
+     "goals": 7,
+     "national_team": true,
+     "youth_team": false
+    }
+   ]
+  },
+  {
+   "name": "Jack Grealish",
+   "season_totals": {
+    "minutes": 900.1
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1995-09-10T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q47762",
+     "club": "nazionale di calcio dell'Inghilterra",
+     "start": {
+      "$date": "2020-01-01T00:00:00Z"
+     },
+     "end": null,
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 39,
+     "goals": 4,
+     "national_team": true,
+     "youth_team": false
+    }
+   ]
+  },
+  {
+   "name": "Marcus Rashford",
+   "season_totals": {
+    "minutes": 892.2
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1997-10-31T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q47762",
+     "club": "nazionale di calcio dell'Inghilterra",
+     "start": {
+      "$date": "2016-05-27T00:00:00Z"
+     },
+     "end": null,
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 78,
+     "goals": 19,
+     "national_team": true,
+     "youth_team": false
+    }
+   ]
+  },
+  {
+   "name": "Luke Shaw",
+   "season_totals": {
+    "minutes": 475.4
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1995-07-12T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q47762",
+     "club": "nazionale di calcio dell'Inghilterra",
+     "start": {
+      "$date": "2014-01-01T00:00:00Z"
+     },
+     "end": {
+      "$date": "2024-01-01T00:00:00Z"
+     },
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 34,
+     "goals": 3,
+     "national_team": true,
+     "youth_team": false
+    }
+   ]
+  },
+  {
+   "name": "Joe Gomez",
+   "season_totals": {
+    "minutes": 462.7
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1997-05-23T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q47762",
+     "club": "nazionale di calcio dell'Inghilterra",
+     "start": {
+      "$date": "2017-01-01T00:00:00Z"
+     },
+     "end": {
+      "$date": "2024-01-01T00:00:00Z"
+     },
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 15,
+     "goals": 0,
+     "national_team": true,
+     "youth_team": false
+    }
+   ]
+  },
+  {
+   "name": "Ruben Loftus-Cheek",
+   "season_totals": {
+    "minutes": 457.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1996-01-23T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q47762",
+     "club": "nazionale di calcio dell'Inghilterra",
+     "start": {
+      "$date": "2017-01-01T00:00:00Z"
+     },
+     "end": null,
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 10,
+     "goals": 0,
+     "national_team": true,
+     "youth_team": false
+    }
+   ]
+  },
+  {
+   "name": "Jordan Pickford",
+   "season_totals": {
+    "minutes": 190.1
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1994-03-07T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q47762",
+     "club": "nazionale di calcio dell'Inghilterra",
+     "start": {
+      "$date": "2017-01-01T00:00:00Z"
+     },
+     "end": null,
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 93,
+     "goals": 0,
+     "national_team": true,
+     "youth_team": false
+    }
+   ]
+  },
+  {
+   "name": "Tammy Bakumo-Abraham",
+   "season_totals": {
+    "minutes": 62.2
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1997-10-02T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q47762",
+     "club": "nazionale di calcio dell'Inghilterra",
+     "start": {
+      "$date": "2017-01-01T00:00:00Z"
+     },
+     "end": {
+      "$date": "2022-01-01T00:00:00Z"
+     },
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 11,
+     "goals": 3,
+     "national_team": true,
+     "youth_team": false
+    }
+   ]
+  },
+  {
+   "name": "Fikayo Tomori",
+   "season_totals": {
+    "minutes": 33.5
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1997-12-19T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q47762",
+     "club": "nazionale di calcio dell'Inghilterra",
+     "start": {
+      "$date": "2019-01-01T00:00:00Z"
+     },
+     "end": null,
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 5,
+     "goals": 0,
+     "national_team": true,
+     "youth_team": false
+    }
+   ]
+  },
+  {
+   "name": "Ivan Toney",
+   "season_totals": {
+    "minutes": 22.9
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1996-03-16T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q47762",
+     "club": "nazionale di calcio dell'Inghilterra",
+     "start": {
+      "$date": "2023-01-01T00:00:00Z"
+     },
+     "end": null,
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 6,
+     "goals": 1,
+     "national_team": true,
+     "youth_team": false
+    }
+   ]
+  },
+  {
+   "name": "Harry Winks",
+   "season_totals": {
+    "minutes": 0.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1996-02-02T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q47762",
+     "club": "nazionale di calcio dell'Inghilterra",
+     "start": {
+      "$date": "2017-01-01T00:00:00Z"
+     },
+     "end": {
+      "$date": "2020-01-01T00:00:00Z"
+     },
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 10,
+     "goals": 1,
+     "national_team": true,
+     "youth_team": false
+    }
+   ]
+  },
+  {
+   "name": "Ben Chilwell",
+   "season_totals": {
+    "minutes": 0.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1996-12-21T00:00:00Z"
+    }
+   },
+   "career": [
+    {
+     "club_qid": "Q47762",
+     "club": "nazionale di calcio dell'Inghilterra",
+     "start": {
+      "$date": "2018-01-01T00:00:00Z"
+     },
+     "end": {
+      "$date": "2024-01-01T00:00:00Z"
+     },
+     "loan": false,
+     "acquisition": null,
+     "departure": null,
+     "apps": 21,
+     "goals": 1,
+     "national_team": true,
+     "youth_team": false
+    }
+   ]
+  }
+ ]
+}

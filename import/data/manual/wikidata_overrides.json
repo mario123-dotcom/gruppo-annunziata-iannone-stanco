@@ -1,0 +1,40 @@
+{
+  "_info": "Correzioni manuali dell'abbinamento StatsBomb -> Wikidata (letto da import/03_match_wikidata.py). Chiave = id StatsBomb. qid = voce Wikidata scelta; null = verificato che non esiste una voce. Verifiche fatte il 23/11/2026 con la ricerca di Wikidata, controllando data di nascita e club in carriera. Dopo ogni modifica: rilanciare 02 (scarica i dati delle voci nuove) e poi 03.",
+  "players": {
+    "25345":  {"qid": "Q313570",   "reason": "StatsBomb ha solo il nome anagrafico (Anderson Hernanes de Carvalho Andrade), senza soprannome; voce 'Hernanes', nato 1985-05-29, Inter e Juventus in carriera"},
+    "36770":  {"qid": "Q1989585",  "reason": "solo nome anagrafico in StatsBomb; voce 'Mauricio Pinilla' (cileno, 1984), Atalanta in carriera; scartato l'omonimo colombiano del 1977"},
+    "30767":  {"qid": "Q961889",   "reason": "refuso in StatsBomb ('Vasconelos' per 'Vasconcelos'); voce 'Gabriel' (1992), Napoli in carriera"},
+    "31396":  {"qid": "Q28528644", "reason": "StatsBomb scrive 'DUrso' senza apostrofo; voce 'Christian D'Urso' (1997), AS Roma in carriera"},
+    "32722":  {"qid": "Q17523783", "reason": "voce 'Norbert Balogh' (1996), Palermo in carriera"},
+    "138354": {"qid": "Q7386854",  "reason": "voce 'Răzvan Popa' (1997), Inter in carriera; non trovata in automatico per una differenza nei caratteri romeni"},
+    "388778": {"qid": "Q56753664", "reason": "StatsBomb 'Andres Llamas Acuna'; voce 'Andrés Llamas' (1998), AC Milan in carriera"},
+    "27044":  {"qid": "Q2422937",  "reason": "voce 'Marco Antônio de Mattos Filho' (Marquinho, 1986): nome completo identico, Udinese in carriera"},
+    "7794":   {"qid": "Q16599852", "reason": "nome completo identico (Samir Caetano de Souza Santos, 1994); Wikidata non registra il prestito all'Hellas Verona: abbinamento probabile, non confermato dal club"},
+
+    "386653": {"qid": null, "reason": "nessuna voce su Wikidata (giovane della Primavera)"},
+    "82926":  {"qid": null, "reason": "nessuna voce su Wikidata (giovane della Primavera)"},
+    "387691": {"qid": null, "reason": "nessuna voce di calciatore su Wikidata (solo omonimi non calciatori)"},
+    "387833": {"qid": null, "reason": "nessuna voce su Wikidata (giovane della Primavera)"},
+    "387419": {"qid": null, "reason": "nessuna voce su Wikidata (giovane della Primavera)"},
+    "387690": {"qid": null, "reason": "nessuna voce su Wikidata (giovane della Primavera)"},
+    "398698": {"qid": null, "reason": "nessuna voce di calciatore su Wikidata (solo omonimi non calciatori)"},
+    "398972": {"qid": null, "reason": "nessuna voce su Wikidata (giovane della Primavera)"},
+    "399194": {"qid": null, "reason": "nessuna voce su Wikidata (giovane della Primavera)"},
+    "399157": {"qid": null, "reason": "nessuna voce su Wikidata (giovane della Primavera)"},
+    "38329":  {"qid": null, "reason": "nessuna voce su Wikidata (giovane della Primavera)"},
+    "400122": {"qid": null, "reason": "nessuna voce su Wikidata (giovane della Primavera)"},
+    "400230": {"qid": null, "reason": "nessuna voce su Wikidata (giovane della Primavera)"},
+    "400625": {"qid": null, "reason": "nessuna voce su Wikidata (giovane della Primavera)"},
+    "400469": {"qid": null, "reason": "nessuna voce su Wikidata (giovane della Primavera)"},
+    "400470": {"qid": null, "reason": "nessuna voce su Wikidata (giovane della Primavera)"},
+    "400083": {"qid": null, "reason": "nessun calciatore con questo nome tra i risultati della ricerca di Wikidata"},
+    "398941": {"qid": null, "reason": "nessun calciatore con questo nome tra i risultati della ricerca di Wikidata"},
+    "31409":  {"qid": null, "reason": "nessun calciatore con questo nome tra i risultati della ricerca di Wikidata"},
+    "4134":   {"qid": null, "reason": "nessun calciatore con questo nome tra i risultati della ricerca di Wikidata (nome comune: verifica parziale)"},
+    "128702": {"qid": null, "reason": "nessun calciatore con questo nome tra i risultati della ricerca di Wikidata (nome comune: verifica parziale)"},
+    "389928": {"qid": null, "reason": "nessuna voce verificabile: esiste un 'Ionuț Pop' rumeno nato nel 1997 (Q61594963), ma la sua carriera su Wikidata non contiene l'AS Roma"}
+  },
+  "coaches": {
+    "1002924": {"qid": "Q1465044", "reason": "StatsBomb non ha la data di nascita; voce 'Giovanni Bosi' (allenatore e calciatore italiano, nato 1969-10-01) con il Palermo nel 2016 in carriera (registrato come squadra da giocatore: errore della fonte)"}
+  }
+}

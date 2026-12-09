@@ -1,0 +1,994 @@
+{
+ "comando": {
+  "find": "players",
+  "filter": {
+   "wikidata.birth_location": {
+    "$geoWithin": {
+     "$geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         10.025,
+         44.045
+        ],
+        [
+         10.065,
+         44.085
+        ],
+        [
+         10.04,
+         44.115
+        ],
+        [
+         9.99,
+         44.125
+        ],
+        [
+         9.98,
+         44.16
+        ],
+        [
+         9.93,
+         44.18
+        ],
+        [
+         9.86,
+         44.26
+        ],
+        [
+         9.72,
+         44.33
+        ],
+        [
+         9.7,
+         44.4
+        ],
+        [
+         9.85,
+         44.47
+        ],
+        [
+         10.0,
+         44.4
+        ],
+        [
+         10.2,
+         44.33
+        ],
+        [
+         10.45,
+         44.22
+        ],
+        [
+         10.7,
+         44.13
+        ],
+        [
+         10.9,
+         44.1
+        ],
+        [
+         11.15,
+         44.1
+        ],
+        [
+         11.3,
+         44.22
+        ],
+        [
+         11.55,
+         44.2
+        ],
+        [
+         11.68,
+         44.1
+        ],
+        [
+         11.7,
+         43.98
+        ],
+        [
+         11.88,
+         43.88
+        ],
+        [
+         12.05,
+         43.75
+        ],
+        [
+         12.25,
+         43.75
+        ],
+        [
+         12.4,
+         43.85
+        ],
+        [
+         12.55,
+         43.9
+        ],
+        [
+         12.745,
+         43.92
+        ],
+        [
+         12.745,
+         43.99
+        ],
+        [
+         13.3,
+         44.1
+        ],
+        [
+         14.3,
+         43.3
+        ],
+        [
+         14.3,
+         42.9
+        ],
+        [
+         13.92,
+         42.89
+        ],
+        [
+         13.55,
+         42.8
+        ],
+        [
+         13.4,
+         42.7
+        ],
+        [
+         13.25,
+         42.58
+        ],
+        [
+         13.15,
+         42.45
+        ],
+        [
+         13.08,
+         42.25
+        ],
+        [
+         13.03,
+         42.05
+        ],
+        [
+         13.2,
+         41.92
+        ],
+        [
+         13.35,
+         41.86
+        ],
+        [
+         13.55,
+         41.77
+        ],
+        [
+         13.75,
+         41.75
+        ],
+        [
+         13.95,
+         41.62
+        ],
+        [
+         13.97,
+         41.5
+        ],
+        [
+         13.87,
+         41.35
+        ],
+        [
+         13.76,
+         41.22
+        ],
+        [
+         12.8,
+         40.7
+        ],
+        [
+         11.5,
+         41.6
+        ],
+        [
+         10.0,
+         42.2
+        ],
+        [
+         9.7,
+         43.0
+        ],
+        [
+         9.7,
+         43.9
+        ],
+        [
+         10.025,
+         44.045
+        ]
+       ]
+      ]
+     }
+    }
+   },
+   "nationality": "Italy",
+   "season_totals.minutes": {
+    "$gt": 0
+   }
+  },
+  "projection": {
+   "_id": 0,
+   "name": 1,
+   "wikidata.birthplace": 1,
+   "wikidata.dob": 1,
+   "season_totals.minutes": 1
+  },
+  "sort": {
+   "wikidata.dob": -1
+  }
+ },
+ "risultato": [
+  {
+   "name": "Andrea Favilli",
+   "season_totals": {
+    "minutes": 1.9
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1997-05-17T00:00:00Z"
+    },
+    "birthplace": "Pisa"
+   }
+  },
+  {
+   "name": "Lorenzo Pellegrini",
+   "season_totals": {
+    "minutes": 1207.1
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1996-06-19T00:00:00Z"
+    },
+    "birthplace": "Roma"
+   }
+  },
+  {
+   "name": "Federico Mattiello",
+   "season_totals": {
+    "minutes": 95.5
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1995-07-14T00:00:00Z"
+    },
+    "birthplace": "Barga"
+   }
+  },
+  {
+   "name": "Luca Lezzerini",
+   "season_totals": {
+    "minutes": 116.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1995-03-24T00:00:00Z"
+    },
+    "birthplace": "Roma"
+   }
+  },
+  {
+   "name": "Alessio Romagnoli",
+   "season_totals": {
+    "minutes": 3184.5
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1995-01-12T00:00:00Z"
+    },
+    "birthplace": "Anzio"
+   }
+  },
+  {
+   "name": "Danilo Cataldi",
+   "season_totals": {
+    "minutes": 1414.4
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1994-08-06T00:00:00Z"
+    },
+    "birthplace": "Roma"
+   }
+  },
+  {
+   "name": "Daniele Rugani",
+   "season_totals": {
+    "minutes": 1244.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1994-07-29T00:00:00Z"
+    },
+    "birthplace": "Lucca"
+   }
+  },
+  {
+   "name": "Federico Bernardeschi",
+   "season_totals": {
+    "minutes": 2384.6
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1994-02-16T00:00:00Z"
+    },
+    "birthplace": "Carrara"
+   }
+  },
+  {
+   "name": "Federico Barba",
+   "season_totals": {
+    "minutes": 939.7
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1993-09-01T00:00:00Z"
+    },
+    "birthplace": "Roma"
+   }
+  },
+  {
+   "name": "Matteo Politano",
+   "season_totals": {
+    "minutes": 1114.9
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1993-08-03T00:00:00Z"
+    },
+    "birthplace": "Roma"
+   }
+  },
+  {
+   "name": "Luca Paganini",
+   "season_totals": {
+    "minutes": 1941.6
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1993-06-08T00:00:00Z"
+    },
+    "birthplace": "Roma"
+   }
+  },
+  {
+   "name": "Mirko Gori",
+   "season_totals": {
+    "minutes": 2343.9
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1993-02-04T00:00:00Z"
+    },
+    "birthplace": "Tecchiena"
+   }
+  },
+  {
+   "name": "Stefano Sabelli",
+   "season_totals": {
+    "minutes": 587.7
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1993-01-13T00:00:00Z"
+    },
+    "birthplace": "Roma"
+   }
+  },
+  {
+   "name": "Mattia Perin",
+   "season_totals": {
+    "minutes": 2392.1
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1992-11-10T00:00:00Z"
+    },
+    "birthplace": "Latina"
+   }
+  },
+  {
+   "name": "Davide Zappacosta",
+   "season_totals": {
+    "minutes": 1359.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1992-06-11T00:00:00Z"
+    },
+    "birthplace": "Sora"
+   }
+  },
+  {
+   "name": "Michele Camporese",
+   "season_totals": {
+    "minutes": 162.5
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1992-05-19T00:00:00Z"
+    },
+    "birthplace": "Pisa"
+   }
+  },
+  {
+   "name": "Luca Antei",
+   "season_totals": {
+    "minutes": 361.5
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1992-04-19T00:00:00Z"
+    },
+    "birthplace": "Roma"
+   }
+  },
+  {
+   "name": "Francesco Bardi",
+   "season_totals": {
+    "minutes": 127.4
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1992-01-18T00:00:00Z"
+    },
+    "birthplace": "Livorno"
+   }
+  },
+  {
+   "name": "Diego Falcinelli",
+   "season_totals": {
+    "minutes": 1196.5
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1991-06-26T00:00:00Z"
+    },
+    "birthplace": "Marsciano"
+   }
+  },
+  {
+   "name": "Manuel Pucciarelli",
+   "season_totals": {
+    "minutes": 3194.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1991-06-17T00:00:00Z"
+    },
+    "birthplace": "Prato"
+   }
+  },
+  {
+   "name": "Mattia Destro",
+   "season_totals": {
+    "minutes": 2251.4
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1991-03-20T00:00:00Z"
+    },
+    "birthplace": "Ascoli Piceno"
+   }
+  },
+  {
+   "name": "Alessandro Florenzi",
+   "season_totals": {
+    "minutes": 2863.9
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1991-03-11T00:00:00Z"
+    },
+    "birthplace": "Roma"
+   }
+  },
+  {
+   "name": "Marco D'Alessandro",
+   "season_totals": {
+    "minutes": 1250.7
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1991-02-17T00:00:00Z"
+    },
+    "birthplace": "Roma"
+   }
+  },
+  {
+   "name": "Andrea Bertolacci",
+   "season_totals": {
+    "minutes": 1909.7
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1991-01-11T00:00:00Z"
+    },
+    "birthplace": "Roma"
+   }
+  },
+  {
+   "name": "Lorenzo Lollo",
+   "season_totals": {
+    "minutes": 2280.9
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1990-12-08T00:00:00Z"
+    },
+    "birthplace": "Carrara"
+   }
+  },
+  {
+   "name": "Lorenzo Tonelli",
+   "season_totals": {
+    "minutes": 2467.9
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1990-01-17T00:00:00Z"
+    },
+    "birthplace": "Firenze"
+   }
+  },
+  {
+   "name": "Alberto Pelagotti",
+   "season_totals": {
+    "minutes": 565.4
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1989-09-03T00:00:00Z"
+    },
+    "birthplace": "Empoli"
+   }
+  },
+  {
+   "name": "Giacomo Bonaventura",
+   "season_totals": {
+    "minutes": 3006.7
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1989-08-22T00:00:00Z"
+    },
+    "birthplace": "San Severino Marche"
+   }
+  },
+  {
+   "name": "Leonardo Pavoletti",
+   "season_totals": {
+    "minutes": 2111.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1988-11-26T00:00:00Z"
+    },
+    "birthplace": "Livorno"
+   }
+  },
+  {
+   "name": "Lorenzo De Silvestri",
+   "season_totals": {
+    "minutes": 1465.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1988-05-23T00:00:00Z"
+    },
+    "birthplace": "Roma"
+   }
+  },
+  {
+   "name": "Angelo Obinze Ogbonna",
+   "season_totals": {
+    "minutes": 2511.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1988-05-23T00:00:00Z"
+    },
+    "birthplace": "Cassino"
+   }
+  },
+  {
+   "name": "Leonardo Blanchard",
+   "season_totals": {
+    "minutes": 2591.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1988-05-06T00:00:00Z"
+    },
+    "birthplace": "Grosseto"
+   }
+  },
+  {
+   "name": "Andrea Ranocchia",
+   "season_totals": {
+    "minutes": 1526.2
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1988-02-16T00:00:00Z"
+    },
+    "birthplace": "Assisi"
+   }
+  },
+  {
+   "name": "Danilo Soddimo",
+   "season_totals": {
+    "minutes": 1905.9
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1987-09-27T00:00:00Z"
+    },
+    "birthplace": "Roma"
+   }
+  },
+  {
+   "name": "Alessio Cerci",
+   "season_totals": {
+    "minutes": 1374.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1987-07-23T00:00:00Z"
+    },
+    "birthplace": "Velletri"
+   }
+  },
+  {
+   "name": "Federico Dionisi",
+   "season_totals": {
+    "minutes": 2568.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1987-06-16T00:00:00Z"
+    },
+    "birthplace": "Rieti"
+   }
+  },
+  {
+   "name": "Aleandro Rosi",
+   "season_totals": {
+    "minutes": 2285.7
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1987-05-17T00:00:00Z"
+    },
+    "birthplace": "Roma"
+   }
+  },
+  {
+   "name": "Leonardo Bonucci",
+   "season_totals": {
+    "minutes": 3322.1
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1987-05-01T00:00:00Z"
+    },
+    "birthplace": "Viterbo"
+   }
+  },
+  {
+   "name": "Luigi Giorgi",
+   "season_totals": {
+    "minutes": 18.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1987-04-19T00:00:00Z"
+    },
+    "birthplace": "Ascoli Piceno"
+   }
+  },
+  {
+   "name": "Antonio Candreva",
+   "season_totals": {
+    "minutes": 2294.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1987-02-28T00:00:00Z"
+    },
+    "birthplace": "Roma"
+   }
+  },
+  {
+   "name": "Massimiliano Carlini",
+   "season_totals": {
+    "minutes": 432.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1986-08-20T00:00:00Z"
+    },
+    "birthplace": "Terracina"
+   }
+  },
+  {
+   "name": "Leandro Greco",
+   "season_totals": {
+    "minutes": 1985.7
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1986-07-19T00:00:00Z"
+    },
+    "birthplace": "Roma"
+   }
+  },
+  {
+   "name": "Andrea Masiello",
+   "season_totals": {
+    "minutes": 2531.9
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1986-02-05T00:00:00Z"
+    },
+    "birthplace": "Viareggio"
+   }
+  },
+  {
+   "name": "Emiliano Viviano",
+   "season_totals": {
+    "minutes": 3524.4
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1985-12-01T00:00:00Z"
+    },
+    "birthplace": "Fiesole"
+   }
+  },
+  {
+   "name": "Emanuele Giaccherini",
+   "season_totals": {
+    "minutes": 2281.5
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1985-05-05T00:00:00Z"
+    },
+    "birthplace": "Bibbiena"
+   }
+  },
+  {
+   "name": "Andrea Coda",
+   "season_totals": {
+    "minutes": 133.2
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1985-04-25T00:00:00Z"
+    },
+    "birthplace": "Massa"
+   }
+  },
+  {
+   "name": "Francesco Magnanelli",
+   "season_totals": {
+    "minutes": 3235.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1984-11-12T00:00:00Z"
+    },
+    "birthplace": "Umbertide"
+   }
+  },
+  {
+   "name": "Giorgio Chiellini",
+   "season_totals": {
+    "minutes": 1930.6
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1984-08-14T00:00:00Z"
+    },
+    "birthplace": "Pisa"
+   }
+  },
+  {
+   "name": "Giampaolo Pazzini",
+   "season_totals": {
+    "minutes": 2029.6
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1984-08-02T00:00:00Z"
+    },
+    "birthplace": "Pescia"
+   }
+  },
+  {
+   "name": "Federico Peluso",
+   "season_totals": {
+    "minutes": 3202.8
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1984-01-20T00:00:00Z"
+    },
+    "birthplace": "Roma"
+   }
+  },
+  {
+   "name": "Simone Pepe",
+   "season_totals": {
+    "minutes": 871.5
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1983-08-30T00:00:00Z"
+    },
+    "birthplace": "Albano Laziale"
+   }
+  },
+  {
+   "name": "Daniele De Rossi",
+   "season_totals": {
+    "minutes": 1995.1
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1983-07-24T00:00:00Z"
+    },
+    "birthplace": "Roma"
+   }
+  },
+  {
+   "name": "Alessandro Diamanti",
+   "season_totals": {
+    "minutes": 989.9
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1983-05-02T00:00:00Z"
+    },
+    "birthplace": "Prato"
+   }
+  },
+  {
+   "name": "Cesare Bovo",
+   "season_totals": {
+    "minutes": 1893.7
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1983-01-14T00:00:00Z"
+    },
+    "birthplace": "Roma"
+   }
+  },
+  {
+   "name": "Angelo Palombo",
+   "season_totals": {
+    "minutes": 409.3
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1981-09-25T00:00:00Z"
+    },
+    "birthplace": "Ferentino"
+   }
+  },
+  {
+   "name": "Emiliano Moretti",
+   "season_totals": {
+    "minutes": 3350.5
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1981-06-11T00:00:00Z"
+    },
+    "birthplace": "Roma"
+   }
+  },
+  {
+   "name": "Andrea Barzagli",
+   "season_totals": {
+    "minutes": 2875.1
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1981-05-08T00:00:00Z"
+    },
+    "birthplace": "Fiesole"
+   }
+  },
+  {
+   "name": "Giampiero Pinzi",
+   "season_totals": {
+    "minutes": 1053.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1981-03-11T00:00:00Z"
+    },
+    "birthplace": "Roma"
+   }
+  },
+  {
+   "name": "Maurizio Domizzi",
+   "season_totals": {
+    "minutes": 292.1
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1980-06-28T00:00:00Z"
+    },
+    "birthplace": "Roma"
+   }
+  },
+  {
+   "name": "Dario Dainelli",
+   "season_totals": {
+    "minutes": 1456.2
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1979-06-09T00:00:00Z"
+    },
+    "birthplace": "Pontedera"
+   }
+  },
+  {
+   "name": "Gianluigi Buffon",
+   "season_totals": {
+    "minutes": 3323.2
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1978-01-28T00:00:00Z"
+    },
+    "birthplace": "Carrara"
+   }
+  },
+  {
+   "name": "Maurizio Pugliesi",
+   "season_totals": {
+    "minutes": 97.6
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1976-12-27T00:00:00Z"
+    },
+    "birthplace": "Capannoli"
+   }
+  },
+  {
+   "name": "Francesco Totti",
+   "season_totals": {
+    "minutes": 458.0
+   },
+   "wikidata": {
+    "dob": {
+     "$date": "1976-09-27T00:00:00Z"
+    },
+    "birthplace": "Roma"
+   }
+  }
+ ]
+}

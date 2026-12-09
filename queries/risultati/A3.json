@@ -1,0 +1,243 @@
+{
+ "comando": {
+  "aggregate": "appearances",
+  "pipeline": [
+   {
+    "$match": {
+     "age_at_match": {
+      "$gte": 18,
+      "$lt": 23
+     },
+     "$or": [
+      {
+       "competition": "Serie A",
+       "nationality": "Italy"
+      },
+      {
+       "competition": "Premier League",
+       "nationality": "England"
+      }
+     ]
+    }
+   },
+   {
+    "$group": {
+     "_id": "$player_id",
+     "nome": {
+      "$first": "$player_name"
+     },
+     "naz": {
+      "$first": "$nationality"
+     },
+     "minuti": {
+      "$sum": "$minutes"
+     }
+    }
+   },
+   {
+    "$lookup": {
+     "from": "players",
+     "localField": "_id",
+     "foreignField": "_id",
+     "pipeline": [
+      {
+       "$project": {
+        "_id": 0,
+        "career": 1
+       }
+      }
+     ],
+     "as": "p"
+    }
+   },
+   {
+    "$set": {
+     "career": {
+      "$ifNull": [
+       {
+        "$first": "$p.career"
+       },
+       []
+      ]
+     }
+    }
+   },
+   {
+    "$project": {
+     "nome": 1,
+     "naz": 1,
+     "minuti": 1,
+     "fascia": {
+      "$switch": {
+       "branches": [
+        {
+         "case": {
+          "$lt": [
+           "$minuti",
+           500
+          ]
+         },
+         "then": "1) meno di 500"
+        },
+        {
+         "case": {
+          "$lt": [
+           "$minuti",
+           1500
+          ]
+         },
+         "then": "2) 500-1500"
+        },
+        {
+         "case": {
+          "$lt": [
+           "$minuti",
+           2500
+          ]
+         },
+         "then": "3) 1500-2500"
+        }
+       ],
+       "default": "4) oltre 2500"
+      }
+     },
+     "senior": {
+      "$filter": {
+       "input": "$career",
+       "cond": {
+        "$eq": [
+         "$$this.club_qid",
+         {
+          "$cond": [
+           {
+            "$eq": [
+             "$naz",
+             "Italy"
+            ]
+           },
+           "Q676899",
+           "Q47762"
+          ]
+         }
+        ]
+       }
+      }
+     }
+    }
+   },
+   {
+    "$group": {
+     "_id": {
+      "naz": "$naz",
+      "fascia": "$fascia"
+     },
+     "giocatori": {
+      "$sum": 1
+     },
+     "in_nazionale": {
+      "$sum": {
+       "$cond": [
+        {
+         "$gt": [
+          {
+           "$size": "$senior"
+          },
+          0
+         ]
+        },
+        1,
+        0
+       ]
+      }
+     },
+     "presenze_nazionale_medie": {
+      "$avg": {
+       "$sum": "$senior.apps"
+      }
+     }
+    }
+   },
+   {
+    "$sort": {
+     "_id.naz": 1,
+     "_id.fascia": 1
+    }
+   }
+  ],
+  "cursor": {}
+ },
+ "risultato": [
+  {
+   "_id": {
+    "naz": "England",
+    "fascia": "1) meno di 500"
+   },
+   "giocatori": 76,
+   "in_nazionale": 15,
+   "presenze_nazionale_medie": 3.1184210526315788
+  },
+  {
+   "_id": {
+    "naz": "England",
+    "fascia": "2) 500-1500"
+   },
+   "giocatori": 10,
+   "in_nazionale": 3,
+   "presenze_nazionale_medie": 15.2
+  },
+  {
+   "_id": {
+    "naz": "England",
+    "fascia": "3) 1500-2500"
+   },
+   "giocatori": 2,
+   "in_nazionale": 2,
+   "presenze_nazionale_medie": 46.5
+  },
+  {
+   "_id": {
+    "naz": "England",
+    "fascia": "4) oltre 2500"
+   },
+   "giocatori": 7,
+   "in_nazionale": 7,
+   "presenze_nazionale_medie": 48.42857142857143
+  },
+  {
+   "_id": {
+    "naz": "Italy",
+    "fascia": "1) meno di 500"
+   },
+   "giocatori": 80,
+   "in_nazionale": 6,
+   "presenze_nazionale_medie": 1.125
+  },
+  {
+   "_id": {
+    "naz": "Italy",
+    "fascia": "2) 500-1500"
+   },
+   "giocatori": 17,
+   "in_nazionale": 4,
+   "presenze_nazionale_medie": 5.705882352941177
+  },
+  {
+   "_id": {
+    "naz": "Italy",
+    "fascia": "3) 1500-2500"
+   },
+   "giocatori": 6,
+   "in_nazionale": 2,
+   "presenze_nazionale_medie": 11.0
+  },
+  {
+   "_id": {
+    "naz": "Italy",
+    "fascia": "4) oltre 2500"
+   },
+   "giocatori": 2,
+   "in_nazionale": 2,
+   "presenze_nazionale_medie": 28.5
+  }
+ ]
+}

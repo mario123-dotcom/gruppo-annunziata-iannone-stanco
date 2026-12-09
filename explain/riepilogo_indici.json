@@ -1,0 +1,1282 @@
+{
+  "parametri": {
+    "player_id": 7458,
+    "player_name": "Alessio Romagnoli",
+    "match_id": 3753972,
+    "juventus_team_id": 224,
+    "area_di_rigore": [
+      [
+        102,
+        18
+      ],
+      [
+        120,
+        62
+      ]
+    ]
+  },
+  "esperimenti": [
+    {
+      "id": "op1",
+      "op": "OP1",
+      "collection": "matches",
+      "descrizione": "scheda partita per _id",
+      "motivazione": "_id e' indicizzato di default: nessun indice da creare",
+      "comando": {
+        "find": "matches",
+        "filter": {
+          "_id": 3753972
+        }
+      },
+      "indici": [],
+      "prima": {
+        "stages": [
+          "EXPRESS_IXSCAN(_id_)"
+        ],
+        "nReturned": 1,
+        "totalKeysExamined": 1,
+        "totalDocsExamined": 1,
+        "executionTimeMillis_mediana": 0,
+        "executionTimeMillis_runs": [
+          0,
+          0,
+          0
+        ]
+      },
+      "dopo": {
+        "stages": [
+          "EXPRESS_IXSCAN(_id_)"
+        ],
+        "nReturned": 1,
+        "totalKeysExamined": 1,
+        "totalDocsExamined": 1,
+        "executionTimeMillis_mediana": 0,
+        "executionTimeMillis_runs": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "op2",
+      "op": "OP2",
+      "collection": "events",
+      "descrizione": "passaggi di Alessio Romagnoli in ordine cronologico",
+      "motivazione": "ESR: player.id e type uguaglianze, match_date e index ordinamento: nessun SORT in memoria",
+      "comando": {
+        "find": "events",
+        "filter": {
+          "player.id": 7458,
+          "type": "Pass"
+        },
+        "sort": {
+          "match_date": 1,
+          "index": 1
+        },
+        "projection": {
+          "match_date": 1,
+          "minute": 1,
+          "location": 1,
+          "pass.end_location": 1,
+          "pass.outcome": 1
+        }
+      },
+      "indici": [
+        {
+          "keys": [
+            [
+              "player.id",
+              1
+            ],
+            [
+              "type",
+              1
+            ],
+            [
+              "match_date",
+              1
+            ],
+            [
+              "index",
+              1
+            ]
+          ],
+          "name": "op2_player_type_date_index"
+        }
+      ],
+      "secondi_creazione": 3.7,
+      "prima": {
+        "stages": [
+          "PROJECTION_DEFAULT",
+          "SORT",
+          "COLLSCAN"
+        ],
+        "nReturned": 1583,
+        "totalKeysExamined": 0,
+        "totalDocsExamined": 2667508,
+        "executionTimeMillis_mediana": 809,
+        "executionTimeMillis_runs": [
+          812,
+          809,
+          801
+        ]
+      },
+      "dopo": {
+        "stages": [
+          "PROJECTION_DEFAULT",
+          "FETCH",
+          "IXSCAN(op2_player_type_date_index)"
+        ],
+        "nReturned": 1583,
+        "totalKeysExamined": 1583,
+        "totalDocsExamined": 1583,
+        "executionTimeMillis_mediana": 2,
+        "executionTimeMillis_runs": [
+          5,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "id": "op5",
+      "op": "OP5",
+      "collection": "events",
+      "descrizione": "eventi di una partita in ordine (rilettura e cancellazione prima del ricaricamento)",
+      "motivazione": "match_id uguaglianza, index ordinamento; lo stesso indice serve il delete_many di OP5",
+      "comando": {
+        "find": "events",
+        "filter": {
+          "match_id": 3753972
+        },
+        "sort": {
+          "index": 1
+        }
+      },
+      "indici": [
+        {
+          "keys": [
+            [
+              "match_id",
+              1
+            ],
+            [
+              "index",
+              1
+            ]
+          ],
+          "name": "op5_match_index"
+        }
+      ],
+      "secondi_creazione": 2.6,
+      "prima": {
+        "stages": [
+          "SORT",
+          "COLLSCAN"
+        ],
+        "nReturned": 3683,
+        "totalKeysExamined": 0,
+        "totalDocsExamined": 2667508,
+        "executionTimeMillis_mediana": 890,
+        "executionTimeMillis_runs": [
+          910,
+          890,
+          890
+        ]
+      },
+      "dopo": {
+        "stages": [
+          "FETCH",
+          "IXSCAN(op5_match_index)"
+        ],
+        "nReturned": 3683,
+        "totalKeysExamined": 3683,
+        "totalDocsExamined": 3683,
+        "executionTimeMillis_mediana": 3,
+        "executionTimeMillis_runs": [
+          3,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "op4_A",
+      "op": "OP4",
+      "collection": "events",
+      "descrizione": "palloni ricevuti in area da giocatori U23 - indice {location 2d, type}",
+      "motivazione": "il 2d filtra la zona; type ha ~35 valori",
+      "comando": {
+        "find": "events",
+        "filter": {
+          "location": {
+            "$geoWithin": {
+              "$box": [
+                [
+                  102,
+                  18
+                ],
+                [
+                  120,
+                  62
+                ]
+              ]
+            }
+          },
+          "type": "Ball Receipt*",
+          "player.u23": true
+        },
+        "projection": {
+          "location": 1,
+          "player.name": 1,
+          "team.name": 1
+        }
+      },
+      "indici": [
+        {
+          "keys": [
+            [
+              "location",
+              "2d"
+            ],
+            [
+              "type",
+              1
+            ]
+          ],
+          "name": "op4_loc2d_type",
+          "min": 0,
+          "max": 121
+        }
+      ],
+      "secondi_creazione": 3.3,
+      "prima": {
+        "stages": [
+          "PROJECTION_DEFAULT",
+          "COLLSCAN"
+        ],
+        "nReturned": 6341,
+        "totalKeysExamined": 0,
+        "totalDocsExamined": 2667508,
+        "executionTimeMillis_mediana": 829,
+        "executionTimeMillis_runs": [
+          840,
+          823,
+          829
+        ]
+      },
+      "dopo": {
+        "stages": [
+          "PROJECTION_DEFAULT",
+          "FETCH",
+          "IXSCAN(op4_loc2d_type)"
+        ],
+        "nReturned": 6341,
+        "totalKeysExamined": 145768,
+        "totalDocsExamined": 57107,
+        "executionTimeMillis_mediana": 190,
+        "executionTimeMillis_runs": [
+          200,
+          190,
+          188
+        ]
+      },
+      "scelto": false
+    },
+    {
+      "id": "op4_B",
+      "op": "OP4",
+      "collection": "events",
+      "descrizione": "palloni ricevuti in area da giocatori U23 - indice {location 2d, player.u23}",
+      "motivazione": "il 2d filtra la zona; player.u23 ha 3 valori (true, false, null)",
+      "comando": {
+        "find": "events",
+        "filter": {
+          "location": {
+            "$geoWithin": {
+              "$box": [
+                [
+                  102,
+                  18
+                ],
+                [
+                  120,
+                  62
+                ]
+              ]
+            }
+          },
+          "type": "Ball Receipt*",
+          "player.u23": true
+        },
+        "projection": {
+          "location": 1,
+          "player.name": 1,
+          "team.name": 1
+        }
+      },
+      "indici": [
+        {
+          "keys": [
+            [
+              "location",
+              "2d"
+            ],
+            [
+              "player.u23",
+              1
+            ]
+          ],
+          "name": "op4_loc2d_u23",
+          "min": 0,
+          "max": 121
+        }
+      ],
+      "secondi_creazione": 3.2,
+      "prima": {
+        "stages": [
+          "PROJECTION_DEFAULT",
+          "COLLSCAN"
+        ],
+        "nReturned": 6341,
+        "totalKeysExamined": 0,
+        "totalDocsExamined": 2667508,
+        "executionTimeMillis_mediana": 816,
+        "executionTimeMillis_runs": [
+          862,
+          815,
+          816
+        ]
+      },
+      "dopo": {
+        "stages": [
+          "PROJECTION_DEFAULT",
+          "FETCH",
+          "IXSCAN(op4_loc2d_u23)"
+        ],
+        "nReturned": 6341,
+        "totalKeysExamined": 145768,
+        "totalDocsExamined": 23416,
+        "executionTimeMillis_mediana": 85,
+        "executionTimeMillis_runs": [
+          87,
+          85,
+          85
+        ]
+      },
+      "scelto": true
+    },
+    {
+      "id": "a4_geonear",
+      "op": "A4",
+      "collection": "events",
+      "descrizione": "$geoNear sui tiri con l'indice 2d di location (tutti gli eventi)",
+      "motivazione": "documenta perche' l'indice 2d non serve A4: il filtro sui tiri non e' nell'indice",
+      "comando": {
+        "aggregate": "events",
+        "cursor": {},
+        "pipeline": [
+          {
+            "$geoNear": {
+              "near": [
+                120,
+                40
+              ],
+              "distanceField": "distanza",
+              "key": "location",
+              "query": {
+                "type": "Shot",
+                "shot.type": {
+                  "$ne": "Penalty"
+                }
+              }
+            }
+          },
+          {
+            "$count": "tiri"
+          }
+        ]
+      },
+      "indici": [],
+      "misura": {
+        "stages": [
+          "FETCH",
+          "GEO_NEAR_2D(op4_loc2d_u23)",
+          "(FETCH > IXSCAN(op4_loc2d_u23)) x6126",
+          "$group",
+          "$project"
+        ],
+        "nReturned": 19693,
+        "totalKeysExamined": 2650597,
+        "totalDocsExamined": 5298706,
+        "executionTimeMillis_mediana": 13719,
+        "executionTimeMillis_runs": [
+          13604,
+          13815,
+          13719
+        ]
+      }
+    },
+    {
+      "id": "tiri",
+      "op": "OP2 (tiri di una squadra in un periodo)",
+      "collection": "events",
+      "descrizione": "tiri della Juventus nel girone di ritorno - indice parziale",
+      "motivazione": "solo ~1 evento su 100 e' un tiro: l'indice parziale contiene solo quelli",
+      "comando": {
+        "find": "events",
+        "filter": {
+          "type": "Shot",
+          "team.id": 224,
+          "match_date": {
+            "$gte": {
+              "$date": "2016-01-01T00:00:00Z"
+            }
+          }
+        },
+        "projection": {
+          "player.name": 1,
+          "location": 1,
+          "shot.statsbomb_xg": 1,
+          "shot.outcome": 1
+        }
+      },
+      "indici": [
+        {
+          "keys": [
+            [
+              "team.id",
+              1
+            ],
+            [
+              "match_date",
+              1
+            ]
+          ],
+          "name": "tiri_team_date_parziale",
+          "partialFilterExpression": {
+            "type": "Shot"
+          }
+        }
+      ],
+      "secondi_creazione": 1.0,
+      "prima": {
+        "stages": [
+          "PROJECTION_DEFAULT",
+          "COLLSCAN"
+        ],
+        "nReturned": 327,
+        "totalKeysExamined": 0,
+        "totalDocsExamined": 2667508,
+        "executionTimeMillis_mediana": 763,
+        "executionTimeMillis_runs": [
+          768,
+          763,
+          762
+        ]
+      },
+      "dopo": {
+        "stages": [
+          "PROJECTION_DEFAULT",
+          "FETCH",
+          "IXSCAN(tiri_team_date_parziale)"
+        ],
+        "nReturned": 327,
+        "totalKeysExamined": 327,
+        "totalDocsExamined": 327,
+        "executionTimeMillis_mediana": 0,
+        "executionTimeMillis_runs": [
+          2,
+          0,
+          0
+        ]
+      },
+      "dimensione_parziale_byte": 274432,
+      "dimensione_completo_byte": 23891968
+    },
+    {
+      "id": "scartato_type",
+      "op": "nessuna (controprova)",
+      "collection": "events",
+      "descrizione": "tutti i passaggi - indice {type} da solo",
+      "motivazione": "type ha ~35 valori e i passaggi sono circa un quarto degli eventi: poco selettivo",
+      "comando": {
+        "find": "events",
+        "filter": {
+          "type": "Pass"
+        },
+        "projection": {
+          "_id": 1,
+          "type": 1
+        }
+      },
+      "indici": [
+        {
+          "keys": [
+            [
+              "type",
+              1
+            ]
+          ],
+          "name": "scartato_type"
+        }
+      ],
+      "secondi_creazione": 2.7,
+      "prima": {
+        "stages": [
+          "PROJECTION_SIMPLE",
+          "COLLSCAN"
+        ],
+        "nReturned": 742283,
+        "totalKeysExamined": 0,
+        "totalDocsExamined": 2667508,
+        "executionTimeMillis_mediana": 837,
+        "executionTimeMillis_runs": [
+          835,
+          837,
+          841
+        ]
+      },
+      "dopo": {
+        "stages": [
+          "PROJECTION_SIMPLE",
+          "FETCH",
+          "IXSCAN(scartato_type)"
+        ],
+        "nReturned": 742283,
+        "totalKeysExamined": 742283,
+        "totalDocsExamined": 742283,
+        "executionTimeMillis_mediana": 712,
+        "executionTimeMillis_runs": [
+          727,
+          712,
+          705
+        ]
+      },
+      "tipo_raro_dopo": {
+        "stages": [
+          "FETCH",
+          "IXSCAN(scartato_type)"
+        ],
+        "nReturned": 66,
+        "totalKeysExamined": 66,
+        "totalDocsExamined": 66,
+        "executionTimeMillis_mediana": 0,
+        "executionTimeMillis_runs": [
+          0,
+          0,
+          0
+        ]
+      },
+      "tipi_comuni": {
+        "comando": {
+          "find": "events",
+          "filter": {
+            "type": {
+              "$in": [
+                "Pass",
+                "Ball Receipt*",
+                "Carry",
+                "Pressure"
+              ]
+            }
+          }
+        },
+        "prima": {
+          "stages": [
+            "COLLSCAN"
+          ],
+          "nReturned": 2244576,
+          "totalKeysExamined": 0,
+          "totalDocsExamined": 2667508,
+          "executionTimeMillis_mediana": 747,
+          "executionTimeMillis_runs": [
+            773,
+            746,
+            747
+          ]
+        },
+        "dopo": {
+          "stages": [
+            "FETCH",
+            "IXSCAN(scartato_type)"
+          ],
+          "nReturned": 2244576,
+          "totalKeysExamined": 2244580,
+          "totalDocsExamined": 2244576,
+          "executionTimeMillis_mediana": 1587,
+          "executionTimeMillis_runs": [
+            1619,
+            1587,
+            1587
+          ],
+          "piani_scartati_dal_planner": 0
+        }
+      },
+      "scelto": false
+    },
+    {
+      "id": "op3",
+      "op": "OP3",
+      "collection": "appearances",
+      "descrizione": "minuti degli U23 italiani per squadra in Serie A",
+      "motivazione": "E (competition, nationality) poi R (age_at_match); season non serve: nel database c'e' una sola stagione",
+      "comando": {
+        "aggregate": "appearances",
+        "cursor": {},
+        "pipeline": [
+          {
+            "$match": {
+              "competition": "Serie A",
+              "nationality": "Italy",
+              "age_at_match": {
+                "$lt": 23
+              }
+            }
+          },
+          {
+            "$group": {
+              "_id": "$team",
+              "minuti_u23_italiani": {
+                "$sum": "$minutes"
+              }
+            }
+          },
+          {
+            "$sort": {
+              "minuti_u23_italiani": -1
+            }
+          }
+        ]
+      },
+      "indici": [
+        {
+          "keys": [
+            [
+              "competition",
+              1
+            ],
+            [
+              "nationality",
+              1
+            ],
+            [
+              "age_at_match",
+              1
+            ]
+          ],
+          "name": "op3_comp_naz_eta"
+        }
+      ],
+      "secondi_creazione": 0.1,
+      "prima": {
+        "stages": [
+          "GROUP",
+          "COLLSCAN",
+          "$sort"
+        ],
+        "nReturned": 20,
+        "totalKeysExamined": 0,
+        "totalDocsExamined": 30428,
+        "executionTimeMillis_mediana": 8,
+        "executionTimeMillis_runs": [
+          12,
+          8,
+          8
+        ]
+      },
+      "dopo": {
+        "stages": [
+          "GROUP",
+          "FETCH",
+          "IXSCAN(op3_comp_naz_eta)",
+          "$sort"
+        ],
+        "nReturned": 20,
+        "totalKeysExamined": 1554,
+        "totalDocsExamined": 1554,
+        "executionTimeMillis_mediana": 3,
+        "executionTimeMillis_runs": [
+          3,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "q1_esr",
+      "op": "OP3 (classifica) / Q1",
+      "collection": "players",
+      "descrizione": "10 U21 italiani con piu' minuti: ordine E-R-S (prima) contro E-S-R (dopo)",
+      "motivazione": "ESR: l'ordinamento (minuti) va prima del range (data di nascita) per evitare il SORT in memoria",
+      "comando": {
+        "find": "players",
+        "filter": {
+          "nationality": "Italy",
+          "wikidata.dob": {
+            "$gte": {
+              "$date": "1995-01-01T00:00:00Z"
+            }
+          }
+        },
+        "sort": {
+          "season_totals.minutes": -1
+        },
+        "limit": 10,
+        "projection": {
+          "_id": 0,
+          "name": 1,
+          "wikidata.dob": 1,
+          "season_totals.minutes": 1
+        },
+        "hint": "q1_ers_controprova"
+      },
+      "indici": [
+        {
+          "keys": [
+            [
+              "nationality",
+              1
+            ],
+            [
+              "season_totals.minutes",
+              -1
+            ],
+            [
+              "wikidata.dob",
+              1
+            ]
+          ],
+          "name": "q1_esr_naz_minuti_dob"
+        }
+      ],
+      "secondi_creazione": 0.1,
+      "prima": {
+        "stages": [
+          "PROJECTION_DEFAULT",
+          "FETCH",
+          "SORT",
+          "IXSCAN(q1_ers_controprova)"
+        ],
+        "nReturned": 10,
+        "totalKeysExamined": 91,
+        "totalDocsExamined": 10,
+        "executionTimeMillis_mediana": 0,
+        "executionTimeMillis_runs": [
+          0,
+          0,
+          0
+        ]
+      },
+      "dopo": {
+        "stages": [
+          "LIMIT",
+          "PROJECTION_DEFAULT",
+          "FETCH",
+          "IXSCAN(q1_esr_naz_minuti_dob)"
+        ],
+        "nReturned": 10,
+        "totalKeysExamined": 214,
+        "totalDocsExamined": 10,
+        "executionTimeMillis_mediana": 0,
+        "executionTimeMillis_runs": [
+          1,
+          0,
+          0
+        ]
+      },
+      "senza_indice": {
+        "stages": [
+          "PROJECTION_DEFAULT",
+          "SORT",
+          "COLLSCAN"
+        ],
+        "nReturned": 10,
+        "totalKeysExamined": 0,
+        "totalDocsExamined": 1335,
+        "executionTimeMillis_mediana": 1,
+        "executionTimeMillis_runs": [
+          1,
+          1,
+          1
+        ]
+      },
+      "scelta_planner": {
+        "stages": [
+          "PROJECTION_DEFAULT",
+          "FETCH",
+          "SORT",
+          "IXSCAN(q1_ers_controprova)"
+        ],
+        "nReturned": 10,
+        "totalKeysExamined": 91,
+        "totalDocsExamined": 10,
+        "executionTimeMillis_mediana": 0,
+        "executionTimeMillis_runs": [
+          0,
+          0,
+          0
+        ]
+      },
+      "intervallo_ampio": {
+        "comando": {
+          "find": "players",
+          "filter": {
+            "nationality": "Italy",
+            "wikidata.dob": {
+              "$gte": {
+                "$date": "1985-01-01T00:00:00Z"
+              }
+            }
+          },
+          "sort": {
+            "season_totals.minutes": -1
+          },
+          "limit": 10,
+          "projection": {
+            "_id": 0,
+            "name": 1,
+            "wikidata.dob": 1,
+            "season_totals.minutes": 1
+          }
+        },
+        "E-R-S": {
+          "stages": [
+            "PROJECTION_DEFAULT",
+            "FETCH",
+            "SORT",
+            "IXSCAN(q1_ers_controprova)"
+          ],
+          "nReturned": 10,
+          "totalKeysExamined": 248,
+          "totalDocsExamined": 10,
+          "executionTimeMillis_mediana": 0,
+          "executionTimeMillis_runs": [
+            0,
+            0,
+            0
+          ]
+        },
+        "E-S-R": {
+          "stages": [
+            "LIMIT",
+            "PROJECTION_DEFAULT",
+            "FETCH",
+            "IXSCAN(q1_esr_naz_minuti_dob)"
+          ],
+          "nReturned": 10,
+          "totalKeysExamined": 16,
+          "totalDocsExamined": 10,
+          "executionTimeMillis_mediana": 0,
+          "executionTimeMillis_runs": [
+            0,
+            0,
+            0
+          ]
+        },
+        "plann.": {
+          "stages": [
+            "LIMIT",
+            "PROJECTION_DEFAULT",
+            "FETCH",
+            "IXSCAN(q1_esr_naz_minuti_dob)"
+          ],
+          "nReturned": 10,
+          "totalKeysExamined": 16,
+          "totalDocsExamined": 10,
+          "executionTimeMillis_mediana": 0,
+          "executionTimeMillis_runs": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "q4_2dsphere",
+      "op": "OP3 (per area di nascita) / Q4",
+      "collection": "players",
+      "descrizione": "italiani nati al Sud e nelle isole che hanno giocato nel 2015/16",
+      "motivazione": "punti GeoJSON [lon, lat] sulla Terra: serve il 2dsphere (il 2d e' per il piano del campo)",
+      "comando": {
+        "find": "players",
+        "filter": {
+          "wikidata.birth_location": {
+            "$geoWithin": {
+              "$geometry": {
+                "type": "MultiPolygon",
+                "coordinates": [
+                  [
+                    [
+                      [
+                        13.76,
+                        41.22
+                      ],
+                      [
+                        13.2,
+                        40.7
+                      ],
+                      [
+                        14.0,
+                        39.5
+                      ],
+                      [
+                        13.0,
+                        38.6
+                      ],
+                      [
+                        11.9,
+                        38.2
+                      ],
+                      [
+                        11.7,
+                        37.2
+                      ],
+                      [
+                        12.3,
+                        36.4
+                      ],
+                      [
+                        15.8,
+                        36.4
+                      ],
+                      [
+                        17.0,
+                        38.8
+                      ],
+                      [
+                        18.8,
+                        39.7
+                      ],
+                      [
+                        18.8,
+                        40.6
+                      ],
+                      [
+                        16.0,
+                        42.4
+                      ],
+                      [
+                        14.3,
+                        42.9
+                      ],
+                      [
+                        13.92,
+                        42.89
+                      ],
+                      [
+                        13.55,
+                        42.8
+                      ],
+                      [
+                        13.4,
+                        42.7
+                      ],
+                      [
+                        13.25,
+                        42.58
+                      ],
+                      [
+                        13.15,
+                        42.45
+                      ],
+                      [
+                        13.08,
+                        42.25
+                      ],
+                      [
+                        13.03,
+                        42.05
+                      ],
+                      [
+                        13.2,
+                        41.92
+                      ],
+                      [
+                        13.35,
+                        41.86
+                      ],
+                      [
+                        13.55,
+                        41.77
+                      ],
+                      [
+                        13.75,
+                        41.75
+                      ],
+                      [
+                        13.95,
+                        41.62
+                      ],
+                      [
+                        13.97,
+                        41.5
+                      ],
+                      [
+                        13.87,
+                        41.35
+                      ],
+                      [
+                        13.76,
+                        41.22
+                      ]
+                    ]
+                  ],
+                  [
+                    [
+                      [
+                        8.0,
+                        38.8
+                      ],
+                      [
+                        9.9,
+                        38.8
+                      ],
+                      [
+                        9.9,
+                        41.33
+                      ],
+                      [
+                        8.0,
+                        41.33
+                      ],
+                      [
+                        8.0,
+                        38.8
+                      ]
+                    ]
+                  ]
+                ]
+              }
+            }
+          },
+          "nationality": "Italy",
+          "season_totals.minutes": {
+            "$gt": 0
+          }
+        },
+        "projection": {
+          "_id": 0,
+          "name": 1,
+          "wikidata.birthplace": 1,
+          "season_totals.minutes": 1
+        }
+      },
+      "indici": [
+        {
+          "keys": [
+            [
+              "wikidata.birth_location",
+              "2dsphere"
+            ]
+          ],
+          "name": "q4_nascita_2dsphere"
+        }
+      ],
+      "secondi_creazione": 0.1,
+      "prima": {
+        "stages": [
+          "PROJECTION_DEFAULT",
+          "FETCH",
+          "IXSCAN(q1_esr_naz_minuti_dob)"
+        ],
+        "nReturned": 58,
+        "totalKeysExamined": 247,
+        "totalDocsExamined": 247,
+        "executionTimeMillis_mediana": 0,
+        "executionTimeMillis_runs": [
+          0,
+          0,
+          0
+        ]
+      },
+      "dopo": {
+        "stages": [
+          "PROJECTION_DEFAULT",
+          "FETCH",
+          "IXSCAN(q4_nascita_2dsphere)"
+        ],
+        "nReturned": 58,
+        "totalKeysExamined": 121,
+        "totalDocsExamined": 111,
+        "executionTimeMillis_mediana": 3,
+        "executionTimeMillis_runs": [
+          4,
+          2,
+          3
+        ]
+      },
+      "senza_indice": {
+        "stages": [
+          "PROJECTION_DEFAULT",
+          "COLLSCAN"
+        ],
+        "nReturned": 58,
+        "totalKeysExamined": 0,
+        "totalDocsExamined": 1335,
+        "executionTimeMillis_mediana": 0,
+        "executionTimeMillis_runs": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "a5_periodo",
+      "op": "OP3 (per periodo in panchina) / A5",
+      "collection": "appearances",
+      "descrizione": "presenze della Roma nel periodo di Luciano Spalletti",
+      "motivazione": "team_id uguaglianza, match_date range; lo usa il $lookup di A5, una ricerca per periodo in panchina",
+      "comando": {
+        "find": "appearances",
+        "filter": {
+          "team_id": 229,
+          "match_date": {
+            "$gte": {
+              "$date": "2016-01-17T00:00:00Z"
+            },
+            "$lte": {
+              "$date": "2016-05-14T00:00:00Z"
+            }
+          }
+        }
+      },
+      "indici": [
+        {
+          "keys": [
+            [
+              "team_id",
+              1
+            ],
+            [
+              "match_date",
+              1
+            ]
+          ],
+          "name": "op3_team_data"
+        }
+      ],
+      "secondi_creazione": 0.1,
+      "prima": {
+        "stages": [
+          "COLLSCAN"
+        ],
+        "nReturned": 422,
+        "totalKeysExamined": 0,
+        "totalDocsExamined": 30428,
+        "executionTimeMillis_mediana": 6,
+        "executionTimeMillis_runs": [
+          7,
+          6,
+          6
+        ]
+      },
+      "dopo": {
+        "stages": [
+          "FETCH",
+          "IXSCAN(op3_team_data)"
+        ],
+        "nReturned": 422,
+        "totalKeysExamined": 422,
+        "totalDocsExamined": 422,
+        "executionTimeMillis_mediana": 0,
+        "executionTimeMillis_runs": [
+          0,
+          0,
+          0
+        ]
+      },
+      "lookup_A5": {
+        "prima": {
+          "totalDocsExamined": 1399688,
+          "totalKeysExamined": 0,
+          "collectionScans": 46,
+          "indexesUsed": [],
+          "executionTimeMillisEstimate": 510
+        },
+        "dopo": {
+          "totalDocsExamined": 12412,
+          "totalKeysExamined": 12412,
+          "collectionScans": 0,
+          "indexesUsed": [
+            "op3_team_data"
+          ],
+          "executionTimeMillisEstimate": 19
+        }
+      }
+    },
+    {
+      "id": "op5_scrittura",
+      "op": "OP5",
+      "collection": "events",
+      "descrizione": "delete_many + insert_many degli eventi della partita 3753972",
+      "senza_indici": {
+        "eventi": 3683,
+        "delete_ms_mediana": 908.1,
+        "insert_ms_mediana": 69.2,
+        "runs": [
+          {
+            "delete_ms": 915.3,
+            "insert_ms": 74.4
+          },
+          {
+            "delete_ms": 905.5,
+            "insert_ms": 54.0
+          },
+          {
+            "delete_ms": 908.1,
+            "insert_ms": 69.2
+          }
+        ]
+      },
+      "con_indici": {
+        "eventi": 3683,
+        "delete_ms_mediana": 51.6,
+        "insert_ms_mediana": 92.5,
+        "runs": [
+          {
+            "delete_ms": 70.8,
+            "insert_ms": 92.8
+          },
+          {
+            "delete_ms": 50.6,
+            "insert_ms": 92.5
+          },
+          {
+            "delete_ms": 51.6,
+            "insert_ms": 92.3
+          }
+        ]
+      },
+      "indici_presenti": [
+        "_id_",
+        "op2_player_type_date_index",
+        "op5_match_index",
+        "op4_loc2d_u23",
+        "tiri_team_date_parziale"
+      ]
+    }
+  ],
+  "dimensione_indici_finali_byte": {
+    "events": {
+      "_id_": 285548544,
+      "op2_player_type_date_index": 43175936,
+      "op5_match_index": 26927104,
+      "op4_loc2d_u23": 27668480,
+      "tiri_team_date_parziale": 274432
+    },
+    "appearances": {
+      "_id_": 983040,
+      "op3_comp_naz_eta": 540672,
+      "op3_team_data": 376832
+    },
+    "players": {
+      "_id_": 49152,
+      "q1_esr_naz_minuti_dob": 53248,
+      "q4_nascita_2dsphere": 36864
+    }
+  }
+}

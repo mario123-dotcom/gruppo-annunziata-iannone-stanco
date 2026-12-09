@@ -1,0 +1,233 @@
+{
+  "explainVersion": "1",
+  "stages": [
+    {
+      "$cursor": {
+        "queryPlanner": {
+          "namespace": "dms_giovani.teams",
+          "parsedQuery": {
+            "manager_spells.1": {
+              "$exists": true
+            }
+          },
+          "indexFilterSet": false,
+          "queryHash": "A514BD89",
+          "planCacheShapeHash": "A514BD89",
+          "planCacheKey": "DC88ABCD",
+          "optimizationTimeMillis": 0,
+          "maxIndexedOrSolutionsReached": false,
+          "maxIndexedAndSolutionsReached": false,
+          "maxScansToExplodeReached": false,
+          "prunedSimilarIndexes": false,
+          "winningPlan": {
+            "isCached": false,
+            "stage": "COLLSCAN",
+            "filter": {
+              "manager_spells.1": {
+                "$exists": true
+              }
+            },
+            "direction": "forward"
+          },
+          "rejectedPlans": []
+        },
+        "executionStats": {
+          "executionSuccess": true,
+          "nReturned": 16,
+          "executionTimeMillis": 509,
+          "totalKeysExamined": 0,
+          "totalDocsExamined": 40,
+          "executionStages": {
+            "isCached": false,
+            "stage": "COLLSCAN",
+            "filter": {
+              "manager_spells.1": {
+                "$exists": true
+              }
+            },
+            "nReturned": 16,
+            "executionTimeMillisEstimate": 0,
+            "works": 41,
+            "advanced": 16,
+            "needTime": 24,
+            "needYield": 0,
+            "saveState": 1,
+            "restoreState": 1,
+            "isEOF": 1,
+            "direction": "forward",
+            "docsExamined": 40
+          }
+        }
+      },
+      "nReturned": 16,
+      "executionTimeMillisEstimate": 1
+    },
+    {
+      "$unwind": {
+        "path": "$manager_spells"
+      },
+      "nReturned": 46,
+      "executionTimeMillisEstimate": 1
+    },
+    {
+      "$lookup": {
+        "from": "appearances",
+        "as": "m",
+        "let": {
+          "t": "$_id",
+          "da": "$manager_spells.from",
+          "a": "$manager_spells.to"
+        },
+        "pipeline": [
+          {
+            "$match": {
+              "$expr": {
+                "$and": [
+                  {
+                    "$eq": [
+                      "$team_id",
+                      "$$t"
+                    ]
+                  },
+                  {
+                    "$gte": [
+                      "$match_date",
+                      "$$da"
+                    ]
+                  },
+                  {
+                    "$lte": [
+                      "$match_date",
+                      "$$a"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "$group": {
+              "_id": null,
+              "tot": {
+                "$sum": "$minutes"
+              }
+            }
+          }
+        ]
+      },
+      "totalDocsExamined": 1399688,
+      "totalKeysExamined": 0,
+      "collectionScans": 46,
+      "indexesUsed": [],
+      "nReturned": 46,
+      "executionTimeMillisEstimate": 510
+    }
+  ],
+  "queryShapeHash": "435B5CA75394C9F5B1C5BBF3E059ACDCD76150D4CD737588735AC3B245E2F194",
+  "serverInfo": {
+    "host": "armann",
+    "port": 27017,
+    "version": "8.0.38",
+    "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "command": {
+    "aggregate": "teams",
+    "pipeline": [
+      {
+        "$match": {
+          "manager_spells.1": {
+            "$exists": true
+          }
+        }
+      },
+      {
+        "$unwind": "$manager_spells"
+      },
+      {
+        "$lookup": {
+          "from": "appearances",
+          "let": {
+            "t": "$_id",
+            "da": "$manager_spells.from",
+            "a": "$manager_spells.to"
+          },
+          "pipeline": [
+            {
+              "$match": {
+                "$expr": {
+                  "$and": [
+                    {
+                      "$eq": [
+                        "$team_id",
+                        "$$t"
+                      ]
+                    },
+                    {
+                      "$gte": [
+                        "$match_date",
+                        "$$da"
+                      ]
+                    },
+                    {
+                      "$lte": [
+                        "$match_date",
+                        "$$a"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "$group": {
+                "_id": null,
+                "tot": {
+                  "$sum": "$minutes"
+                }
+              }
+            }
+          ],
+          "as": "m"
+        }
+      }
+    ],
+    "cursor": {},
+    "$db": "dms_giovani"
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1796744546,
+        "i": 8
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1796744546,
+      "i": 8
+    }
+  }
+}

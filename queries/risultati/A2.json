@@ -1,0 +1,511 @@
+{
+ "comando": {
+  "aggregate": "appearances",
+  "pipeline": [
+   {
+    "$match": {
+     "season": "2015/2016",
+     "positions": {
+      "$ne": "Goalkeeper"
+     }
+    }
+   },
+   {
+    "$set": {
+     "gruppo": {
+      "$cond": [
+       {
+        "$eq": [
+         "$nationality",
+         {
+          "$cond": [
+           {
+            "$eq": [
+             "$competition",
+             "Serie A"
+            ]
+           },
+           "Italy",
+           "England"
+          ]
+         }
+        ]
+       },
+       "del paese",
+       "stranieri"
+      ]
+     },
+     "fascia": {
+      "$switch": {
+       "branches": [
+        {
+         "case": {
+          "$not": [
+           {
+            "$isNumber": "$age_at_match"
+           }
+          ]
+         },
+         "then": "età ignota"
+        },
+        {
+         "case": {
+          "$lt": [
+           "$age_at_match",
+           23
+          ]
+         },
+         "then": "<23"
+        },
+        {
+         "case": {
+          "$lt": [
+           "$age_at_match",
+           29
+          ]
+         },
+         "then": "23-28"
+        },
+        {
+         "case": {
+          "$lt": [
+           "$age_at_match",
+           33
+          ]
+         },
+         "then": "29-32"
+        }
+       ],
+       "default": ">32"
+      }
+     }
+    }
+   },
+   {
+    "$group": {
+     "_id": {
+      "competition": "$competition",
+      "gruppo": "$gruppo",
+      "fascia": "$fascia",
+      "team": "$team"
+     },
+     "minuti": {
+      "$sum": "$minutes"
+     }
+    }
+   },
+   {
+    "$setWindowFields": {
+     "partitionBy": "$_id.competition",
+     "output": {
+      "squadre_campionato": {
+       "$addToSet": "$_id.team"
+      }
+     }
+    }
+   },
+   {
+    "$group": {
+     "_id": {
+      "competition": "$_id.competition",
+      "gruppo": "$_id.gruppo",
+      "fascia": "$_id.fascia"
+     },
+     "minuti": {
+      "$sum": "$minuti"
+     },
+     "squadre": {
+      "$first": {
+       "$size": "$squadre_campionato"
+      }
+     },
+     "squadre_con_minuti": {
+      "$sum": {
+       "$cond": [
+        {
+         "$gt": [
+          "$minuti",
+          0
+         ]
+        },
+        1,
+        0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "$setWindowFields": {
+     "partitionBy": "$_id.competition",
+     "output": {
+      "tot_campionato": {
+       "$sum": "$minuti"
+      }
+     }
+    }
+   },
+   {
+    "$setWindowFields": {
+     "partitionBy": {
+      "c": "$_id.competition",
+      "g": "$_id.gruppo"
+     },
+     "output": {
+      "tot_gruppo": {
+       "$sum": "$minuti"
+      }
+     }
+    }
+   },
+   {
+    "$project": {
+     "_id": 0,
+     "competition": "$_id.competition",
+     "gruppo": "$_id.gruppo",
+     "fascia": "$_id.fascia",
+     "ordine": {
+      "$indexOfArray": [
+       [
+        "<23",
+        "23-28",
+        "29-32",
+        ">32",
+        "età ignota"
+       ],
+       "$_id.fascia"
+      ]
+     },
+     "minuti": {
+      "$round": [
+       "$minuti",
+       0
+      ]
+     },
+     "minuti_gruppo": {
+      "$round": [
+       "$tot_gruppo",
+       0
+      ]
+     },
+     "minuti_campionato": {
+      "$round": [
+       "$tot_campionato",
+       0
+      ]
+     },
+     "quota_campionato": {
+      "$cond": [
+       {
+        "$gt": [
+         "$tot_campionato",
+         0
+        ]
+       },
+       {
+        "$round": [
+         {
+          "$multiply": [
+           {
+            "$divide": [
+             "$minuti",
+             "$tot_campionato"
+            ]
+           },
+           100
+          ]
+         },
+         1
+        ]
+       },
+       null
+      ]
+     },
+     "quota_gruppo": {
+      "$cond": [
+       {
+        "$gt": [
+         "$tot_gruppo",
+         0
+        ]
+       },
+       {
+        "$round": [
+         {
+          "$multiply": [
+           {
+            "$divide": [
+             "$minuti",
+             "$tot_gruppo"
+            ]
+           },
+           100
+          ]
+         },
+         1
+        ]
+       },
+       null
+      ]
+     },
+     "squadre_senza_minuti": {
+      "$subtract": [
+       "$squadre",
+       "$squadre_con_minuti"
+      ]
+     }
+    }
+   },
+   {
+    "$sort": {
+     "competition": 1,
+     "gruppo": 1,
+     "ordine": 1
+    }
+   }
+  ],
+  "cursor": {}
+ },
+ "risultato": [
+  {
+   "competition": "Premier League",
+   "gruppo": "del paese",
+   "fascia": "<23",
+   "ordine": 0,
+   "minuti": 38477.0,
+   "minuti_gruppo": 219652.0,
+   "minuti_campionato": 732434.0,
+   "quota_campionato": 5.3,
+   "quota_gruppo": 17.5,
+   "squadre_senza_minuti": 2
+  },
+  {
+   "competition": "Premier League",
+   "gruppo": "del paese",
+   "fascia": "23-28",
+   "ordine": 1,
+   "minuti": 116581.0,
+   "minuti_gruppo": 219652.0,
+   "minuti_campionato": 732434.0,
+   "quota_campionato": 15.9,
+   "quota_gruppo": 53.1,
+   "squadre_senza_minuti": 1
+  },
+  {
+   "competition": "Premier League",
+   "gruppo": "del paese",
+   "fascia": "29-32",
+   "ordine": 2,
+   "minuti": 46580.0,
+   "minuti_gruppo": 219652.0,
+   "minuti_campionato": 732434.0,
+   "quota_campionato": 6.4,
+   "quota_gruppo": 21.2,
+   "squadre_senza_minuti": 4
+  },
+  {
+   "competition": "Premier League",
+   "gruppo": "del paese",
+   "fascia": ">32",
+   "ordine": 3,
+   "minuti": 18013.0,
+   "minuti_gruppo": 219652.0,
+   "minuti_campionato": 732434.0,
+   "quota_campionato": 2.5,
+   "quota_gruppo": 8.2,
+   "squadre_senza_minuti": 11
+  },
+  {
+   "competition": "Premier League",
+   "gruppo": "del paese",
+   "fascia": "età ignota",
+   "ordine": 4,
+   "minuti": 0.0,
+   "minuti_gruppo": 219652.0,
+   "minuti_campionato": 732434.0,
+   "quota_campionato": 0.0,
+   "quota_gruppo": 0.0,
+   "squadre_senza_minuti": 20
+  },
+  {
+   "competition": "Premier League",
+   "gruppo": "stranieri",
+   "fascia": "<23",
+   "ordine": 0,
+   "minuti": 50813.0,
+   "minuti_gruppo": 512781.0,
+   "minuti_campionato": 732434.0,
+   "quota_campionato": 6.9,
+   "quota_gruppo": 9.9,
+   "squadre_senza_minuti": 1
+  },
+  {
+   "competition": "Premier League",
+   "gruppo": "stranieri",
+   "fascia": "23-28",
+   "ordine": 1,
+   "minuti": 305280.0,
+   "minuti_gruppo": 512781.0,
+   "minuti_campionato": 732434.0,
+   "quota_campionato": 41.7,
+   "quota_gruppo": 59.5,
+   "squadre_senza_minuti": 0
+  },
+  {
+   "competition": "Premier League",
+   "gruppo": "stranieri",
+   "fascia": "29-32",
+   "ordine": 2,
+   "minuti": 136419.0,
+   "minuti_gruppo": 512781.0,
+   "minuti_campionato": 732434.0,
+   "quota_campionato": 18.6,
+   "quota_gruppo": 26.6,
+   "squadre_senza_minuti": 1
+  },
+  {
+   "competition": "Premier League",
+   "gruppo": "stranieri",
+   "fascia": ">32",
+   "ordine": 3,
+   "minuti": 20269.0,
+   "minuti_gruppo": 512781.0,
+   "minuti_campionato": 732434.0,
+   "quota_campionato": 2.8,
+   "quota_gruppo": 4.0,
+   "squadre_senza_minuti": 7
+  },
+  {
+   "competition": "Premier League",
+   "gruppo": "stranieri",
+   "fascia": "età ignota",
+   "ordine": 4,
+   "minuti": 0.0,
+   "minuti_gruppo": 512781.0,
+   "minuti_campionato": 732434.0,
+   "quota_campionato": 0.0,
+   "quota_gruppo": 0.0,
+   "squadre_senza_minuti": 20
+  },
+  {
+   "competition": "Serie A",
+   "gruppo": "del paese",
+   "fascia": "<23",
+   "ordine": 0,
+   "minuti": 34090.0,
+   "minuti_gruppo": 298906.0,
+   "minuti_campionato": 723797.0,
+   "quota_campionato": 4.7,
+   "quota_gruppo": 11.4,
+   "squadre_senza_minuti": 2
+  },
+  {
+   "competition": "Serie A",
+   "gruppo": "del paese",
+   "fascia": "23-28",
+   "ordine": 1,
+   "minuti": 127943.0,
+   "minuti_gruppo": 298906.0,
+   "minuti_campionato": 723797.0,
+   "quota_campionato": 17.7,
+   "quota_gruppo": 42.8,
+   "squadre_senza_minuti": 1
+  },
+  {
+   "competition": "Serie A",
+   "gruppo": "del paese",
+   "fascia": "29-32",
+   "ordine": 2,
+   "minuti": 81197.0,
+   "minuti_gruppo": 298906.0,
+   "minuti_campionato": 723797.0,
+   "quota_campionato": 11.2,
+   "quota_gruppo": 27.2,
+   "squadre_senza_minuti": 0
+  },
+  {
+   "competition": "Serie A",
+   "gruppo": "del paese",
+   "fascia": ">32",
+   "ordine": 3,
+   "minuti": 55677.0,
+   "minuti_gruppo": 298906.0,
+   "minuti_campionato": 723797.0,
+   "quota_campionato": 7.7,
+   "quota_gruppo": 18.6,
+   "squadre_senza_minuti": 3
+  },
+  {
+   "competition": "Serie A",
+   "gruppo": "del paese",
+   "fascia": "età ignota",
+   "ordine": 4,
+   "minuti": 0.0,
+   "minuti_gruppo": 298906.0,
+   "minuti_campionato": 723797.0,
+   "quota_campionato": 0.0,
+   "quota_gruppo": 0.0,
+   "squadre_senza_minuti": 20
+  },
+  {
+   "competition": "Serie A",
+   "gruppo": "stranieri",
+   "fascia": "<23",
+   "ordine": 0,
+   "minuti": 81391.0,
+   "minuti_gruppo": 424890.0,
+   "minuti_campionato": 723797.0,
+   "quota_campionato": 11.2,
+   "quota_gruppo": 19.2,
+   "squadre_senza_minuti": 1
+  },
+  {
+   "competition": "Serie A",
+   "gruppo": "stranieri",
+   "fascia": "23-28",
+   "ordine": 1,
+   "minuti": 225944.0,
+   "minuti_gruppo": 424890.0,
+   "minuti_campionato": 723797.0,
+   "quota_campionato": 31.2,
+   "quota_gruppo": 53.2,
+   "squadre_senza_minuti": 0
+  },
+  {
+   "competition": "Serie A",
+   "gruppo": "stranieri",
+   "fascia": "29-32",
+   "ordine": 2,
+   "minuti": 95450.0,
+   "minuti_gruppo": 424890.0,
+   "minuti_campionato": 723797.0,
+   "quota_campionato": 13.2,
+   "quota_gruppo": 22.5,
+   "squadre_senza_minuti": 3
+  },
+  {
+   "competition": "Serie A",
+   "gruppo": "stranieri",
+   "fascia": ">32",
+   "ordine": 3,
+   "minuti": 21780.0,
+   "minuti_gruppo": 424890.0,
+   "minuti_campionato": 723797.0,
+   "quota_campionato": 3.0,
+   "quota_gruppo": 5.1,
+   "squadre_senza_minuti": 10
+  },
+  {
+   "competition": "Serie A",
+   "gruppo": "stranieri",
+   "fascia": "età ignota",
+   "ordine": 4,
+   "minuti": 325.0,
+   "minuti_gruppo": 424890.0,
+   "minuti_campionato": 723797.0,
+   "quota_campionato": 0.0,
+   "quota_gruppo": 0.1,
+   "squadre_senza_minuti": 19
+  }
+ ]
+}

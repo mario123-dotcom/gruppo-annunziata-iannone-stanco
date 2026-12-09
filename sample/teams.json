@@ -1,0 +1,1410 @@
+[
+ {
+  "_id": 24,
+  "name": "Liverpool",
+  "competition": "Premier League",
+  "season": "2015/2016",
+  "wikidata_qid": "Q1130849",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     6
+    ],
+    "names": [
+     "Brendan Rodgers"
+    ],
+    "from": {
+     "$date": "2015-08-09T00:00:00Z"
+    },
+    "to": {
+     "$date": "2015-10-04T00:00:00Z"
+    },
+    "matches": 8
+   },
+   {
+    "coach_ids": [
+     94
+    ],
+    "names": [
+     "Jürgen Klopp"
+    ],
+    "from": {
+     "$date": "2015-10-17T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-15T00:00:00Z"
+    },
+    "matches": 30
+   }
+  ]
+ },
+ {
+  "_id": 234,
+  "name": "Sampdoria",
+  "competition": "Serie A",
+  "season": "2015/2016",
+  "wikidata_qid": "Q1457",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     273
+    ],
+    "names": [
+     "Walter Zenga"
+    ],
+    "from": {
+     "$date": "2015-08-23T00:00:00Z"
+    },
+    "to": {
+     "$date": "2015-11-08T00:00:00Z"
+    },
+    "matches": 12
+   },
+   {
+    "coach_ids": [
+     232
+    ],
+    "names": [
+     "Vincenzo Montella"
+    ],
+    "from": {
+     "$date": "2015-11-22T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-14T00:00:00Z"
+    },
+    "matches": 26
+   }
+  ]
+ },
+ {
+  "_id": 226,
+  "name": "Hellas Verona",
+  "competition": "Serie A",
+  "season": "2015/2016",
+  "wikidata_qid": "Q8639",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     4071
+    ],
+    "names": [
+     "Andrea Mandorlini"
+    ],
+    "from": {
+     "$date": "2015-08-22T00:00:00Z"
+    },
+    "to": {
+     "$date": "2015-11-29T00:00:00Z"
+    },
+    "matches": 14
+   },
+   {
+    "coach_ids": [
+     664
+    ],
+    "names": [
+     "Luigi Delneri"
+    ],
+    "from": {
+     "$date": "2015-12-06T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-15T00:00:00Z"
+    },
+    "matches": 24
+   }
+  ]
+ },
+ {
+  "_id": 2256,
+  "name": "Palermo",
+  "competition": "Serie A",
+  "season": "2015/2016",
+  "wikidata_qid": "Q2674",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     102
+    ],
+    "names": [
+     "Giuseppe Iachini"
+    ],
+    "from": {
+     "$date": "2015-08-23T00:00:00Z"
+    },
+    "to": {
+     "$date": "2015-11-08T00:00:00Z"
+    },
+    "matches": 12
+   },
+   {
+    "coach_ids": [
+     625
+    ],
+    "names": [
+     "Davide Ballardini"
+    ],
+    "from": {
+     "$date": "2015-11-22T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-01-10T00:00:00Z"
+    },
+    "matches": 7
+   },
+   {
+    "coach_ids": [
+     1632
+    ],
+    "names": [
+     "Guillermo Barros Schelotto"
+    ],
+    "from": {
+     "$date": "2016-01-17T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-01-17T00:00:00Z"
+    },
+    "matches": 1
+   },
+   {
+    "coach_ids": [],
+    "names": [],
+    "from": {
+     "$date": "2016-01-24T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-01-24T00:00:00Z"
+    },
+    "matches": 1
+   },
+   {
+    "coach_ids": [
+     4159
+    ],
+    "names": [
+     "Giovanni Tedesco"
+    ],
+    "from": {
+     "$date": "2016-01-30T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-02-07T00:00:00Z"
+    },
+    "matches": 3
+   },
+   {
+    "coach_ids": [
+     1002924
+    ],
+    "names": [
+     "Giovanni Bosi"
+    ],
+    "from": {
+     "$date": "2016-02-14T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-02-14T00:00:00Z"
+    },
+    "matches": 1
+   },
+   {
+    "coach_ids": [
+     102
+    ],
+    "names": [
+     "Giuseppe Iachini"
+    ],
+    "from": {
+     "$date": "2016-02-21T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-03-06T00:00:00Z"
+    },
+    "matches": 3
+   },
+   {
+    "coach_ids": [
+     1002925
+    ],
+    "names": [
+     "Walter Novellino"
+    ],
+    "from": {
+     "$date": "2016-03-13T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-04-10T00:00:00Z"
+    },
+    "matches": 4
+   },
+   {
+    "coach_ids": [
+     625
+    ],
+    "names": [
+     "Davide Ballardini"
+    ],
+    "from": {
+     "$date": "2016-04-17T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-15T00:00:00Z"
+    },
+    "matches": 6
+   }
+  ]
+ },
+ {
+  "_id": 25,
+  "name": "Southampton",
+  "competition": "Premier League",
+  "season": "2015/2016",
+  "wikidata_qid": "Q18732",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     676
+    ],
+    "names": [
+     "Ronald Koeman"
+    ],
+    "from": {
+     "$date": "2015-08-09T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-15T00:00:00Z"
+    },
+    "matches": 38
+   }
+  ]
+ },
+ {
+  "_id": 38,
+  "name": "Tottenham Hotspur",
+  "competition": "Premier League",
+  "season": "2015/2016",
+  "wikidata_qid": "Q18741",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     81
+    ],
+    "names": [
+     "Mauricio Roberto Pochettino Trossero"
+    ],
+    "from": {
+     "$date": "2015-08-08T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-15T00:00:00Z"
+    },
+    "matches": 38
+   }
+  ]
+ },
+ {
+  "_id": 27,
+  "name": "West Bromwich Albion",
+  "competition": "Premier League",
+  "season": "2015/2016",
+  "wikidata_qid": "Q18744",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     300
+    ],
+    "names": [
+     "Tony Pulis"
+    ],
+    "from": {
+     "$date": "2015-08-10T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-15T00:00:00Z"
+    },
+    "matches": 38
+   }
+  ]
+ },
+ {
+  "_id": 37,
+  "name": "Newcastle United",
+  "competition": "Premier League",
+  "season": "2015/2016",
+  "wikidata_qid": "Q18716",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     40
+    ],
+    "names": [
+     "Steve McClaren"
+    ],
+    "from": {
+     "$date": "2015-08-09T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-03-05T00:00:00Z"
+    },
+    "matches": 28
+   },
+   {
+    "coach_ids": [
+     148
+    ],
+    "names": [
+     "Rafael Benítez Maudes"
+    ],
+    "from": {
+     "$date": "2016-03-14T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-15T00:00:00Z"
+    },
+    "matches": 10
+   }
+  ]
+ },
+ {
+  "_id": 230,
+  "name": "Udinese",
+  "competition": "Serie A",
+  "season": "2015/2016",
+  "wikidata_qid": "Q2798",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     1000693
+    ],
+    "names": [
+     "Stefano Colantuono"
+    ],
+    "from": {
+     "$date": "2015-08-23T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-03-13T00:00:00Z"
+    },
+    "matches": 29
+   },
+   {
+    "coach_ids": [
+     1003077
+    ],
+    "names": [
+     "Luigi De Canio"
+    ],
+    "from": {
+     "$date": "2016-03-20T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-15T00:00:00Z"
+    },
+    "matches": 9
+   }
+  ]
+ },
+ {
+  "_id": 1,
+  "name": "Arsenal",
+  "competition": "Premier League",
+  "season": "2015/2016",
+  "wikidata_qid": "Q9617",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     577
+    ],
+    "names": [
+     "Arsène Wenger"
+    ],
+    "from": {
+     "$date": "2015-08-09T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-15T00:00:00Z"
+    },
+    "matches": 38
+   }
+  ]
+ },
+ {
+  "_id": 59,
+  "name": "Aston Villa",
+  "competition": "Premier League",
+  "season": "2015/2016",
+  "wikidata_qid": "Q18711",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     5003
+    ],
+    "names": [
+     "Tim Sherwood"
+    ],
+    "from": {
+     "$date": "2015-08-08T00:00:00Z"
+    },
+    "to": {
+     "$date": "2015-10-24T00:00:00Z"
+    },
+    "matches": 10
+   },
+   {
+    "coach_ids": [
+     330
+    ],
+    "names": [
+     "Kevin MacDonald"
+    ],
+    "from": {
+     "$date": "2015-11-02T00:00:00Z"
+    },
+    "to": {
+     "$date": "2015-11-02T00:00:00Z"
+    },
+    "matches": 1
+   },
+   {
+    "coach_ids": [
+     92
+    ],
+    "names": [
+     "Rémi Garde"
+    ],
+    "from": {
+     "$date": "2015-11-08T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-03-19T00:00:00Z"
+    },
+    "matches": 20
+   },
+   {
+    "coach_ids": [
+     5020
+    ],
+    "names": [
+     "Eric Black"
+    ],
+    "from": {
+     "$date": "2016-04-02T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-15T00:00:00Z"
+    },
+    "matches": 7
+   }
+  ]
+ },
+ {
+  "_id": 232,
+  "name": "Sassuolo",
+  "competition": "Serie A",
+  "season": "2015/2016",
+  "wikidata_qid": "Q8603",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     107
+    ],
+    "names": [
+     "Eusebio Di Francesco"
+    ],
+    "from": {
+     "$date": "2015-08-23T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-14T00:00:00Z"
+    },
+    "matches": 38
+   }
+  ]
+ },
+ {
+  "_id": 241,
+  "name": "Torino",
+  "competition": "Serie A",
+  "season": "2015/2016",
+  "wikidata_qid": "Q2768",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     710
+    ],
+    "names": [
+     "Gian Piero Ventura"
+    ],
+    "from": {
+     "$date": "2015-08-23T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-15T00:00:00Z"
+    },
+    "matches": 38
+   }
+  ]
+ },
+ {
+  "_id": 28,
+  "name": "AFC Bournemouth",
+  "competition": "Premier League",
+  "season": "2015/2016",
+  "wikidata_qid": "Q19568",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     38
+    ],
+    "names": [
+     "Eddie Howe"
+    ],
+    "from": {
+     "$date": "2015-08-08T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-17T00:00:00Z"
+    },
+    "matches": 38
+   }
+  ]
+ },
+ {
+  "_id": 290,
+  "name": "Empoli",
+  "competition": "Serie A",
+  "season": "2015/2016",
+  "wikidata_qid": "Q6703",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     605
+    ],
+    "names": [
+     "Marco Giampaolo"
+    ],
+    "from": {
+     "$date": "2015-08-23T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-15T00:00:00Z"
+    },
+    "matches": 38
+   }
+  ]
+ },
+ {
+  "_id": 26,
+  "name": "Swansea City",
+  "competition": "Premier League",
+  "season": "2015/2016",
+  "wikidata_qid": "Q18659",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     270
+    ],
+    "names": [
+     "Garry Monk"
+    ],
+    "from": {
+     "$date": "2015-08-08T00:00:00Z"
+    },
+    "to": {
+     "$date": "2015-12-05T00:00:00Z"
+    },
+    "matches": 15
+   },
+   {
+    "coach_ids": [
+     4711
+    ],
+    "names": [
+     "Alan Curtis"
+    ],
+    "from": {
+     "$date": "2015-12-12T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-01-18T00:00:00Z"
+    },
+    "matches": 7
+   },
+   {
+    "coach_ids": [
+     3626
+    ],
+    "names": [
+     "Francesco Guidolin"
+    ],
+    "from": {
+     "$date": "2016-01-24T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-03-02T00:00:00Z"
+    },
+    "matches": 6
+   },
+   {
+    "coach_ids": [
+     4711,
+     3626
+    ],
+    "names": [
+     "Alan Curtis",
+     "Francesco Guidolin"
+    ],
+    "from": {
+     "$date": "2016-03-05T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-03-12T00:00:00Z"
+    },
+    "matches": 2
+   },
+   {
+    "coach_ids": [
+     3626
+    ],
+    "names": [
+     "Francesco Guidolin"
+    ],
+    "from": {
+     "$date": "2016-03-19T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-15T00:00:00Z"
+    },
+    "matches": 8
+   }
+  ]
+ },
+ {
+  "_id": 229,
+  "name": "AS Roma",
+  "competition": "Serie A",
+  "season": "2015/2016",
+  "wikidata_qid": "Q2739",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     265
+    ],
+    "names": [
+     "Rudi Garcia"
+    ],
+    "from": {
+     "$date": "2015-08-22T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-01-09T00:00:00Z"
+    },
+    "matches": 19
+   },
+   {
+    "coach_ids": [
+     399
+    ],
+    "names": [
+     "Luciano Spalletti"
+    ],
+    "from": {
+     "$date": "2016-01-17T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-14T00:00:00Z"
+    },
+    "matches": 19
+   }
+  ]
+ },
+ {
+  "_id": 291,
+  "name": "Frosinone",
+  "competition": "Serie A",
+  "season": "2015/2016",
+  "wikidata_qid": "Q845043",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     3282
+    ],
+    "names": [
+     "Roberto Stellone"
+    ],
+    "from": {
+     "$date": "2015-08-23T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-14T00:00:00Z"
+    },
+    "matches": 38
+   }
+  ]
+ },
+ {
+  "_id": 22,
+  "name": "Leicester City",
+  "competition": "Premier League",
+  "season": "2015/2016",
+  "wikidata_qid": "Q19481",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     60
+    ],
+    "names": [
+     "Claudio Ranieri"
+    ],
+    "from": {
+     "$date": "2015-08-08T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-15T00:00:00Z"
+    },
+    "matches": 38
+   }
+  ]
+ },
+ {
+  "_id": 238,
+  "name": "Inter Milan",
+  "competition": "Serie A",
+  "season": "2015/2016",
+  "wikidata_qid": "Q631",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     2997
+    ],
+    "names": [
+     "Roberto Mancini"
+    ],
+    "from": {
+     "$date": "2015-08-23T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-14T00:00:00Z"
+    },
+    "matches": 38
+   }
+  ]
+ },
+ {
+  "_id": 31,
+  "name": "Crystal Palace",
+  "competition": "Premier League",
+  "season": "2015/2016",
+  "wikidata_qid": "Q19467",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     382
+    ],
+    "names": [
+     "Alan Pardew"
+    ],
+    "from": {
+     "$date": "2015-08-08T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-15T00:00:00Z"
+    },
+    "matches": 38
+   }
+  ]
+ },
+ {
+  "_id": 40,
+  "name": "West Ham United",
+  "competition": "Premier League",
+  "season": "2015/2016",
+  "wikidata_qid": "Q18747",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     150
+    ],
+    "names": [
+     "Slaven Bilić"
+    ],
+    "from": {
+     "$date": "2015-08-09T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-15T00:00:00Z"
+    },
+    "matches": 38
+   }
+  ]
+ },
+ {
+  "_id": 227,
+  "name": "Napoli",
+  "competition": "Serie A",
+  "season": "2015/2016",
+  "wikidata_qid": "Q2641",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     388
+    ],
+    "names": [
+     "Maurizio Sarri"
+    ],
+    "from": {
+     "$date": "2015-08-23T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-14T00:00:00Z"
+    },
+    "matches": 38
+   }
+  ]
+ },
+ {
+  "_id": 29,
+  "name": "Everton",
+  "competition": "Premier League",
+  "season": "2015/2016",
+  "wikidata_qid": "Q5794",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     263
+    ],
+    "names": [
+     "Roberto Martínez Montoliú"
+    ],
+    "from": {
+     "$date": "2015-08-08T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-11T00:00:00Z"
+    },
+    "matches": 37
+   },
+   {
+    "coach_ids": [
+     689
+    ],
+    "names": [
+     "David Unsworth"
+    ],
+    "from": {
+     "$date": "2016-05-15T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-15T00:00:00Z"
+    },
+    "matches": 1
+   }
+  ]
+ },
+ {
+  "_id": 56,
+  "name": "Norwich City",
+  "competition": "Premier League",
+  "season": "2015/2016",
+  "wikidata_qid": "Q18721",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     41
+    ],
+    "names": [
+     "Alex Neil"
+    ],
+    "from": {
+     "$date": "2015-08-08T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-15T00:00:00Z"
+    },
+    "matches": 38
+   }
+  ]
+ },
+ {
+  "_id": 1683,
+  "name": "Carpi",
+  "competition": "Serie A",
+  "season": "2015/2016",
+  "wikidata_qid": "Q610621",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     4149
+    ],
+    "names": [
+     "Fabrizio Castori"
+    ],
+    "from": {
+     "$date": "2015-08-23T00:00:00Z"
+    },
+    "to": {
+     "$date": "2015-09-26T00:00:00Z"
+    },
+    "matches": 6
+   },
+   {
+    "coach_ids": [
+     484
+    ],
+    "names": [
+     "Giuseppe Sannino"
+    ],
+    "from": {
+     "$date": "2015-10-03T00:00:00Z"
+    },
+    "to": {
+     "$date": "2015-11-01T00:00:00Z"
+    },
+    "matches": 5
+   },
+   {
+    "coach_ids": [
+     4149
+    ],
+    "names": [
+     "Fabrizio Castori"
+    ],
+    "from": {
+     "$date": "2015-11-08T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-15T00:00:00Z"
+    },
+    "matches": 27
+   }
+  ]
+ },
+ {
+  "_id": 224,
+  "name": "Juventus",
+  "competition": "Serie A",
+  "season": "2015/2016",
+  "wikidata_qid": "Q1422",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     181
+    ],
+    "names": [
+     "Massimiliano Allegri"
+    ],
+    "from": {
+     "$date": "2015-08-23T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-14T00:00:00Z"
+    },
+    "matches": 38
+   }
+  ]
+ },
+ {
+  "_id": 228,
+  "name": "Atalanta",
+  "competition": "Serie A",
+  "season": "2015/2016",
+  "wikidata_qid": "Q1886",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     3567
+    ],
+    "names": [
+     "Edoardo Reja"
+    ],
+    "from": {
+     "$date": "2015-08-23T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-15T00:00:00Z"
+    },
+    "matches": 38
+   }
+  ]
+ },
+ {
+  "_id": 236,
+  "name": "Lazio",
+  "competition": "Serie A",
+  "season": "2015/2016",
+  "wikidata_qid": "Q2609",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     436
+    ],
+    "names": [
+     "Stefano Pioli"
+    ],
+    "from": {
+     "$date": "2015-08-22T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-04-03T00:00:00Z"
+    },
+    "matches": 31
+   },
+   {
+    "coach_ids": [
+     384
+    ],
+    "names": [
+     "Simone Inzaghi"
+    ],
+    "from": {
+     "$date": "2016-04-10T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-15T00:00:00Z"
+    },
+    "matches": 7
+   }
+  ]
+ },
+ {
+  "_id": 231,
+  "name": "Chievo",
+  "competition": "Serie A",
+  "season": "2015/2016",
+  "wikidata_qid": "Q2037",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     114
+    ],
+    "names": [
+     "Rolando Maran"
+    ],
+    "from": {
+     "$date": "2015-08-23T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-15T00:00:00Z"
+    },
+    "matches": 38
+   }
+  ]
+ },
+ {
+  "_id": 39,
+  "name": "Manchester United",
+  "competition": "Premier League",
+  "season": "2015/2016",
+  "wikidata_qid": "Q18656",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     788
+    ],
+    "names": [
+     "Louis van Gaal"
+    ],
+    "from": {
+     "$date": "2015-08-08T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-17T00:00:00Z"
+    },
+    "matches": 38
+   }
+  ]
+ },
+ {
+  "_id": 243,
+  "name": "AC Milan",
+  "competition": "Serie A",
+  "season": "2015/2016",
+  "wikidata_qid": "Q1543",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     379
+    ],
+    "names": [
+     "Siniša Mihajlović"
+    ],
+    "from": {
+     "$date": "2015-08-23T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-04-09T00:00:00Z"
+    },
+    "matches": 32
+   },
+   {
+    "coach_ids": [
+     4424
+    ],
+    "names": [
+     "Cristian Brocchi"
+    ],
+    "from": {
+     "$date": "2016-04-17T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-14T00:00:00Z"
+    },
+    "matches": 6
+   }
+  ]
+ },
+ {
+  "_id": 239,
+  "name": "Fiorentina",
+  "competition": "Serie A",
+  "season": "2015/2016",
+  "wikidata_qid": "Q2052",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     1798
+    ],
+    "names": [
+     "Paulo Manuel Carvalho de Sousa"
+    ],
+    "from": {
+     "$date": "2015-08-23T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-15T00:00:00Z"
+    },
+    "matches": 38
+   }
+  ]
+ },
+ {
+  "_id": 240,
+  "name": "Bologna",
+  "competition": "Serie A",
+  "season": "2015/2016",
+  "wikidata_qid": "Q1893",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     5445
+    ],
+    "names": [
+     "Delio Rossi"
+    ],
+    "from": {
+     "$date": "2015-08-22T00:00:00Z"
+    },
+    "to": {
+     "$date": "2015-10-27T00:00:00Z"
+    },
+    "matches": 10
+   },
+   {
+    "coach_ids": [
+     136
+    ],
+    "names": [
+     "Roberto Donadoni"
+    ],
+    "from": {
+     "$date": "2015-11-01T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-15T00:00:00Z"
+    },
+    "matches": 28
+   }
+  ]
+ },
+ {
+  "_id": 33,
+  "name": "Chelsea",
+  "competition": "Premier League",
+  "season": "2015/2016",
+  "wikidata_qid": "Q9616",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     383
+    ],
+    "names": [
+     "José Mario Felix dos Santos Mourinho"
+    ],
+    "from": {
+     "$date": "2015-08-08T00:00:00Z"
+    },
+    "to": {
+     "$date": "2015-12-14T00:00:00Z"
+    },
+    "matches": 16
+   },
+   {
+    "coach_ids": [
+     5019
+    ],
+    "names": [
+     "Steve Holland"
+    ],
+    "from": {
+     "$date": "2015-12-19T00:00:00Z"
+    },
+    "to": {
+     "$date": "2015-12-19T00:00:00Z"
+    },
+    "matches": 1
+   },
+   {
+    "coach_ids": [
+     3608
+    ],
+    "names": [
+     "Guus Hiddink"
+    ],
+    "from": {
+     "$date": "2015-12-26T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-15T00:00:00Z"
+    },
+    "matches": 21
+   }
+  ]
+ },
+ {
+  "_id": 36,
+  "name": "Manchester City",
+  "competition": "Premier League",
+  "season": "2015/2016",
+  "wikidata_qid": "Q50602",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     733
+    ],
+    "names": [
+     "Manuel Luis Pellegrini Ripamonti"
+    ],
+    "from": {
+     "$date": "2015-08-10T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-15T00:00:00Z"
+    },
+    "matches": 38
+   }
+  ]
+ },
+ {
+  "_id": 41,
+  "name": "Sunderland",
+  "competition": "Premier League",
+  "season": "2015/2016",
+  "wikidata_qid": "Q18739",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     453
+    ],
+    "names": [
+     "Dick Advocaat"
+    ],
+    "from": {
+     "$date": "2015-08-08T00:00:00Z"
+    },
+    "to": {
+     "$date": "2015-10-03T00:00:00Z"
+    },
+    "matches": 8
+   },
+   {
+    "coach_ids": [
+     561
+    ],
+    "names": [
+     "Sam Allardyce"
+    ],
+    "from": {
+     "$date": "2015-10-17T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-15T00:00:00Z"
+    },
+    "matches": 30
+   }
+  ]
+ },
+ {
+  "_id": 23,
+  "name": "Watford",
+  "competition": "Premier League",
+  "season": "2015/2016",
+  "wikidata_qid": "Q2714",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     236
+    ],
+    "names": [
+     "Enrique Sánchez Flores"
+    ],
+    "from": {
+     "$date": "2015-08-08T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-15T00:00:00Z"
+    },
+    "matches": 38
+   }
+  ]
+ },
+ {
+  "_id": 30,
+  "name": "Stoke City",
+  "competition": "Premier League",
+  "season": "2015/2016",
+  "wikidata_qid": "Q18736",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     55
+    ],
+    "names": [
+     "Mark Hughes"
+    ],
+    "from": {
+     "$date": "2015-08-09T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-15T00:00:00Z"
+    },
+    "matches": 38
+   }
+  ]
+ },
+ {
+  "_id": 233,
+  "name": "Genoa",
+  "competition": "Serie A",
+  "season": "2015/2016",
+  "wikidata_qid": "Q2074",
+  "manager_spells": [
+   {
+    "coach_ids": [
+     402
+    ],
+    "names": [
+     "Gian Piero Gasperini"
+    ],
+    "from": {
+     "$date": "2015-08-23T00:00:00Z"
+    },
+    "to": {
+     "$date": "2016-05-15T00:00:00Z"
+    },
+    "matches": 38
+   }
+  ]
+ }
+]

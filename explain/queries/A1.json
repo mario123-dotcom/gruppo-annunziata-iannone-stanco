@@ -1,0 +1,482 @@
+{
+ "explainVersion": "2",
+ "stages": [
+  {
+   "$cursor": {
+    "queryPlanner": {
+     "namespace": "dms_giovani.appearances",
+     "parsedQuery": {
+      "$and": [
+       {
+        "season": {
+         "$eq": "2015/2016"
+        }
+       },
+       {
+        "positions": {
+         "$not": {
+          "$eq": "Goalkeeper"
+         }
+        }
+       }
+      ]
+     },
+     "indexFilterSet": false,
+     "queryHash": "6E91ABDD",
+     "planCacheShapeHash": "6E91ABDD",
+     "planCacheKey": "08FA26B3",
+     "optimizationTimeMillis": 0,
+     "maxIndexedOrSolutionsReached": false,
+     "maxIndexedAndSolutionsReached": false,
+     "maxScansToExplodeReached": false,
+     "prunedSimilarIndexes": false,
+     "winningPlan": {
+      "isCached": false,
+      "queryPlan": {
+       "stage": "GROUP",
+       "planNodeId": 3,
+       "inputStage": {
+        "stage": "COLLSCAN",
+        "planNodeId": 1,
+        "filter": {
+         "$and": [
+          {
+           "season": {
+            "$eq": "2015/2016"
+           }
+          },
+          {
+           "positions": {
+            "$not": {
+             "$eq": "Goalkeeper"
+            }
+           }
+          }
+         ]
+        },
+        "direction": "forward"
+       }
+      },
+      "slotBasedPlan": {
+       "slots": "$$RESULT=s20 env: {  }",
+       "stages": "[3] project [s20 = newObj(\"_id\", s16, \"tot\", s17, \"u23\", s18, \"u23_locali\", s19)] \n[3] project [s16 = newObj(\"competition\", s2, \"team\", s5), s17 = doubleDoubleSumFinalize(s13), s18 = doubleDoubleSumFinalize(s14), s19 = doubleDoubleSumFinalize(s15)] \n[3] group [s2, s5] [s13 = aggDoubleDoubleSum(s3), s14 = aggDoubleDoubleSum(\n    if (\n        if exists(s1) \n        then isNumber(s1) \n        else false \n    && (((s1 <=> 23) < 0) ?: ((exists(s1) && typeMatch(s1, -65)) < true))) \n    then s3 \n    else 0 \n), s15 = aggDoubleDoubleSum(\n    if (\n        if exists(s1) \n        then isNumber(s1) \n        else false \n    && ((((s1 <=> 23) < 0) ?: ((exists(s1) && typeMatch(s1, -65)) < true)) && (((s4 <=> \n        if (((s2 <=> \"Serie A\") == 0) ?: (exists(s2) && typeMatch(s2, -65))) \n        then \"Italy\" \n        else \"England\" \n   ) == 0) ?: (exists(s4) && typeMatch(s4, -65))))) \n    then s3 \n    else 0 \n)] spillSlots[s10, s11, s12] mergingExprs[aggMergeDoubleDoubleSums(s10), aggMergeDoubleDoubleSums(s11), aggMergeDoubleDoubleSums(s12)] \n[1] filter {(traverseF(s7, lambda(l3.0) { ((move(l3.0) == \"2015/2016\") ?: false) }, false) && !(traverseF(s6, lambda(l4.0) { ((move(l4.0) == \"Goalkeeper\") ?: false) }, false)))} \n[1] scan s8 s9 none none none none none none lowPriority [s1 = age_at_match, s2 = competition, s3 = minutes, s4 = nationality, s5 = team, s6 = positions, s7 = season] @\"02af67ac-138d-42ee-a970-540308446ced\" true false "
+      }
+     },
+     "rejectedPlans": []
+    },
+    "executionStats": {
+     "executionSuccess": true,
+     "nReturned": 40,
+     "executionTimeMillis": 17,
+     "totalKeysExamined": 0,
+     "totalDocsExamined": 30428,
+     "executionStages": {
+      "stage": "project",
+      "planNodeId": 3,
+      "nReturned": 40,
+      "executionTimeMillisEstimate": 10,
+      "opens": 1,
+      "closes": 1,
+      "saveState": 3,
+      "restoreState": 3,
+      "isEOF": 1,
+      "projections": {
+       "20": "newObj(\"_id\", s16, \"tot\", s17, \"u23\", s18, \"u23_locali\", s19) "
+      },
+      "inputStage": {
+       "stage": "project",
+       "planNodeId": 3,
+       "nReturned": 40,
+       "executionTimeMillisEstimate": 10,
+       "opens": 1,
+       "closes": 1,
+       "saveState": 3,
+       "restoreState": 3,
+       "isEOF": 1,
+       "projections": {
+        "16": "newObj(\"competition\", s2, \"team\", s5) ",
+        "17": "doubleDoubleSumFinalize(s13) ",
+        "18": "doubleDoubleSumFinalize(s14) ",
+        "19": "doubleDoubleSumFinalize(s15) "
+       },
+       "inputStage": {
+        "stage": "group",
+        "planNodeId": 3,
+        "nReturned": 40,
+        "executionTimeMillisEstimate": 10,
+        "opens": 1,
+        "closes": 1,
+        "saveState": 3,
+        "restoreState": 3,
+        "isEOF": 1,
+        "groupBySlots": [
+         2,
+         5
+        ],
+        "expressions": {
+         "13": "aggDoubleDoubleSum(s3) ",
+         "14": "aggDoubleDoubleSum(\n    if (\n        if exists(s1) \n        then isNumber(s1) \n        else false \n    && (((s1 <=> 23) < 0) ?: ((exists(s1) && typeMatch(s1, -65)) < true))) \n    then s3 \n    else 0 \n) ",
+         "15": "aggDoubleDoubleSum(\n    if (\n        if exists(s1) \n        then isNumber(s1) \n        else false \n    && ((((s1 <=> 23) < 0) ?: ((exists(s1) && typeMatch(s1, -65)) < true)) && (((s4 <=> \n        if (((s2 <=> \"Serie A\") == 0) ?: (exists(s2) && typeMatch(s2, -65))) \n        then \"Italy\" \n        else \"England\" \n   ) == 0) ?: (exists(s4) && typeMatch(s4, -65))))) \n    then s3 \n    else 0 \n) ",
+         "initExprs": {
+          "13": null,
+          "14": null,
+          "15": null
+         }
+        },
+        "mergingExprs": {
+         "10": "aggMergeDoubleDoubleSums(s10) ",
+         "11": "aggMergeDoubleDoubleSums(s11) ",
+         "12": "aggMergeDoubleDoubleSums(s12) "
+        },
+        "usedDisk": false,
+        "spills": 0,
+        "spilledBytes": 0,
+        "spilledRecords": 0,
+        "spilledDataStorageSize": 0,
+        "inputStage": {
+         "stage": "filter",
+         "planNodeId": 1,
+         "nReturned": 28890,
+         "executionTimeMillisEstimate": 10,
+         "opens": 1,
+         "closes": 1,
+         "saveState": 3,
+         "restoreState": 3,
+         "isEOF": 1,
+         "numTested": 30428,
+         "filter": "(traverseF(s7, lambda(l3.0) { ((move(l3.0) == \"2015/2016\") ?: false) }, false) && !(traverseF(s6, lambda(l4.0) { ((move(l4.0) == \"Goalkeeper\") ?: false) }, false))) ",
+         "inputStage": {
+          "stage": "scan",
+          "planNodeId": 1,
+          "nReturned": 30428,
+          "executionTimeMillisEstimate": 10,
+          "opens": 1,
+          "closes": 1,
+          "saveState": 3,
+          "restoreState": 3,
+          "isEOF": 1,
+          "numReads": 30428,
+          "recordSlot": 8,
+          "recordIdSlot": 9,
+          "scanFieldNames": [
+           "age_at_match",
+           "competition",
+           "minutes",
+           "nationality",
+           "team",
+           "positions",
+           "season"
+          ],
+          "scanFieldSlots": [
+           1,
+           2,
+           3,
+           4,
+           5,
+           6,
+           7
+          ]
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "nReturned": 40,
+   "executionTimeMillisEstimate": 16
+  },
+  {
+   "$project": {
+    "competition": "$_id.competition",
+    "team": "$_id.team",
+    "quota_u23": {
+     "$cond": [
+      {
+       "$gt": [
+        "$tot",
+        {
+         "$const": 0
+        }
+       ]
+      },
+      {
+       "$round": [
+        {
+         "$multiply": [
+          {
+           "$divide": [
+            "$u23",
+            "$tot"
+           ]
+          },
+          {
+           "$const": 100
+          }
+         ]
+        },
+        {
+         "$const": 1
+        }
+       ]
+      },
+      {
+       "$const": null
+      }
+     ]
+    },
+    "quota_u23_locali": {
+     "$cond": [
+      {
+       "$gt": [
+        "$tot",
+        {
+         "$const": 0
+        }
+       ]
+      },
+      {
+       "$round": [
+        {
+         "$multiply": [
+          {
+           "$divide": [
+            "$u23_locali",
+            "$tot"
+           ]
+          },
+          {
+           "$const": 100
+          }
+         ]
+        },
+        {
+         "$const": 1
+        }
+       ]
+      },
+      {
+       "$const": null
+      }
+     ]
+    },
+    "_id": false
+   },
+   "nReturned": 40,
+   "executionTimeMillisEstimate": 16
+  },
+  {
+   "$sort": {
+    "sortKey": {
+     "competition": 1,
+     "quota_u23_locali": -1
+    }
+   },
+   "totalDataSizeSortedBytesEstimate": 17476,
+   "usedDisk": false,
+   "spills": 0,
+   "spilledDataStorageSize": 0,
+   "nReturned": 40,
+   "executionTimeMillisEstimate": 16
+  }
+ ],
+ "queryShapeHash": "8E7221AD901582C612354C76553EEC6F42A869985C8D0137FD980198DBEF157A",
+ "serverInfo": {
+  "host": "armann",
+  "port": 27017,
+  "version": "8.0.38",
+  "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+ },
+ "serverParameters": {
+  "internalQueryFacetBufferSizeBytes": 104857600,
+  "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+  "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+  "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+  "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+  "internalQueryProhibitBlockingMergeOnMongoS": 0,
+  "internalQueryMaxAddToSetBytes": 104857600,
+  "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+  "internalQueryFrameworkControl": "trySbeRestricted",
+  "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+ },
+ "command": {
+  "aggregate": "appearances",
+  "pipeline": [
+   {
+    "$match": {
+     "season": "2015/2016",
+     "positions": {
+      "$ne": "Goalkeeper"
+     }
+    }
+   },
+   {
+    "$group": {
+     "_id": {
+      "competition": "$competition",
+      "team": "$team"
+     },
+     "tot": {
+      "$sum": "$minutes"
+     },
+     "u23": {
+      "$sum": {
+       "$cond": [
+        {
+         "$and": [
+          {
+           "$isNumber": "$age_at_match"
+          },
+          {
+           "$lt": [
+            "$age_at_match",
+            23
+           ]
+          }
+         ]
+        },
+        "$minutes",
+        0
+       ]
+      }
+     },
+     "u23_locali": {
+      "$sum": {
+       "$cond": [
+        {
+         "$and": [
+          {
+           "$and": [
+            {
+             "$isNumber": "$age_at_match"
+            },
+            {
+             "$lt": [
+              "$age_at_match",
+              23
+             ]
+            }
+           ]
+          },
+          {
+           "$eq": [
+            "$nationality",
+            {
+             "$cond": [
+              {
+               "$eq": [
+                "$competition",
+                "Serie A"
+               ]
+              },
+              "Italy",
+              "England"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        "$minutes",
+        0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "$project": {
+     "_id": 0,
+     "competition": "$_id.competition",
+     "team": "$_id.team",
+     "quota_u23": {
+      "$cond": [
+       {
+        "$gt": [
+         "$tot",
+         0
+        ]
+       },
+       {
+        "$round": [
+         {
+          "$multiply": [
+           {
+            "$divide": [
+             "$u23",
+             "$tot"
+            ]
+           },
+           100
+          ]
+         },
+         1
+        ]
+       },
+       null
+      ]
+     },
+     "quota_u23_locali": {
+      "$cond": [
+       {
+        "$gt": [
+         "$tot",
+         0
+        ]
+       },
+       {
+        "$round": [
+         {
+          "$multiply": [
+           {
+            "$divide": [
+             "$u23_locali",
+             "$tot"
+            ]
+           },
+           100
+          ]
+         },
+         1
+        ]
+       },
+       null
+      ]
+     }
+    }
+   },
+   {
+    "$sort": {
+     "competition": 1,
+     "quota_u23_locali": -1
+    }
+   }
+  ],
+  "cursor": {},
+  "$db": "dms_giovani"
+ },
+ "ok": 1.0,
+ "$clusterTime": {
+  "clusterTime": {
+   "$timestamp": {
+    "t": 1796745173,
+    "i": 1
+   }
+  },
+  "signature": {
+   "hash": {
+    "$binary": {
+     "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+     "subType": "00"
+    }
+   },
+   "keyId": 0
+  }
+ },
+ "operationTime": {
+  "$timestamp": {
+   "t": 1796745173,
+   "i": 1
+  }
+ }
+}
