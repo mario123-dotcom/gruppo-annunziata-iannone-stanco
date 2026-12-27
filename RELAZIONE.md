@@ -1,7 +1,7 @@
 # Relazione - SAI - Giovani promesse
 Componenti: Annunziata Armando, 0622702607 – Iannone Ursula Giovanna, IE22700126 – Stanco Mario, IE22700225
 
-## 1. Dominio e applicazione
+## Dominio e applicazione
 
 Il progetto studia la crisi dei calciatori italiani, tornata d'attualità dopo il terzo Mondiale consecutivo mancato dall'Italia. Confronta la Serie A e la Premier League inglese nella stagione 2015/16 e segue le carriere dei giocatori fino ad oggi. L'idea è di confrontare, rispetto ad una nazione che attualmente fornisce molti giocatori talentuosi, l'utilizzo passato dei calciatori giovani nei campionati federali, per analizzare le possibili cause della mancata crescita dei giocatori nella nostra nazionale attuale.
 
@@ -12,7 +12,7 @@ Attraverso le fonti **StatsBomb Open Data** e **Wikidata** otteniamo informazion
 <img src="statsbomb-logo.png" alt="StatsBomb" width="160">
 
 
-## 2. Operazioni e workload
+## 1. Operazioni e workload
 
 | ID  | Operazione | Tipo (R/W) | Frequenza stimata (A/M/B) | Campi di filtro/ordinamento | Motivazione della stima (1-2 righe) |
 |-----|------------|------------|---------------------------|-----------------------------|-------------------------------------|
@@ -25,7 +25,7 @@ Attraverso le fonti **StatsBomb Open Data** e **Wikidata** otteniamo informazion
 
 OP3 è un cruscotto di aggregazioni: le sue varianti sono le query e le pipeline della sezione 7 (Q1, Q2, Q4, A1–A3, A5).
 
-## 3. Modellazione
+## 2. Modellazione
 
 Collezioni: `events` (2.667.508), `matches` (760), `appearances` (30.428), `players` (1.335), `teams` (40), `coaches` (64 dopo la correzione applicata in trasformazione). Dati 1,87 GB, 0,46 GB su disco (compressione WiredTiger).
 
@@ -152,7 +152,7 @@ Documenti reali presi dal database (`…` indica campi o elementi omessi; date i
   playing_career: [ … ] }
 ```
 
-## 4. Validazione
+## 3. Validazione
 
 Ogni regola del validatore (`schema/validators.json`) blocca un errore preciso:
 - **tutte le collezioni:** tipi BSON controllati (una data non può arrivare come stringa);
@@ -169,7 +169,7 @@ oneOf[0] shot: missingProperties ["statsbomb_xg"]
 
 Si è deciso di non imporre un vincolo: `wikidata.dob` facoltativa (22 giocatori senza voce Wikidata)
 
-## 5. CRUD
+## 4. CRUD
 
 | Script | Operazione | OP |
 | --- | --- | --- |
@@ -181,7 +181,7 @@ Si è deciso di non imporre un vincolo: `wikidata.dob` facoltativa (22 giocatori
 
 **Coerenza dei dati duplicati.** Alcuni dati sono copiati in più punti per evitare join nelle letture frequenti. Quelli derivati si ricalcolano dalle partite: presenze in `appearances` e periodi in panchina in OP5, nella stessa transazione della ricarica, così un errore annulla tutto; i minuti stagionali in OP6. Data e stagione copiate negli eventi non cambiano. I nomi si riallineano da `players.name` (caso reale: “Roza” corretto in “Rosa” in 379 documenti).
 
-## 6. Indici
+## 5. Indici
 
 
 | Indice | OP servite | Stage prima → dopo | docsExamined prima → dopo | keysExamined | nReturned | ms prima → dopo | File explain |
@@ -254,7 +254,7 @@ Tutti gli indici composti seguono la regola ESR: prima i campi di uguaglianza, p
 - *Cosa mostra la misura:* Sui passaggi si passa da 837 a 712 ms leggendo gli stessi documenti. Sui quattro tipi più comuni è dannoso: 747 ms con COLLSCAN, 1.587 con l'indice (e il planner lo usa comunque senza valutare piani alternativi).
 - *Costo:* rallenterebbe ogni inserimento di OP5.
 
-## 7. Query e aggregation
+## 6. Query e aggregation
 
 Script: `queries/01_query_e_aggregation.py`; risultati in `queries/risultati/`, explain in `explain/queries/`.
 
@@ -497,7 +497,7 @@ Tiri esclusi i rigori, totali per gruppo:
 | Premier League | U23 inglesi | 12 | 3,78 | 2,03 |
 | Premier League | U23 stranieri | 12 | 5,35 | 3,23 |
 
-## 8. Riflessione critica e uso dell'AI
+## 7. Riflessione critica e uso dell'AI
 
 Nelle parti più tecniche e legate all'ottenimento dei dati e a migliorie al formato dell'homework (script di download, import e preprocessing dei dati StatsBomb e Wikidata e salvataggio automatico degli output di explain() e stats()) è stato utile considerare suggerimenti attraverso l'utilizzo dell'AI. 
 
